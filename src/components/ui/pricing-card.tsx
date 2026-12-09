@@ -18,8 +18,6 @@ import { PlanCarousel } from "@/components/ui/plan-carousel";
 export interface Feature {
   name: string;
   isIncluded: boolean;
-  /** Detalle chico bajo la función (solo en la tarjeta) */
-  note?: string;
 }
 
 export interface PriceTier {
@@ -71,9 +69,6 @@ const FeatureItem: React.FC<{ feature: Feature }> = ({ feature }) => {
         )}
       >
         {feature.name}
-        {feature.note && (
-          <span className="mt-1 block text-[13px] leading-snug text-muted-foreground">{feature.note}</span>
-        )}
       </span>
     </li>
   );
