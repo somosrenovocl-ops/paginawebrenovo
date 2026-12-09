@@ -15,7 +15,7 @@ const HERO_IMG = "/img/hero-stand.jpg";
 
 function Logo() {
   return (
-    <a href="#" className="font-display text-[28px] font-black tracking-tight leading-none lg:text-[34px]">
+    <a href="#" className="font-display text-[28px] font-black text-white tracking-tight leading-none lg:text-[34px]">
       renovo
     </a>
   );
@@ -25,7 +25,7 @@ export default function Hero() {
   const [open, setOpen] = useState(false);
 
   return (
-    <section className="relative isolate flex min-h-svh flex-col overflow-hidden bg-ink">
+    <section className="relative isolate flex min-h-svh flex-col overflow-hidden bg-ink text-[#FBF2E0]">
       <SilkBackground className="-z-20" />
       {/* Oscurece el shader para igualar el tono del diseño */}
       <div className="absolute inset-0 -z-20 bg-ink/60" />
@@ -38,7 +38,7 @@ export default function Hero() {
         <nav className="hidden items-center gap-7 text-[17px] lg:flex">
           {NAV.map((n, i) => (
             <span key={n.href} className="flex items-center gap-7">
-              {i > 0 && <span className="h-1 w-1 rounded-full bg-cream" />}
+              {i > 0 && <span className="h-1 w-1 rounded-full bg-[#FBF2E0]" />}
               <a href={n.href} className="hover:opacity-70">{n.label}</a>
             </span>
           ))}
@@ -50,9 +50,9 @@ export default function Hero() {
             onClick={() => setOpen(!open)}
             className="flex flex-col gap-[6px] lg:hidden"
           >
-            <span className="h-[2px] w-7 bg-cream" />
-            <span className="h-[2px] w-7 bg-cream" />
-            <span className="h-[2px] w-7 bg-cream" />
+            <span className="h-[2px] w-7 bg-[#FBF2E0]" />
+            <span className="h-[2px] w-7 bg-[#FBF2E0]" />
+            <span className="h-[2px] w-7 bg-[#FBF2E0]" />
           </button>
         </div>
       </header>
@@ -69,7 +69,7 @@ export default function Hero() {
 
       {/* Texto */}
       <div className="flex flex-1 flex-col px-6 pt-10 lg:justify-center lg:px-14 lg:pt-0">
-        <h1 className="font-display text-[42px] font-black leading-[0.95] tracking-[-0.03em] lg:text-[clamp(56px,5.6vw,86px)] text-[#FBF2E0]">
+        <h1 className="font-display text-[42px] font-black leading-[0.95] tracking-[-0.03em] lg:text-[clamp(56px,5.6vw,86px)]">
           Todo tu negocio,
           <br />a un toque de
           <br />tus clientes
@@ -80,13 +80,13 @@ export default function Hero() {
         <div className="mt-6 flex flex-col gap-3 lg:mt-10 lg:flex-row lg:gap-5">
           <a
             href="#productos"
-            className="rounded-full bg-cream py-3 text-center text-[16px] font-bold text-ink lg:px-12 lg:py-4 lg:text-[22px]"
+            className="rounded-full bg-[#FBF2E0] py-3 text-center text-[16px] font-bold text-ink lg:px-12 lg:py-4 lg:text-[22px]"
           >
             Ver productos
           </a>
           <a
             href="#pruebalo"
-            className="rounded-full border-2 border-cream py-3 text-center text-[16px] font-bold lg:px-12 lg:py-4 lg:text-[22px]"
+            className="rounded-full border-2 border-[#FBF2E0] py-3 text-center text-[16px] font-bold lg:px-12 lg:py-4 lg:text-[22px]"
           >
             Pruébalo en tu celular
           </a>
