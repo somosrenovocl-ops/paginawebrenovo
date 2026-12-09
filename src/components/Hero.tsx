@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import SilkBackground from "./SilkBackground";
 
 const NAV = [
   { label: "Cómo funciona", href: "#como-funciona" },
@@ -25,10 +24,7 @@ export default function Hero() {
   const [open, setOpen] = useState(false);
 
   return (
-    <section className="relative isolate flex min-h-svh flex-col overflow-hidden bg-ink">
-      <SilkBackground className="-z-20" />
-      {/* Oscurece el shader para igualar el tono del diseño */}
-      <div className="absolute inset-0 -z-20 bg-ink/60" />
+    <section className="relative isolate flex min-h-svh flex-col overflow-hidden">
 
       {/* Header */}
       <header className="flex items-center justify-between px-6 pt-6 lg:px-14 lg:pt-6">

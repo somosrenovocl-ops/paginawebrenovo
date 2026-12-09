@@ -71,11 +71,8 @@ export default function Plataforma() {
     <section
       id="como-funciona"
       className="relative overflow-hidden"
-      // Pared oscura arriba y mesón gris abajo, como en la foto del diseño
-      style={{
-        background:
-          "linear-gradient(to bottom, #0d0d0d 0%, #1a1a1a 62%, #6b6966 62.4%, #8a8784 72%, #6e6c69 100%)",
-      }}
+      // Continúa el fondo animado y se oscurece de a poco (sin corte con la portada)
+      style={{ background: "linear-gradient(to bottom, rgba(16,16,16,0) 0, rgba(16,16,16,.6) 320px)" }}
     >
       {/* ---------- Computador ---------- */}
       <div className="mx-auto hidden max-w-[1440px] grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)] gap-x-10 px-[5vw] pt-20 pb-16 lg:grid">
@@ -113,7 +110,7 @@ export default function Plataforma() {
       </div>
 
       {/* ---------- Celular ---------- */}
-      <div className="px-6 pt-10 pb-10 lg:hidden" style={{ background: "#0f0f0f" }}>
+      <div className="px-6 pt-10 pb-10 lg:hidden">
         <h2 className="text-center font-display text-[25px] font-extrabold leading-[1.08]">
           Una sola plataforma.
           <br />
