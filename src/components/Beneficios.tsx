@@ -114,11 +114,11 @@ export default function Beneficios() {
         </h2>
 
         {/* Celular: se desliza hacia el lado. Computador: las cuatro en fila */}
-        <ul className="mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] lg:mt-8 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden">
+        <ul className="mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-[11%] pb-2 [scrollbar-width:none] lg:mt-8 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden">
           {USOS.map((u) => (
             <li
               key={u.title}
-              className="w-[78%] shrink-0 snap-start overflow-hidden rounded-xl border border-cream/25 bg-[#1a1a1a] lg:w-auto"
+              className="w-[78%] shrink-0 snap-center snap-always overflow-hidden rounded-xl border border-cream/25 bg-[#1a1a1a] lg:w-auto"
             >
               <Image src={u.img} alt="" width={210} height={145} className="aspect-[3/2] w-full object-cover" />
               <div className="px-4 py-2.5 lg:px-5 lg:py-3">
