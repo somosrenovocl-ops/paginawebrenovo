@@ -3,27 +3,27 @@
 /* Colores de Renovo mapeados a los nombres que usan los componentes shadcn */
 :root {
   --background: #101010;
-  --foreground: #f6f1e7;
+  --foreground: #FBF2E0;
   --card: #171717;
-  --card-foreground: #f6f1e7;
-  --primary: #f6f1e7;
+  --card-foreground: #FBF2E0;
+  --primary: #FBF2E0;
   --primary-foreground: #101010;
   --secondary: #222222;
-  --secondary-foreground: #f6f1e7;
+  --secondary-foreground: #FBF2E0;
   --muted: #1f1f1f;
   --muted-foreground: #a9a59e;
   --accent: #2a2a2a;
-  --accent-foreground: #f6f1e7;
+  --accent-foreground: #FBF2E0;
   --destructive: #dc2626;
-  --destructive-foreground: #f6f1e7;
-  --border: rgba(246, 241, 231, 0.14);
-  --input: rgba(246, 241, 231, 0.2);
-  --ring: rgba(246, 241, 231, 0.6);
+  --destructive-foreground: #FBF2E0;
+  --border: rgba(251, 242, 224, 0.14);
+  --input: rgba(251, 242, 224, 0.2);
+  --ring: rgba(251, 242, 224, 0.6);
 }
 
 @theme inline {
   --color-ink: #101010;
-  --color-cream: #f6f1e7;
+  --color-cream: #FBF2E0;
   --font-sans: var(--font-figtree);
   --font-serif: var(--font-fraunces);
   --font-display: var(--font-archivo);
