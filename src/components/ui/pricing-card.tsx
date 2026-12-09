@@ -95,9 +95,9 @@ const PricingComponent: React.FC<PricingComponentProps> = ({
           <Card
             key={plan.id}
             className={cn(
-              "flex flex-col rounded-2xl transition-all duration-300 shadow-md hover:shadow-lg hover:shadow-white/5",
-              isFeatured &&
-                "ring-2 ring-primary shadow-xl shadow-primary/10 md:scale-[1.03] md:hover:scale-[1.05]",
+              "flex h-full flex-col rounded-2xl transition-all duration-300 shadow-md",
+              // Computador: se destaca la tarjeta bajo el mouse
+              "md:hover:scale-[1.03] md:hover:shadow-xl md:hover:shadow-primary/10 md:hover:ring-2 md:hover:ring-primary",
               !plan.buttonLabel && "opacity-80",
             )}
           >

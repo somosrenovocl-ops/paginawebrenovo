@@ -45,7 +45,7 @@ export function PlanCarousel({
               onClick={() => !front && go(pos > 0 ? 1 : -1)}
               aria-hidden={!front}
               className={cn(
-                "col-start-1 row-start-1 transition-all duration-500 ease-out",
+                "col-start-1 row-start-1 h-full transition-all duration-500 ease-out",
                 front ? "z-20" : "z-10 cursor-pointer",
               )}
               style={{
@@ -57,7 +57,15 @@ export function PlanCarousel({
                 pointerEvents: front ? "auto" : undefined,
               }}
             >
-              <div className={cn(!front && "pointer-events-none")}>{child}</div>
+              <div
+                className={cn(
+                  "h-full rounded-2xl transition-shadow duration-500",
+                  // Celular: se destaca la tarjeta que queda al frente
+                  front ? "ring-2 ring-primary" : "pointer-events-none",
+                )}
+              >
+                {child}
+              </div>
             </div>
           );
         })}
