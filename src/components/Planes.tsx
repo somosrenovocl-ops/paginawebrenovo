@@ -65,7 +65,14 @@ const PLANS: [PriceTier, PriceTier, PriceTier] = [
     badge: "Recomendado",
     buttonLabel: "Probar 30 días gratis",
     href: "#productos",
-    features: ALL.map((name) => ({ name, isIncluded: true })),
+    features: ALL.map((name) => ({
+      name,
+      isIncluded: true,
+      note:
+        name === "Agenda por profesional y recordatorios"
+          ? "Recibe tus reservas del día en un solo resumen. Tú eliges si te llega la noche anterior o esa misma mañana."
+          : undefined,
+    })),
   },
 ];
 
