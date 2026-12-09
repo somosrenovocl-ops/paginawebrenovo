@@ -1,10 +1,7 @@
 import Image from "next/image";
 import { Zap, RefreshCw, Eye } from "lucide-react";
 
-// TODO: reemplazar por las fotos originales en alta resolución
-const STAND = "/img/stand-temp.png";
-const CARTA = "/img/tarjeta-carta-temp.png";
-const TOQUE = "/img/tarjeta-toque-temp.png";
+const FOTO = "/img/productos.jpg";
 
 // Ícono "Más ventas": barras crecientes con flecha
 function MasVentas({ className = "", strokeWidth = 1.6 }: { className?: string; strokeWidth?: number }) {
@@ -70,22 +67,18 @@ export default function Plataforma() {
   return (
     <section
       id="como-funciona"
-      className="relative overflow-hidden"
-      // Pared oscura arriba y mesón gris abajo, como en la foto del diseño
-      style={{
-        background:
-          "linear-gradient(to bottom, #0d0d0d 0%, #1a1a1a 62%, #6b6966 62.4%, #8a8784 72%, #6e6c69 100%)",
-      }}
+      className="relative overflow-hidden bg-ink"
     >
       {/* ---------- Computador ---------- */}
-      <div className="mx-auto hidden max-w-[1440px] grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)] gap-x-10 px-[5vw] pt-20 pb-16 lg:grid">
-        {/* Stand (izquierda, arriba) */}
-        <div className="flex items-end">
-          <Image src={STAND} alt="Stand NFC de Renovo" width={350} height={626} className="h-auto w-[78%] drop-shadow-2xl" />
+      <div className="relative hidden min-h-[720px] items-center lg:flex">
+        {/* Foto (izquierda), se funde con el negro hacia la derecha y abajo */}
+        <div className="absolute inset-y-0 left-0 w-[53%]">
+          <Image src={FOTO} alt="Stand y tarjetas NFC de Renovo sobre un mesón" fill sizes="53vw" className="object-cover object-left" />
+          <div className="absolute inset-0 bg-gradient-to-l from-ink via-transparent via-25% to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-ink to-transparent" />
         </div>
 
-        {/* Texto (derecha) */}
-        <div className="pt-6">
+        <div className="relative ml-auto w-[46%] py-16 pr-[5vw]">
           <h2 className="font-display text-[clamp(40px,3.9vw,60px)] font-extrabold leading-[1.05] tracking-[-0.01em]">
             Una sola plataforma.
             <br />
@@ -105,11 +98,6 @@ export default function Plataforma() {
           </div>
         </div>
 
-        {/* Tarjetas (abajo, sobre el mesón) */}
-        <div className="col-span-2 mt-4 flex gap-4">
-          <Image src={CARTA} alt="Tarjeta NFC «¡Mira la carta!»" width={470} height={222} className="h-auto w-[36%] drop-shadow-2xl" />
-          <Image src={TOQUE} alt="Tarjeta NFC «¡Todo en un toque!»" width={440} height={222} className="h-auto w-[34%] drop-shadow-2xl" />
-        </div>
       </div>
 
       {/* ---------- Celular ---------- */}
@@ -129,11 +117,11 @@ export default function Plataforma() {
         <SelloPlanPro className="mx-auto mt-5 w-[118px] text-[11px]" />
         <Beneficios className="mx-auto mt-5 max-w-[22rem] gap-2 text-[11px]" />
 
-        <div className="mt-6 flex flex-col items-center gap-3">
-          <Image src={STAND} alt="Stand NFC de Renovo" width={350} height={626} className="h-auto w-[52%]" />
-          <Image src={CARTA} alt="Tarjeta NFC «¡Mira la carta!»" width={470} height={222} className="h-auto w-full max-w-[22rem]" />
-          <Image src={TOQUE} alt="Tarjeta NFC «¡Todo en un toque!»" width={440} height={222} className="h-auto w-full max-w-[22rem]" />
-        </div>
+      </div>
+      <div className="relative lg:hidden">
+        <Image src={FOTO} alt="Stand y tarjetas NFC de Renovo sobre un mesón" width={1399} height={1124} sizes="100vw" className="h-auto w-full" />
+        <div className="absolute inset-x-0 top-0 h-1/5 bg-gradient-to-b from-ink to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-1/6 bg-gradient-to-t from-ink to-transparent" />
       </div>
     </section>
   );
