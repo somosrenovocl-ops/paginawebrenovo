@@ -1,0 +1,71 @@
+import Image from "next/image";
+import { ArrowRight } from "lucide-react";
+import SilkBackground from "./SilkBackground";
+
+const PRODUCTOS = [
+  { nombre: "Stand", precio: "$19.990", despues: "$24.990", img: "/img/producto-stand.jpg", alt: "Stand NFC Renovo negro con código QR" },
+  { nombre: "Tarjeta", precio: "$9.990", despues: "$12.990", img: "/img/producto-tarjeta.jpg", alt: "Tarjeta NFC Renovo negra con código QR" },
+  { nombre: "Tarjeta de mesa", precio: "$8.990", img: "/img/producto-mesa.jpg", alt: "Tarjeta de mesa Renovo para ver la carta" },
+];
+
+export default function Productos() {
+  return (
+    <section id="productos" className="relative isolate overflow-hidden bg-ink py-14 text-[#FBF2E0] lg:py-20">
+      {/* Mismo fondo de la portada */}
+      <SilkBackground className="-z-20" />
+      <div className="absolute inset-0 -z-10 bg-ink/60" />
+      {/* Funde arriba y abajo con el negro de las secciones vecinas */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-24 bg-gradient-to-b from-ink to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-t from-ink to-transparent" />
+
+      <div className="mx-auto max-w-[1180px] px-4 lg:px-8">
+        <h2 className="text-center font-display text-[40px] font-extrabold leading-[1.02] tracking-[-0.02em] lg:text-[64px]">
+          Elige tu producto
+        </h2>
+        <p className="mt-2 text-center text-[16px] leading-snug text-[#FBF2E0]/90 lg:text-[22px]">
+          Todos incluyen Renovo Básico <strong className="font-semibold text-[#FBF2E0]">sin mensualidad.</strong>
+        </p>
+
+        <ul className="mt-7 flex flex-col gap-3 lg:mt-10 lg:grid lg:grid-cols-3 lg:gap-5">
+          {PRODUCTOS.map((p) => (
+            <li
+              key={p.nombre}
+              className="flex items-center gap-4 rounded-2xl border border-[#FBF2E0]/70 bg-ink/80 p-2.5 lg:flex-col lg:items-stretch lg:gap-0 lg:overflow-hidden lg:p-0"
+            >
+              <Image
+                src={p.img}
+                alt={p.alt}
+                width={716}
+                height={724}
+                sizes="(min-width: 1024px) 33vw, 50vw"
+                className="aspect-[4/3] w-[48%] shrink-0 rounded-xl object-cover lg:aspect-[4/3] lg:w-full lg:rounded-none lg:border-b lg:border-[#FBF2E0]/70"
+              />
+              <div className="min-w-0 lg:px-7 lg:py-5">
+                <h3 className="font-display text-[22px] font-bold leading-tight lg:text-[30px]">{p.nombre}</h3>
+                <p className="mt-1 font-display text-[34px] font-extrabold leading-none lg:text-[48px]">{p.precio}</p>
+                {p.despues && (
+                  <p className="mt-2 text-[13px] leading-snug text-[#FBF2E0]/85 lg:text-[17px]">
+                    Desde el 1 de enero, {p.despues}
+                  </p>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-8 flex justify-center lg:mt-10">
+          <a
+            href="#plan-pro"
+            className="flex items-center gap-3 rounded-full bg-[#FBF2E0] px-10 py-3.5 text-[17px] font-bold text-ink transition-opacity hover:opacity-90 lg:px-14 lg:py-4 lg:text-[22px]"
+          >
+            Ver más detalles
+            <ArrowRight className="h-5 w-5" aria-hidden />
+          </a>
+        </div>
+        <p className="mt-4 text-center text-[14px] text-[#FBF2E0]/90 lg:text-[17px]">
+          Envío gratis a todo Chile desde $29.990 · Venta con factura
+        </p>
+      </div>
+    </section>
+  );
+}

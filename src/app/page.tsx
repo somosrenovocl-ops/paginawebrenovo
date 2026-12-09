@@ -1,4 +1,5 @@
 import Hero from "@/components/Hero";
+import Productos from "@/components/Productos";
 import Plataforma from "@/components/Plataforma";
 import Planes from "@/components/Planes";
 import Beneficios, { Funciones } from "@/components/Beneficios";
@@ -9,6 +10,7 @@ export default function Home() {
     <main>
       <Hero />
       <Funciones />
+      <Productos />
       <Plataforma />
       <Planes />
       <Beneficios />
