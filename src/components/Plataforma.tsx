@@ -77,10 +77,10 @@ export default function Plataforma() {
           // Bordes difuminados con máscara (se desvanecen suave hacia el negro)
           style={{
             maskImage:
-              "linear-gradient(to bottom, transparent 0%, #000 22%, #000 86%, transparent 100%), linear-gradient(to left, transparent 0%, #000 10%)",
+              "linear-gradient(to bottom, transparent 0%, #000 22%, #000 80%, transparent 99%), linear-gradient(to left, transparent 0%, #000 10%)",
             maskComposite: "intersect",
             WebkitMaskImage:
-              "linear-gradient(to bottom, transparent 0%, #000 22%, #000 86%, transparent 100%), linear-gradient(to left, transparent 0%, #000 10%)",
+              "linear-gradient(to bottom, transparent 0%, #000 22%, #000 80%, transparent 99%), linear-gradient(to left, transparent 0%, #000 10%)",
             WebkitMaskComposite: "source-in",
           }}
         >
