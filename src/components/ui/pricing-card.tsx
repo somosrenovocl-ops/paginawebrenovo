@@ -10,6 +10,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Check, X } from "lucide-react";
+import { PlanCarousel } from "@/components/ui/plan-carousel";
 
 // Adaptado del componente de precios de shadcn para Renovo.
 // Sin selector mensual/anual: Renovo no tiene precio anual.
@@ -84,9 +85,7 @@ const PricingComponent: React.FC<PricingComponentProps> = ({
   const isIncluded = (plan: PriceTier, name: string) =>
     plan.features.find((f) => f.name === name)?.isIncluded ?? false;
 
-  const PricingCards = (
-    <div className="grid gap-6 md:grid-cols-3 md:gap-5 lg:gap-8">
-      {plans.map((plan) => {
+  const cards = plans.map((plan) => {
         const isFeatured = plan.isPopular;
         const included = plan.features.filter((f) => f.isIncluded);
         const shown = included.length ? included.slice(0, 6) : plan.features.slice(0, 3);
@@ -155,8 +154,17 @@ const PricingComponent: React.FC<PricingComponentProps> = ({
             )}
           </Card>
         );
-      })}
-    </div>
+      });
+
+  const PricingCards = (
+    <>
+      {/* Celular: carrusel giratorio */}
+      <PlanCarousel className="md:hidden" initial={1}>
+        {cards}
+      </PlanCarousel>
+      {/* Computador: las tres lado a lado */}
+      <div className="hidden gap-5 md:grid md:grid-cols-3 lg:gap-8">{cards}</div>
+    </>
   );
 
   const ComparisonTable = (
