@@ -39,7 +39,6 @@ const FUNCIONES = [
   { Icon: MapPin, title: "Que te encuentren", text: "Comparte horario, ubicación y Wi-Fi." },
 ];
 
-// TODO: reemplazar por las fotos originales en alta resolución
 const USOS = [
   { img: "/img/uso-instagram.jpg", title: "Vendes por Instagram", text: "Del catálogo en tu bio al pedido por WhatsApp." },
   { img: "/img/uso-barberia.jpg", title: "Atiendes con hora", text: "Reservan un corte y suman un sello al volver." },
@@ -120,7 +119,7 @@ export default function Beneficios() {
               key={u.title}
               className="w-[78%] shrink-0 snap-center snap-always overflow-hidden rounded-xl border border-cream/25 bg-[#1a1a1a] lg:w-auto"
             >
-              <Image src={u.img} alt="" width={210} height={145} className="aspect-[3/2] w-full object-cover" />
+              <Image src={u.img} alt="" width={1536} height={1024} sizes="(min-width: 1024px) 25vw, 78vw" className="aspect-[3/2] w-full object-cover" />
               <div className="px-4 py-2.5 lg:px-5 lg:py-3">
                 <h3 className="font-display text-[19px] font-bold leading-tight lg:text-[20px]">{u.title}</h3>
                 <p className="mt-0.5 text-[14px] leading-snug text-cream/90 lg:text-[16px]">{u.text}</p>
