@@ -5,10 +5,10 @@ import Image from "next/image";
 import SilkBackground from "./SilkBackground";
 
 const NAV = [
-  { label: "Cómo funciona", href: "#como-funciona" },
+  { label: "Funciones", href: "#funciones" },
   { label: "Productos", href: "#productos" },
-  { label: "Plan Pro", href: "#plan-pro" },
-  { label: "Preguntas", href: "#preguntas" },
+  { label: "Planes", href: "#plan-pro" },
+  { label: "Contáctanos", href: "#contacto" },
 ];
 
 const HERO_IMG = "/img/hero-stand.jpg";
@@ -44,12 +44,6 @@ export default function Hero() {
           ))}
         </nav>
         <div className="flex items-center gap-4">
-          <a
-            href="#productos"
-            className="rounded-full bg-cream px-5 py-2 text-[14px] font-bold text-ink lg:px-7 lg:py-3 lg:text-[18px]"
-          >
-            Comprar
-          </a>
           <button
             aria-label="Abrir menú"
             aria-expanded={open}
@@ -75,7 +69,7 @@ export default function Hero() {
 
       {/* Texto */}
       <div className="flex flex-1 flex-col px-6 pt-10 lg:justify-center lg:px-14 lg:pt-0">
-        <h1 className="font-display text-[42px] font-black leading-[0.95] tracking-[-0.03em] lg:text-[clamp(56px,5.6vw,86px)]">
+        <h1 className="font-display text-[42px] font-black leading-[0.95] tracking-[-0.03em] lg:text-[clamp(56px,5.6vw,86px)] text-[#FBF2E0]">
           Todo tu negocio,
           <br />a un toque de
           <br />tus clientes
@@ -88,7 +82,7 @@ export default function Hero() {
             href="#productos"
             className="rounded-full bg-cream py-3 text-center text-[16px] font-bold text-ink lg:px-12 lg:py-4 lg:text-[22px]"
           >
-            Comprar
+            Ver productos
           </a>
           <a
             href="#pruebalo"
@@ -124,8 +118,8 @@ export default function Hero() {
       </div>
 
       {/* Franja inferior */}
-      <p className="mt-auto px-6 pb-6 pt-4 text-[14px] leading-snug lg:px-14 lg:pb-10 lg:pt-0 lg:text-[17px]">
-        Hecho en Chile <span className="mx-1">•</span> Envío gratis a todo Chile desde $29.990{" "}
+      <p className="mt-auto px-6 pb-6 pt-4 text-center text-[14px] leading-snug lg:px-14 lg:pb-10 lg:pt-0 lg:text-left lg:text-[17px]">
+        Envío gratis a todo Chile desde $29.990{" "}
         <span className="mx-1">•</span> Precio de lanzamiento hasta el 31 de diciembre
       </p>
     </section>
