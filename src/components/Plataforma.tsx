@@ -113,7 +113,7 @@ export default function Plataforma() {
       </div>
 
       {/* ---------- Celular ---------- */}
-      <div className="px-6 pt-10 pb-10 lg:hidden">
+      <div className="bg-ink px-6 pt-10 pb-10 lg:hidden">
         <h2 className="text-center font-display text-[25px] font-extrabold leading-[1.08]">
           Una sola plataforma.
           <br />
