@@ -1,29 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import Link from "next/link";
 import Image from "next/image";
 import SilkBackground from "./SilkBackground";
 
-const NAV = [
-  { label: "Funciones", href: "#funciones" },
-  { label: "Productos", href: "#productos" },
-  { label: "Planes", href: "#plan-pro" },
-  { label: "Contáctanos", href: "#contacto" },
-];
-
 const HERO_IMG = "/img/hero-stand.jpg";
 
-function Logo() {
-  return (
-    <a href="#" className="font-display text-[28px] font-black text-white tracking-tight leading-none lg:text-[34px]">
-      renovo
-    </a>
-  );
-}
-
 export default function Hero() {
-  const [open, setOpen] = useState(false);
-
   return (
     <section className="relative isolate flex min-h-svh flex-col overflow-hidden bg-ink text-[#FBF2E0]">
       <SilkBackground className="-z-20" />
@@ -32,40 +15,8 @@ export default function Hero() {
       {/* Degradado al final: funde la portada con el negro de la sección siguiente */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-[5] h-48 bg-gradient-to-b from-transparent to-ink lg:h-56" />
 
-      {/* Header */}
-      <header className="flex items-center justify-between px-6 pt-6 lg:px-14 lg:pt-6">
-        <Logo />
-        <nav className="hidden items-center gap-7 text-[17px] lg:flex">
-          {NAV.map((n, i) => (
-            <span key={n.href} className="flex items-center gap-7">
-              {i > 0 && <span className="h-1 w-1 rounded-full bg-[#FBF2E0]" />}
-              <a href={n.href} className="hover:opacity-70">{n.label}</a>
-            </span>
-          ))}
-        </nav>
-        <div className="flex items-center gap-4">
-          <button
-            aria-label="Abrir menú"
-            aria-expanded={open}
-            onClick={() => setOpen(!open)}
-            className="flex flex-col gap-[6px] lg:hidden"
-          >
-            <span className="h-[2px] w-7 bg-[#FBF2E0]" />
-            <span className="h-[2px] w-7 bg-[#FBF2E0]" />
-            <span className="h-[2px] w-7 bg-[#FBF2E0]" />
-          </button>
-        </div>
-      </header>
-
-      {open && (
-        <nav className="mx-6 mt-3 flex flex-col rounded-2xl bg-ink/95 p-4 text-lg lg:hidden">
-          {NAV.map((n) => (
-            <a key={n.href} href={n.href} onClick={() => setOpen(false)} className="py-2">
-              {n.label}
-            </a>
-          ))}
-        </nav>
-      )}
+      {/* Espacio de la cabecera fija (va fuera de la portada, en page.tsx) */}
+      <div aria-hidden className="h-[92px] lg:h-[86px]" />
 
       {/* Texto */}
       <div className="flex flex-1 flex-col px-6 pt-10 lg:justify-center lg:px-14 lg:pt-0">
@@ -78,12 +29,12 @@ export default function Hero() {
           Una sola plataforma que trabaja por tu negocio mientras tú atiendes.
         </p>
         <div className="mt-6 flex flex-col gap-3 lg:mt-10 lg:flex-row lg:gap-5">
-          <a
-            href="#productos"
+          <Link
+            href="/productos"
             className="rounded-full bg-[#FBF2E0] py-3 text-center text-[16px] font-bold text-ink lg:px-12 lg:py-4 lg:text-[22px]"
           >
             Ver productos
-          </a>
+          </Link>
           <a
             href="#pruebalo"
             className="rounded-full border-2 border-[#FBF2E0] py-3 text-center text-[16px] font-bold lg:px-12 lg:py-4 lg:text-[22px]"

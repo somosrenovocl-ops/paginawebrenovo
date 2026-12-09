@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Archivo, Figtree, Fraunces } from "next/font/google";
 import "./globals.css";
+import { CarritoProvider } from "@/components/Carrito";
 
 const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"], weight: ["700", "800", "900"] });
 const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], style: ["italic"], weight: ["900"] });
@@ -14,7 +15,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="es" className={`${archivo.variable} ${figtree.variable} ${fraunces.variable} h-full antialiased`}>
-      <body className="min-h-full bg-ink text-cream font-sans">{children}</body>
+      <body className="min-h-full bg-ink text-cream font-sans">
+        <CarritoProvider>{children}</CarritoProvider>
+      </body>
     </html>
   );
 }

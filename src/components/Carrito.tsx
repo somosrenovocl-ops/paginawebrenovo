@@ -1,0 +1,175 @@
+"use client";
+
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { Minus, Plus, ShoppingCart, X } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+export interface ItemCarrito {
+  id: string;
+  nombre: string;
+  /** Precio en pesos, sin puntos */
+  precio: number;
+  cantidad: number;
+}
+
+interface CarritoCtx {
+  items: ItemCarrito[];
+  total: number;
+  agregar: (item: Omit<ItemCarrito, "cantidad">) => void;
+  cambiar: (id: string, delta: number) => void;
+  abierto: boolean;
+  setAbierto: (v: boolean) => void;
+}
+
+const Ctx = createContext<CarritoCtx | null>(null);
+const KEY = "renovo-carrito";
+
+export const pesos = (n: number) => "$" + n.toLocaleString("es-CL");
+export const aNumero = (precio: string) => Number(precio.replace(/\D/g, ""));
+
+export function CarritoProvider({ children }: { children: React.ReactNode }) {
+  const [items, setItems] = useState<ItemCarrito[]>([]);
+  const [abierto, setAbierto] = useState(false);
+
+  // Se guarda en el navegador para no perderlo al cambiar de página
+  useEffect(() => {
+    try {
+      const guardado = localStorage.getItem(KEY);
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      if (guardado) setItems(JSON.parse(guardado));
+    } catch {}
+  }, []);
+  useEffect(() => {
+    localStorage.setItem(KEY, JSON.stringify(items));
+  }, [items]);
+
+  const value = useMemo<CarritoCtx>(() => {
+    const agregar: CarritoCtx["agregar"] = (item) =>
+      setItems((prev) => {
+        const hay = prev.find((i) => i.id === item.id);
+        return hay
+          ? prev.map((i) => (i.id === item.id ? { ...i, cantidad: i.cantidad + 1 } : i))
+          : [...prev, { ...item, cantidad: 1 }];
+      });
+    const cambiar: CarritoCtx["cambiar"] = (id, delta) =>
+      setItems((prev) =>
+        prev.map((i) => (i.id === id ? { ...i, cantidad: i.cantidad + delta } : i)).filter((i) => i.cantidad > 0),
+      );
+    return {
+      items,
+      total: items.reduce((s, i) => s + i.cantidad, 0),
+      agregar,
+      cambiar,
+      abierto,
+      setAbierto,
+    };
+  }, [items, abierto]);
+
+  return (
+    <Ctx.Provider value={value}>
+      {children}
+      <PanelCarrito />
+    </Ctx.Provider>
+  );
+}
+
+export function useCarrito() {
+  const c = useContext(Ctx);
+  if (!c) throw new Error("useCarrito debe usarse dentro de CarritoProvider");
+  return c;
+}
+
+export function IconoCarrito({ className }: { className?: string }) {
+  const { total, setAbierto } = useCarrito();
+  return (
+    <button
+      type="button"
+      onClick={() => setAbierto(true)}
+      aria-label={total ? `Abrir carrito, ${total} productos` : "Abrir carrito"}
+      className={cn("relative shrink-0 rounded-full p-1 hover:opacity-80", className)}
+    >
+      <ShoppingCart className="h-7 w-7" strokeWidth={2} />
+      {total > 0 && (
+        <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#FBF2E0] px-1 text-[12px] font-bold text-ink">
+          {total}
+        </span>
+      )}
+    </button>
+  );
+}
+
+function PanelCarrito() {
+  const { items, abierto, setAbierto, cambiar } = useCarrito();
+  const subtotal = items.reduce((s, i) => s + i.precio * i.cantidad, 0);
+
+  useEffect(() => {
+    if (!abierto) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setAbierto(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [abierto, setAbierto]);
+
+  return (
+    <div
+      className={cn("fixed inset-0 z-[60] transition-opacity", abierto ? "opacity-100" : "pointer-events-none opacity-0")}
+      aria-hidden={!abierto}
+    >
+      <div className="absolute inset-0 bg-black/70" onClick={() => setAbierto(false)} />
+      <aside
+        role="dialog"
+        aria-modal="true"
+        aria-label="Carrito"
+        className={cn(
+          "absolute inset-y-0 right-0 flex w-full max-w-md flex-col border-l border-[#FBF2E0]/30 bg-ink text-[#FBF2E0] transition-transform duration-300",
+          abierto ? "translate-x-0" : "translate-x-full",
+        )}
+      >
+        <div className="flex items-center justify-between border-b border-[#FBF2E0]/20 px-6 py-5">
+          <h2 className="font-display text-[26px] font-bold">Tu carrito</h2>
+          <button type="button" aria-label="Cerrar carrito" onClick={() => setAbierto(false)} className="rounded-full p-1 hover:bg-[#FBF2E0]/10">
+            <X className="h-6 w-6" />
+          </button>
+        </div>
+
+        {items.length === 0 ? (
+          <p className="flex-1 px-6 py-10 text-center text-[17px] text-[#FBF2E0]/80">Tu carrito está vacío.</p>
+        ) : (
+          <ul className="flex-1 divide-y divide-[#FBF2E0]/15 overflow-y-auto px-6">
+            {items.map((i) => (
+              <li key={i.id} className="flex items-center gap-4 py-4">
+                <div className="min-w-0 flex-1">
+                  <p className="font-display text-[18px] font-bold leading-tight">{i.nombre}</p>
+                  <p className="text-[15px] text-[#FBF2E0]/80">{pesos(i.precio)}</p>
+                </div>
+                <div className="flex items-center rounded-full border border-[#FBF2E0]/50">
+                  <button type="button" aria-label={`Quitar un ${i.nombre}`} onClick={() => cambiar(i.id, -1)} className="p-2 hover:opacity-70">
+                    <Minus className="h-4 w-4" />
+                  </button>
+                  <span className="w-6 text-center font-semibold">{i.cantidad}</span>
+                  <button type="button" aria-label={`Agregar un ${i.nombre}`} onClick={() => cambiar(i.id, 1)} className="p-2 hover:opacity-70">
+                    <Plus className="h-4 w-4" />
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <div className="border-t border-[#FBF2E0]/20 px-6 py-5">
+          <div className="flex items-baseline justify-between">
+            <span className="text-[17px]">Subtotal</span>
+            <span className="font-display text-[28px] font-extrabold">{pesos(subtotal)}</span>
+          </div>
+          <p className="mt-1 text-[13px] text-[#FBF2E0]/70">Envío gratis a todo Chile desde $29.990</p>
+          <button
+            type="button"
+            disabled={items.length === 0}
+            className="mt-4 w-full rounded-2xl bg-[#FBF2E0] py-3.5 text-[18px] font-bold text-ink transition-opacity hover:opacity-90 disabled:opacity-40"
+          >
+            Continuar al pago
+          </button>
+        </div>
+      </aside>
+    </div>
+  );
+}

@@ -1,0 +1,251 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Image from "next/image";
+import { Check, ShoppingCart, X } from "lucide-react";
+import { aNumero, useCarrito } from "./Carrito";
+import { cn } from "@/lib/utils";
+
+type Foto = "stand" | "tarjeta" | "mesa";
+const IMG: Record<Foto, string> = {
+  stand: "/img/producto-stand.jpg",
+  tarjeta: "/img/producto-tarjeta.jpg",
+  mesa: "/img/producto-mesa.jpg",
+};
+
+interface Ficha {
+  uso: string;
+  medidas: string;
+  material: string;
+  compatibilidad: string;
+}
+
+const COMPATIBLE =
+  "Se abre acercando cualquier celular con NFC (iPhone XS o más nuevo y la mayoría de los Android). Si el celular no tiene NFC, se escanea el código QR con la cámara.";
+
+const PRODUCTOS: {
+  id: Foto;
+  nombre: string;
+  uso: string;
+  precio: string;
+  despues?: string;
+  ficha: Ficha;
+}[] = [
+  {
+    id: "stand",
+    nombre: "Stand",
+    uso: "Para el mesón o la caja.",
+    precio: "$19.990",
+    despues: "$24.990",
+    ficha: { uso: "Se para solo sobre el mesón o junto a la caja.", medidas: "Por confirmar", material: "Acrílico negro con impresión blanca", compatibilidad: COMPATIBLE },
+  },
+  {
+    id: "tarjeta",
+    nombre: "Tarjeta",
+    uso: "Para llevar contigo y compartir tu negocio.",
+    precio: "$9.990",
+    despues: "$12.990",
+    ficha: { uso: "Cabe en la billetera: la acercas al celular de tu cliente.", medidas: "Por confirmar", material: "PVC negro con impresión blanca", compatibilidad: COMPATIBLE },
+  },
+  {
+    id: "mesa",
+    nombre: "Tarjeta de mesa",
+    uso: "Adhesiva, para abrir la carta desde la mesa.",
+    precio: "$8.990",
+    ficha: { uso: "Se pega en la mesa y abre la carta o el pedido por mesa.", medidas: "Por confirmar", material: "PVC negro adhesivo con impresión blanca", compatibilidad: COMPATIBLE },
+  },
+];
+
+const PACKS: {
+  nombre: string;
+  detalle?: string;
+  fotos: Foto[];
+  precio: string;
+  despues: string;
+  recomendado?: boolean;
+}[] = [
+  { nombre: "Stand + tarjeta", fotos: ["stand", "tarjeta"], precio: "$26.990", despues: "$32.990", recomendado: true },
+  { nombre: "Pack 3 tarjetas", fotos: ["tarjeta"], precio: "$24.990", despues: "$29.990" },
+  { nombre: "Pack 6 tarjetas de mesa", fotos: ["mesa"], precio: "$34.990", despues: "$39.990" },
+  { nombre: "Pack 12 tarjetas de mesa", fotos: ["mesa"], precio: "$59.990", despues: "$69.990" },
+  { nombre: "Combo local", detalle: "1 stand + 6 tarjetas de mesa", fotos: ["stand", "mesa"], precio: "$49.990", despues: "$54.990" },
+];
+
+// Miniatura: una foto, o dos superpuestas cuando el pack combina productos
+function Miniatura({ fotos, className }: { fotos: Foto[]; className?: string }) {
+  if (fotos.length === 1) {
+    return (
+      <Image src={IMG[fotos[0]]} alt="" width={716} height={724} sizes="40vw"
+        className={cn("aspect-[4/3] rounded-xl object-cover", className)} />
+    );
+  }
+  return (
+    <div className={cn("relative aspect-[4/3] overflow-hidden rounded-xl bg-[#c9b8a6]", className)}>
+      <Image src={IMG[fotos[0]]} alt="" width={716} height={724} sizes="25vw"
+        className="absolute inset-y-0 left-0 h-full w-[62%] object-cover" />
+      <Image src={IMG[fotos[1]]} alt="" width={716} height={724} sizes="25vw"
+        className="absolute bottom-[8%] right-[4%] w-[52%] rounded-lg border-2 border-ink object-cover shadow-lg" />
+    </div>
+  );
+}
+
+function BotonCarrito({ id, nombre, precio, className }: { id: string; nombre: string; precio: string; className?: string }) {
+  const { agregar } = useCarrito();
+  const [listo, setListo] = useState(false);
+
+  useEffect(() => {
+    if (!listo) return;
+    const t = setTimeout(() => setListo(false), 1600);
+    return () => clearTimeout(t);
+  }, [listo]);
+
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        agregar({ id, nombre, precio: aNumero(precio) });
+        setListo(true);
+      }}
+      aria-live="polite"
+      className={cn(
+        "flex items-center justify-center gap-2.5 rounded-2xl bg-[#FBF2E0] font-bold text-ink transition-opacity hover:opacity-90",
+        className,
+      )}
+    >
+      {listo ? (
+        <>
+          <Check className="h-5 w-5 lg:h-6 lg:w-6" strokeWidth={2.6} aria-hidden />
+          Agregado
+        </>
+      ) : (
+        <>
+          <ShoppingCart className="h-5 w-5 lg:h-6 lg:w-6" strokeWidth={2.2} aria-hidden />
+          Agregar al carrito
+        </>
+      )}
+    </button>
+  );
+}
+
+export default function Catalogo() {
+  const [tab, setTab] = useState<"productos" | "packs">("productos");
+  const [ficha, setFicha] = useState<(typeof PRODUCTOS)[number] | null>(null);
+
+  // Cierra la ficha con Escape
+  useEffect(() => {
+    if (!ficha) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setFicha(null);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [ficha]);
+
+  return (
+    <div className="mx-auto max-w-[1180px] px-5 pb-14 pt-6 lg:px-10 lg:pt-8">
+      <h1 className="font-display text-[40px] font-extrabold leading-[1.02] tracking-[-0.02em] lg:text-[60px]">
+        Productos y packs
+      </h1>
+      <p className="mt-1 text-[17px] text-[#FBF2E0]/90 lg:text-[24px]">
+        Tu compra incluye Renovo Básico sin mensualidad.
+      </p>
+
+      <div className="mt-5 flex flex-col gap-3 border-[#FBF2E0]/60 lg:flex-row lg:items-center lg:justify-between lg:border-b lg:pb-3">
+        <div role="tablist" className="flex gap-2.5">
+          {(["productos", "packs"] as const).map((t) => (
+            <button
+              key={t}
+              role="tab"
+              aria-selected={tab === t}
+              onClick={() => setTab(t)}
+              className={cn(
+                "w-[44%] rounded-xl border py-2.5 text-[18px] font-semibold capitalize transition-colors sm:w-48 lg:text-[20px]",
+                tab === t ? "border-[#FBF2E0] bg-[#FBF2E0] text-ink" : "border-[#FBF2E0]/60 text-[#FBF2E0] hover:bg-[#FBF2E0]/10",
+              )}
+            >
+              {t}
+            </button>
+          ))}
+        </div>
+        <p className="text-[15px] text-[#FBF2E0]/90 lg:text-[17px]">Precios de lanzamiento hasta el 31 de diciembre</p>
+      </div>
+
+      {tab === "productos" ? (
+        <ul className="mt-6 grid gap-4 md:grid-cols-3 lg:gap-6">
+          {PRODUCTOS.map((p) => (
+            <li key={p.id} className="flex flex-col overflow-hidden rounded-2xl border border-[#FBF2E0]/50 text-center">
+              <Image src={IMG[p.id]} alt={p.nombre} width={716} height={724} sizes="(min-width: 768px) 33vw, 100vw"
+                className="aspect-[3/2] w-full object-cover" />
+              <div className="flex flex-1 flex-col items-center px-5 pb-5 pt-4">
+                <h2 className="font-display text-[26px] font-bold lg:text-[30px]">{p.nombre}</h2>
+                <p className="mt-1 text-[15px] text-[#FBF2E0]/90 lg:text-[17px]">{p.uso}</p>
+                <p className="mt-3 font-display text-[44px] font-extrabold leading-none lg:text-[54px]">{p.precio}</p>
+                <p className="mt-2 min-h-[1.4em] text-[15px] text-[#FBF2E0]/85 lg:text-[17px]">
+                  {p.despues && `Desde el 1 de enero, ${p.despues}`}
+                </p>
+                <BotonCarrito id={p.id} nombre={p.nombre} precio={p.precio} className="mt-auto w-full max-w-[22rem] py-3 text-[18px] lg:text-[22px]" />
+                <button type="button" onClick={() => setFicha(p)} className="mt-3 text-[16px] underline underline-offset-4 hover:opacity-70 lg:text-[18px]">
+                  Ver ficha
+                </button>
+              </div>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <ul className="mt-6 grid gap-3 lg:grid-cols-2 lg:gap-5">
+          {PACKS.map((p) => (
+            <li key={p.nombre} className="flex items-center gap-3 rounded-2xl border border-[#FBF2E0]/50 p-2.5 sm:gap-5 sm:p-3">
+              <Miniatura fotos={p.fotos} className="w-[30%] shrink-0 sm:w-[32%]" />
+              <div className="min-w-0 flex-1">
+                <h2 className="font-display text-[17px] font-bold leading-tight sm:text-[22px]">{p.nombre}</h2>
+                {p.detalle && <p className="text-[13px] text-[#FBF2E0]/90 sm:text-[16px]">{p.detalle}</p>}
+                {p.recomendado && (
+                  <span className="mt-1 inline-block rounded-lg bg-[#FBF2E0] px-2.5 py-0.5 text-[12px] font-bold text-ink sm:text-[14px]">
+                    Recomendado
+                  </span>
+                )}
+                <p className="mt-1 font-display text-[26px] font-extrabold leading-none sm:text-[36px]">{p.precio}</p>
+                <p className="mt-1 text-[12px] text-[#FBF2E0]/85 sm:text-[15px]">Desde el 1 de enero, {p.despues}</p>
+              </div>
+              <BotonCarrito id={p.nombre} nombre={p.nombre} precio={p.precio} className="shrink-0 flex-col gap-1 px-2.5 py-2 text-[12px] leading-tight sm:flex-row sm:px-4 sm:py-3 sm:text-[16px]" />
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <p className="mt-8 text-center text-[16px] text-[#FBF2E0]/90 lg:text-[19px]">¿Necesitas factura? Pídela al comprar.</p>
+
+      {/* Ficha: panel que se cierra y deja al cliente donde estaba */}
+      {ficha && (
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 sm:items-center" onClick={() => setFicha(null)}>
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Ficha de ${ficha.nombre}`}
+            onClick={(e) => e.stopPropagation()}
+            className="max-h-[90svh] w-full max-w-lg overflow-y-auto rounded-t-3xl border border-[#FBF2E0]/40 bg-ink p-6 sm:rounded-3xl"
+          >
+            <div className="flex items-start justify-between gap-4">
+              <h2 className="font-display text-[28px] font-bold">{ficha.nombre}</h2>
+              <button type="button" aria-label="Cerrar" onClick={() => setFicha(null)} className="rounded-full p-1 hover:bg-[#FBF2E0]/10">
+                <X className="h-6 w-6" />
+              </button>
+            </div>
+            <dl className="mt-4 divide-y divide-[#FBF2E0]/20 text-[16px]">
+              {([
+                ["Uso", ficha.ficha.uso],
+                ["Medidas", ficha.ficha.medidas],
+                ["Material", ficha.ficha.material],
+                ["Compatibilidad", ficha.ficha.compatibilidad],
+              ] as const).map(([k, v]) => (
+                <div key={k} className="py-3">
+                  <dt className="text-[13px] font-semibold uppercase tracking-wider text-[#FBF2E0]/60">{k}</dt>
+                  <dd className="mt-1 leading-snug">{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <BotonCarrito id={ficha.id} nombre={ficha.nombre} precio={ficha.precio} className="mt-4 w-full py-3 text-[18px]" />
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

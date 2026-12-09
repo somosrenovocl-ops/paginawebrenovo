@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import SilkBackground from "./SilkBackground";
 
@@ -54,13 +55,13 @@ export default function Productos() {
         </ul>
 
         <div className="mt-8 flex justify-center lg:mt-10">
-          <a
-            href="#plan-pro"
+          <Link
+            href="/productos"
             className="flex items-center gap-3 rounded-full bg-[#FBF2E0] px-10 py-3.5 text-[17px] font-bold text-ink transition-opacity hover:opacity-90 lg:px-14 lg:py-4 lg:text-[22px]"
           >
             Ver más detalles
             <ArrowRight className="h-5 w-5" aria-hidden />
-          </a>
+          </Link>
         </div>
         <p className="mt-4 text-center text-[14px] text-[#FBF2E0]/90 lg:text-[17px]">
           Envío gratis a todo Chile desde $29.990 · Venta con factura
