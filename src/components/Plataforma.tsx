@@ -72,10 +72,12 @@ export default function Plataforma() {
       {/* ---------- Computador ---------- */}
       <div className="relative hidden min-h-[720px] items-center lg:flex">
         {/* Foto (izquierda), se funde con el negro hacia la derecha y abajo */}
-        <div className="absolute inset-y-0 left-0 w-[53%]">
-          <Image src={FOTO} alt="Stand y tarjetas NFC de Renovo sobre un mesón" fill sizes="53vw" className="object-cover object-left" />
-          <div className="absolute inset-0 bg-gradient-to-l from-ink via-transparent via-25% to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-ink to-transparent" />
+        <div className="absolute left-0 top-1/2 w-[50%] -translate-y-1/2">
+          <Image src={FOTO} alt="Stand y tarjetas NFC de Renovo sobre un mesón" width={1399} height={1124} sizes="50vw" className="h-auto w-full" />
+          {/* bordes fundidos con el negro, sin tapar las tarjetas */}
+          <div className="absolute inset-y-0 right-0 w-[6%] bg-gradient-to-l from-ink to-transparent" />
+          <div className="absolute inset-x-0 top-0 h-[16%] bg-gradient-to-b from-ink to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-[6%] bg-gradient-to-t from-ink to-transparent" />
         </div>
 
         <div className="relative ml-auto w-[46%] py-16 pr-[5vw]">
