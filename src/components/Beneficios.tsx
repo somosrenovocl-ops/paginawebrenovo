@@ -3,9 +3,10 @@
 import { useState } from "react";
 import Image from "next/image";
 import {
+  BookOpenText,
+  ChevronDown,
   CreditCard,
   Star,
-  ShoppingBag,
   ShoppingCart,
   CalendarDays,
   Stamp,
@@ -14,29 +15,15 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-// Tarjeta con ondas de contacto (pago)
-function PagoIcon({ className = "" }: { className?: string; strokeWidth?: number }) {
-  return (
-    <span className={cn("flex items-center gap-0.5", className, "w-auto")}>
-      <CreditCard className="h-7 w-7 lg:h-12 lg:w-12" strokeWidth={1.6} />
-      <svg viewBox="0 0 16 24" className="h-5 w-auto lg:h-8" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" aria-hidden>
-        <path d="M3 8a6 6 0 0 1 0 8" />
-        <path d="M7 5a10 10 0 0 1 0 14" />
-        <path d="M11 2a14 14 0 0 1 0 20" />
-      </svg>
-    </span>
-  );
-}
-
 const FUNCIONES = [
-  { Icon: PagoIcon, title: "Que te paguen rápido", text: "Copian tus datos y te envían el comprobante." },
-  { Icon: Star, title: "Más reseñas en Google", text: "Pide la reseña al terminar la atención." },
-  { Icon: ShoppingBag, title: "Mostrar lo que vendes", text: "Carta, catálogo o servicios con foto y precio." },
-  { Icon: ShoppingCart, title: "Vender a cualquier hora", text: "Recibe el carrito por WhatsApp." },
-  { Icon: CalendarDays, title: "Agendar sin mensajes", text: "Ven tus horas libres y reservan solos." },
-  { Icon: Stamp, title: "Que tus clientes vuelvan", text: "Juntan sellos en su celular y canjean su premio." },
-  { Icon: Users, title: "Más seguidores y contactos", text: "Tus redes y tu WhatsApp, a un toque." },
-  { Icon: MapPin, title: "Que te encuentren", text: "Comparte horario, ubicación y Wi-Fi." },
+  { Icon: CreditCard, title: "Recibe pagos", text: "Tus clientes copian tus datos de transferencia." },
+  { Icon: BookOpenText, title: "Muestra tu carta o catálogo", text: "Comparte tus productos con fotos y precios." },
+  { Icon: CalendarDays, title: "Recibe reservas", text: "Tus clientes eligen un horario disponible.", pro: true },
+  { Icon: Stamp, title: "Fideliza con sellos", text: "Tus clientes juntan sellos y canjean premios.", pro: true },
+  { Icon: Star, title: "Consigue reseñas", text: "Te dejan su reseña en Google al terminar." },
+  { Icon: ShoppingCart, title: "Recibe pedidos", text: "Arman su carrito y te llega por WhatsApp.", pro: true },
+  { Icon: Users, title: "Suma seguidores", text: "Tus redes y tu WhatsApp, a un toque." },
+  { Icon: MapPin, title: "Que te encuentren", text: "Tu horario, ubicación y Wi-Fi en un lugar." },
 ];
 
 const USOS = [
@@ -64,25 +51,27 @@ function Onda({ className = "" }: { className?: string }) {
   );
 }
 
-export default function Beneficios() {
+export function Funciones() {
   // Tarjeta destacada: la que tocas (celular) o la que tiene el mouse (computador)
-  const [activa, setActiva] = useState(5);
+  const [activa, setActiva] = useState(3);
+  const [todas, setTodas] = useState(false);
+  const visibles = todas ? FUNCIONES : FUNCIONES.slice(0, 4);
 
   return (
-    <section id="funciones" className="relative overflow-hidden bg-ink pb-10 lg:pb-14">
-      <Onda className="mb-2" />
+    <section id="funciones" className="relative overflow-hidden bg-ink pb-12 text-[#FBF2E0] lg:pb-16">
+      <Onda className="mb-4" />
 
-      <div className="mx-auto max-w-[1100px] px-4 lg:px-8">
-        <h2 className="text-center font-display text-[32px] font-extrabold leading-[1.05] lg:text-[56px]">
+      <div className="mx-auto max-w-[1180px] px-5 lg:px-8">
+        <h2 className="font-display text-[44px] font-extrabold leading-[0.98] tracking-[-0.02em] lg:text-[64px]">
           Lo que Renovo <br className="lg:hidden" />
           hace por ti
         </h2>
-        <p className="mx-auto mt-3 max-w-[22rem] text-center text-[14px] leading-snug text-cream/90 lg:max-w-none lg:text-[20px]">
-          Elige lo que quieres lograr. Tu página muestra solo eso, en el orden que tú decides.
+        <p className="mt-3 text-[17px] leading-snug text-[#FBF2E0]/90 lg:text-[24px]">
+          Puedes combinar las funciones a tu gusto.
         </p>
 
-        <ul className="mt-6 grid grid-cols-2 gap-2.5 lg:mt-9 lg:grid-cols-4 lg:gap-4">
-          {FUNCIONES.map(({ Icon, title, text }, i) => {
+        <ul className="mt-7 grid grid-cols-2 gap-3 lg:mt-10 lg:grid-cols-4 lg:gap-5">
+          {visibles.map(({ Icon, title, text, pro }, i) => {
             const on = i === activa;
             return (
               <li
@@ -90,22 +79,50 @@ export default function Beneficios() {
                 onMouseEnter={() => setActiva(i)}
                 onClick={() => setActiva(i)}
                 className={cn(
-                  "cursor-pointer rounded-xl border px-3.5 py-3 transition-colors duration-300 lg:rounded-2xl lg:px-6 lg:py-5",
-                  on ? "border-cream bg-cream text-ink" : "border-cream/60 bg-ink text-cream",
+                  "flex cursor-pointer flex-col rounded-2xl border px-4 py-5 transition-colors duration-300 lg:px-7 lg:py-7",
+                  on ? "border-[#FBF2E0] bg-[#FBF2E0] text-ink" : "border-[#FBF2E0]/70 bg-ink text-[#FBF2E0]",
                 )}
               >
-                <Icon className="h-7 w-7 lg:h-12 lg:w-12" strokeWidth={1.6} />
-                <h3 className="mt-2 font-display text-[14px] font-bold leading-tight lg:mt-3 lg:text-[22px]">{title}</h3>
-                <p className={cn("mt-1 text-[11px] leading-snug lg:mt-3 lg:text-[16px]", on ? "text-ink/85" : "text-cream/85")}>
+                <Icon className="h-10 w-10 lg:h-14 lg:w-14" strokeWidth={1.6} />
+                <h3 className="mt-3 font-display text-[19px] font-bold leading-tight lg:mt-5 lg:text-[26px]">{title}</h3>
+                <p className={cn("mt-1.5 text-[14px] leading-snug lg:mt-2 lg:text-[18px]", on ? "text-ink/85" : "text-[#FBF2E0]/85")}>
                   {text}
                 </p>
+                {pro && (
+                  <span
+                    className={cn(
+                      "mt-3 w-fit rounded-full border px-3 py-0.5 text-[12px] font-semibold lg:text-[14px]",
+                      on ? "border-ink/70" : "border-[#FBF2E0]/70",
+                    )}
+                  >
+                    Plan Pro
+                  </span>
+                )}
               </li>
             );
           })}
         </ul>
-      </div>
 
-      <Onda className="mt-6 lg:mt-8" />
+        <div className="mt-8 flex justify-center lg:mt-10">
+          <button
+            type="button"
+            aria-expanded={todas}
+            onClick={() => setTodas(!todas)}
+            className="flex items-center gap-2 rounded-full border-2 border-[#FBF2E0] px-10 py-3 text-[17px] font-bold transition-colors hover:bg-[#FBF2E0]/10 lg:px-14 lg:py-4 lg:text-[22px]"
+          >
+            {todas ? "Ver menos" : `Ver las ${FUNCIONES.length} funciones`}
+            <ChevronDown className={cn("h-5 w-5 transition-transform duration-300", todas && "rotate-180")} aria-hidden />
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default function Beneficios() {
+  return (
+    <section className="relative overflow-hidden bg-ink pb-10 lg:pb-14">
+      <Onda className="mb-2" />
 
       <div className="mx-auto max-w-[1140px] lg:px-6">
         <h2 className="px-4 font-display text-[26px] font-extrabold lg:text-center lg:text-[44px]">
