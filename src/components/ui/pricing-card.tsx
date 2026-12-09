@@ -9,7 +9,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Check, ChevronDown, X } from "lucide-react";
+import { Check, ChevronDown, Minus, X } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import { PlanCarousel } from "@/components/ui/plan-carousel";
 
 // Adaptado del componente de precios de shadcn para Renovo.
@@ -182,70 +183,128 @@ const PricingComponent: React.FC<PricingComponentProps> = ({
           aria-hidden="true"
         />
       </summary>
-      <table className="w-full table-fixed border-t md:table-auto">
-        <colgroup>
-          <col />
-          {plans.map((plan) => (
-            <col key={`col-${plan.id}`} className="w-[3.75rem] sm:w-24 md:w-auto" />
-          ))}
-        </colgroup>
-        <thead>
-          <tr className="bg-muted/60">
-            <th scope="col" className="px-3 py-3 text-left text-xs font-semibold text-foreground/80 md:px-6 md:py-4 md:text-sm">
-              Función
-            </th>
+      {/* Estilo basado en Comparison 02 de Hirael (MIT, Mohammad Shehadeh) */}
+      <div className="border-t px-2 pb-4 pt-2 md:px-6 md:pb-6 md:pt-4">
+        <table className="w-full table-fixed border-collapse text-start md:table-auto">
+          <caption className="sr-only">Comparación de funciones entre Stand simple, Renovo Básico y Renovo Pro</caption>
+          <colgroup>
+            <col />
             {plans.map((plan) => (
-              <th
-                key={`th-${plan.id}`}
-                scope="col"
-                className={cn(
-                  "px-1 py-3 text-center text-xs font-semibold text-foreground/80 md:whitespace-nowrap md:px-6 md:py-4 md:text-sm",
-                  plan.isPopular && "bg-primary/10",
-                )}
-              >
-                <span className="md:hidden">{shortName(plan.name)}</span>
-                <span className="hidden md:inline">{plan.name}</span>
-              </th>
+              <col key={`col-${plan.id}`} className="w-[3.75rem] sm:w-24 md:w-[22%]" />
             ))}
-          </tr>
-        </thead>
-        <tbody>
-          {groups.map((group) => (
-            <React.Fragment key={group.title}>
-              <tr className="border-t">
-                <td
-                  colSpan={plans.length + 1}
-                  className="bg-muted/40 px-3 py-2.5 font-display text-sm font-bold tracking-wide text-foreground md:px-6"
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col" className="p-2 text-start align-bottom md:p-4">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+                  Función
+                </span>
+              </th>
+              {plans.map((plan) => (
+                <th
+                  key={`th-${plan.id}`}
+                  scope="col"
+                  className={cn(
+                    "p-2 text-center align-bottom md:p-4 md:text-start",
+                    plan.isPopular && "rounded-t-xl border border-b-0 border-border bg-card",
+                  )}
                 >
-                  {group.title}
-                </td>
-              </tr>
-              {group.features.map((name) => (
-                <tr key={name} className="border-t transition-colors hover:bg-accent/30">
-                  <td className="px-3 py-3 text-left text-[13px] leading-snug text-foreground/90 md:px-6 md:text-sm">
-                    {name}
-                  </td>
-                  {plans.map((plan) => {
-                    const ok = isIncluded(plan, name);
-                    const Icon = ok ? Check : X;
-                    return (
-                      <td
-                        key={`${plan.id}-${name}`}
-                        className={cn("px-1 py-3 text-center md:px-6", plan.isPopular && "bg-primary/5")}
+                  <span className="flex items-center justify-center gap-2 md:justify-start">
+                    <span className="text-xs font-semibold md:text-base">
+                      <span className="md:hidden">{shortName(plan.name)}</span>
+                      <span className="hidden md:inline">{plan.name}</span>
+                    </span>
+                    {plan.badge && (
+                      <Badge
+                        variant="secondary"
+                        className="hidden text-[10px] uppercase tracking-[0.1em] lg:inline-flex"
                       >
-                        <Icon
-                          className={cn("mx-auto h-4 w-4 md:h-5 md:w-5", ok ? "text-primary" : "text-muted-foreground/50")}
-                          aria-label={ok ? "Incluido" : "No incluido"}
-                        />
-                      </td>
-                    );
-                  })}
-                </tr>
+                        {plan.badge}
+                      </Badge>
+                    )}
+                  </span>
+                  <span className="mt-1 hidden text-sm font-normal text-muted-foreground md:block">
+                    {plan.price}
+                    {plan.priceSuffix && ` ${plan.priceSuffix}`}
+                  </span>
+                </th>
               ))}
-            </React.Fragment>
-          ))}
-        </tbody>
-      </table>
+            </tr>
+          </thead>
+          <tbody>
+            {groups.map((group) => (
+              <React.Fragment key={group.title}>
+                <tr className="border-t border-border">
+                  <th
+                    scope="colgroup"
+                    className="px-2 pb-2 pt-6 text-start font-display text-sm font-bold text-foreground md:px-4"
+                  >
+                    {group.title}
+                  </th>
+                  {plans.map((plan) => (
+                    <td
+                      key={`g-${group.title}-${plan.id}`}
+                      className={cn(plan.isPopular && "border-x border-border bg-card")}
+                    />
+                  ))}
+                </tr>
+                {group.features.map((name) => (
+                  <tr key={name} className="border-t border-border">
+                    <th
+                      scope="row"
+                      className="p-2 text-start text-[13px] font-normal leading-snug text-foreground/90 md:p-4 md:text-sm"
+                    >
+                      {name}
+                    </th>
+                    {plans.map((plan) => {
+                      const ok = isIncluded(plan, name);
+                      return (
+                        <td
+                          key={`${plan.id}-${name}`}
+                          className={cn(
+                            "p-2 align-middle md:p-4",
+                            plan.isPopular && "border-x border-border bg-card",
+                          )}
+                        >
+                          <span className="flex items-center justify-center md:justify-start">
+                            {ok ? (
+                              <Check aria-hidden className="size-4 text-foreground" />
+                            ) : (
+                              <Minus aria-hidden className="size-4 text-muted-foreground/50" />
+                            )}
+                            <span className="sr-only">{ok ? "Incluido" : "No incluido"}</span>
+                          </span>
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
+              </React.Fragment>
+            ))}
+            <tr className="border-t border-border">
+              <td />
+              {plans.map((plan) => (
+                <td
+                  key={`cta-${plan.id}`}
+                  className={cn(
+                    "p-1.5 md:p-4",
+                    plan.isPopular && "rounded-b-xl border-x border-b border-border bg-card",
+                  )}
+                >
+                  {plan.isPopular && plan.buttonLabel && (
+                    <Button asChild size="sm" className="w-full rounded-full px-1 text-xs font-bold md:text-sm">
+                      <a href={plan.href ?? "#productos"}>
+                        <span className="md:hidden">Probar</span>
+                        <span className="hidden md:inline">{plan.buttonLabel}</span>
+                      </a>
+                    </Button>
+                  )}
+                </td>
+              ))}
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </details>
   );
 
