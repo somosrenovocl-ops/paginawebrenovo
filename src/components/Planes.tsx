@@ -1,4 +1,3 @@
-import { CalendarDays, ShoppingCart, Gift, Tag, ChartNoAxesColumn, Layers } from "lucide-react";
 import PricingComponent, { type FeatureGroup, type PriceTier } from "@/components/ui/pricing-card";
 
 const GROUPS: FeatureGroup[] = [
@@ -58,7 +57,7 @@ const PLANS: [PriceTier, PriceTier, PriceTier] = [
   {
     id: "pro",
     name: "Renovo Pro",
-    description: "Todo lo del Básico, más herramientas para atender y fidelizar.",
+    description: "Todo lo de Básico, más herramientas para vender más y que vuelvan.",
     price: "$19.990",
     priceSuffix: "/mes",
     priceNote: "30 días gratis",
@@ -67,17 +66,6 @@ const PLANS: [PriceTier, PriceTier, PriceTier] = [
     buttonLabel: "Probar 30 días gratis",
     href: "#productos",
     features: ALL.map((name) => ({ name, isIncluded: true })),
-    details: {
-      summary: "Agenda, pedidos por WhatsApp, sellos y estadísticas.",
-      items: [
-        { icon: <CalendarDays strokeWidth={1.6} />, title: "Agenda", text: "Horas por profesional, recordatorios, avisos de reserva, lista de espera y cronograma del día." },
-        { icon: <ShoppingCart strokeWidth={1.6} />, title: "Pedidos", text: "Carrito por WhatsApp con productos, tamaños y número de mesa." },
-        { icon: <Gift strokeWidth={1.6} />, title: "Fidelización", text: "Sellos digitales, premios y regalo de cumpleaños." },
-        { icon: <Tag strokeWidth={1.6} />, title: "Promociones", text: "Promoción destacada y carta por horario." },
-        { icon: <ChartNoAxesColumn strokeWidth={1.6} />, title: "Estadísticas", text: "Visitas, botones más tocados, productos más vistos y resumen cada lunes." },
-        { icon: <Layers strokeWidth={1.6} />, title: "Reposición", text: "20 % de descuento al reponer un stand o una tarjeta." },
-      ],
-    },
   },
 ];
 
