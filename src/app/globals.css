@@ -4,5 +4,6 @@
   --color-ink: #101010;
   --color-cream: #f6f1e7;
   --font-sans: var(--font-figtree);
+  --font-serif: var(--font-fraunces);
   --font-display: var(--font-archivo);
 }
