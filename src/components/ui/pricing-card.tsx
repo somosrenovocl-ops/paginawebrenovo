@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/card";
 import { Check, X } from "lucide-react";
 import { PlanCarousel } from "@/components/ui/plan-carousel";
+import { PlanDetails, type DetailItem } from "@/components/ui/plan-details";
 
 // Adaptado del componente de precios de shadcn para Renovo.
 // Sin selector mensual/anual: Renovo no tiene precio anual.
@@ -36,6 +37,8 @@ export interface PriceTier {
   buttonLabel?: string;
   href?: string;
   features: Feature[];
+  /** Resumen + lista desplegable (reemplaza la lista "Incluye") */
+  details?: { summary: string; items: DetailItem[] };
 }
 
 export interface FeatureGroup {
@@ -95,7 +98,7 @@ const PricingComponent: React.FC<PricingComponentProps> = ({
           <Card
             key={plan.id}
             className={cn(
-              "flex flex-col rounded-2xl transition-all duration-300 shadow-md hover:shadow-lg hover:shadow-white/5",
+              "flex h-full flex-col rounded-2xl transition-all duration-300 shadow-md hover:shadow-lg hover:shadow-white/5",
               isFeatured &&
                 "ring-2 ring-primary shadow-xl shadow-primary/10 md:scale-[1.03] md:hover:scale-[1.05]",
               !plan.buttonLabel && "opacity-80",
@@ -126,6 +129,13 @@ const PricingComponent: React.FC<PricingComponentProps> = ({
               </div>
             </CardHeader>
             <CardContent className="flex-grow p-6 pt-0">
+              {plan.details ? (
+                <>
+                  <p className="mb-4 mt-1 text-[15px] leading-snug text-foreground/90">{plan.details.summary}</p>
+                  <PlanDetails items={plan.details.items} />
+                </>
+              ) : (
+                <>
               <h4 className="mb-2 mt-2 text-sm font-semibold text-foreground/80">Incluye:</h4>
               <ul className="list-none">
                 {shown.map((feature) => (
@@ -135,6 +145,8 @@ const PricingComponent: React.FC<PricingComponentProps> = ({
                   <li className="mt-2 text-sm text-muted-foreground">+ {rest} funciones más</li>
                 )}
               </ul>
+                </>
+              )}
             </CardContent>
             {plan.buttonLabel && (
               <CardFooter className="p-6 pt-0">
