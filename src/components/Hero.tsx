@@ -91,7 +91,7 @@ export default function Hero() {
             Comprar
           </a>
           <a
-            href="#como-funciona"
+            href="#pruebalo"
             className="rounded-full border-2 border-cream py-3 text-center text-[16px] font-bold lg:px-12 lg:py-4 lg:text-[22px]"
           >
             Pruébalo en tu celular
