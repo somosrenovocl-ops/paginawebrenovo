@@ -335,5 +335,5 @@ export default function SilkBackground({ className = "" }: { className?: string 
     };
   }, []);
 
-  return <canvas ref={ref} aria-hidden className={`h-full w-full ${className}`} />;
+  return <canvas ref={ref} aria-hidden className={`absolute inset-0 h-full w-full ${className}`} />;
 }

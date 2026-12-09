@@ -75,10 +75,10 @@ export default function Comparativa() {
   return (
     <section
       id="plan-pro"
-      className="relative overflow-hidden bg-ink/60"
+      className="relative overflow-hidden bg-[#0e0e0e]"
       style={{
         backgroundImage:
-          "radial-gradient(ellipse 45% 18% at 88% 2%, rgba(255,255,255,.22), transparent 70%)",
+          "radial-gradient(ellipse 45% 18% at 88% 2%, rgba(255,255,255,.22), transparent 70%), linear-gradient(to bottom, #151515, #0b0b0b)",
       }}
     >
       {/* ---------- Computador: tabla ---------- */}
