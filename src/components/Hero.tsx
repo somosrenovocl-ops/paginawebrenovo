@@ -29,6 +29,8 @@ export default function Hero() {
       <SilkBackground className="-z-20" />
       {/* Oscurece el shader para igualar el tono del diseño */}
       <div className="absolute inset-0 -z-20 bg-ink/60" />
+      {/* Degradado al final: funde la portada con el negro de la sección siguiente */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-[5] h-48 bg-gradient-to-b from-transparent to-ink lg:h-56" />
 
       {/* Header */}
       <header className="flex items-center justify-between px-6 pt-6 lg:px-14 lg:pt-6">
