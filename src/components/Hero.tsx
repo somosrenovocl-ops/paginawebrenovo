@@ -11,8 +11,7 @@ const NAV = [
   { label: "Preguntas", href: "#preguntas" },
 ];
 
-// TODO: reemplazar por la foto final en alta resolución
-const HERO_IMG = "/img/hero-stand-temp.png";
+const HERO_IMG = "/img/hero-stand.jpg";
 
 function Logo() {
   return (
@@ -101,7 +100,7 @@ export default function Hero() {
       {/* Foto: abajo en celular, a la derecha en computador */}
       <div
         className="pointer-events-none relative -z-10 mx-auto mt-6 w-full max-w-[460px]
-                   lg:absolute lg:mt-0 lg:mx-0 lg:bottom-0 lg:left-auto lg:right-0 lg:top-0 lg:w-[52%] lg:max-w-none lg:translate-x-0"
+                   lg:absolute lg:mt-0 lg:mx-0 lg:bottom-0 lg:left-auto lg:right-0 lg:top-0 lg:w-[60%] lg:max-w-none lg:translate-x-0"
         style={{
           maskImage:
             "linear-gradient(to right, transparent 0%, #000 22%), linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%)",
@@ -114,10 +113,11 @@ export default function Hero() {
         <Image
           src={HERO_IMG}
           alt="Celular acercándose al stand NFC de Renovo sobre un mesón"
-          width={690}
-          height={650}
+          width={1609}
+          height={977}
           priority
-          className="h-auto w-full lg:h-full lg:object-cover lg:object-left"
+          sizes="(min-width: 1024px) 60vw, 100vw"
+          className="aspect-[4/3] w-full object-cover object-[78%_center] lg:aspect-auto lg:h-full lg:object-[80%_center]"
         />
       </div>
 

@@ -39,10 +39,8 @@ export default function Problema() {
   return (
     <section className="bg-ink px-6 py-10 lg:px-24 lg:py-16">
       <div className="mx-auto flex max-w-6xl flex-col items-center lg:flex-row lg:items-center lg:justify-center lg:gap-20">
-        <h2 className="text-center font-serif text-[30px] font-black italic leading-[1.05] lg:text-left lg:text-[64px]">
-          ¿Te pasa
-          <br />
-          mientras
+        <h2 className="text-center font-serif text-[30px] font-black italic leading-[1.05] lg:text-left lg:text-[clamp(44px,4.2vw,60px)]">
+          <span className="whitespace-nowrap">¿Te pasa mientras</span>
           <br />
           atiendes?
         </h2>
