@@ -9,7 +9,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Check, X } from "lucide-react";
+import { Check, ChevronDown, X } from "lucide-react";
 import { PlanCarousel } from "@/components/ui/plan-carousel";
 
 // Adaptado del componente de precios de shadcn para Renovo.
@@ -167,12 +167,31 @@ const PricingComponent: React.FC<PricingComponentProps> = ({
     </>
   );
 
+  const shortName = (name: string) => name.replace(/^Renovo\s+/, "").replace(/^Stand simple$/, "Stand");
+
+  // Tabla desplegable: cerrada por defecto, se abre al tocar "Comparar todas las funciones".
+  // En celular se usa la misma tabla, más compacta y con nombres cortos.
   const ComparisonTable = (
-    <div className="hidden overflow-x-auto rounded-2xl border shadow-sm md:block">
-      <table className="min-w-full">
+    <details className="group overflow-hidden rounded-2xl border shadow-sm">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-muted/40 md:px-6 md:py-5 [&::-webkit-details-marker]:hidden">
+        <span className="font-display text-lg font-bold text-foreground md:text-2xl">
+          Comparar todas las funciones
+        </span>
+        <ChevronDown
+          className="h-5 w-5 flex-shrink-0 text-muted-foreground transition-transform duration-300 group-open:rotate-180"
+          aria-hidden="true"
+        />
+      </summary>
+      <table className="w-full table-fixed border-t md:table-auto">
+        <colgroup>
+          <col />
+          {plans.map((plan) => (
+            <col key={`col-${plan.id}`} className="w-[3.75rem] sm:w-24 md:w-auto" />
+          ))}
+        </colgroup>
         <thead>
           <tr className="bg-muted/60">
-            <th scope="col" className="px-6 py-4 text-left text-sm font-semibold text-foreground/80">
+            <th scope="col" className="px-3 py-3 text-left text-xs font-semibold text-foreground/80 md:px-6 md:py-4 md:text-sm">
               Función
             </th>
             {plans.map((plan) => (
@@ -180,11 +199,12 @@ const PricingComponent: React.FC<PricingComponentProps> = ({
                 key={`th-${plan.id}`}
                 scope="col"
                 className={cn(
-                  "whitespace-nowrap px-6 py-4 text-center text-sm font-semibold text-foreground/80",
+                  "px-1 py-3 text-center text-xs font-semibold text-foreground/80 md:whitespace-nowrap md:px-6 md:py-4 md:text-sm",
                   plan.isPopular && "bg-primary/10",
                 )}
               >
-                {plan.name}
+                <span className="md:hidden">{shortName(plan.name)}</span>
+                <span className="hidden md:inline">{plan.name}</span>
               </th>
             ))}
           </tr>
@@ -195,24 +215,26 @@ const PricingComponent: React.FC<PricingComponentProps> = ({
               <tr className="border-t">
                 <td
                   colSpan={plans.length + 1}
-                  className="bg-muted/40 px-6 py-2.5 font-display text-sm font-bold tracking-wide text-foreground"
+                  className="bg-muted/40 px-3 py-2.5 font-display text-sm font-bold tracking-wide text-foreground md:px-6"
                 >
                   {group.title}
                 </td>
               </tr>
               {group.features.map((name) => (
                 <tr key={name} className="border-t transition-colors hover:bg-accent/30">
-                  <td className="px-6 py-3 text-left text-sm text-foreground/90">{name}</td>
+                  <td className="px-3 py-3 text-left text-[13px] leading-snug text-foreground/90 md:px-6 md:text-sm">
+                    {name}
+                  </td>
                   {plans.map((plan) => {
                     const ok = isIncluded(plan, name);
                     const Icon = ok ? Check : X;
                     return (
                       <td
                         key={`${plan.id}-${name}`}
-                        className={cn("px-6 py-3 text-center", plan.isPopular && "bg-primary/5")}
+                        className={cn("px-1 py-3 text-center md:px-6", plan.isPopular && "bg-primary/5")}
                       >
                         <Icon
-                          className={cn("mx-auto h-5 w-5", ok ? "text-primary" : "text-muted-foreground/50")}
+                          className={cn("mx-auto h-4 w-4 md:h-5 md:w-5", ok ? "text-primary" : "text-muted-foreground/50")}
                           aria-label={ok ? "Incluido" : "No incluido"}
                         />
                       </td>
@@ -224,7 +246,7 @@ const PricingComponent: React.FC<PricingComponentProps> = ({
           ))}
         </tbody>
       </table>
-    </div>
+    </details>
   );
 
   return (
@@ -240,10 +262,7 @@ const PricingComponent: React.FC<PricingComponentProps> = ({
 
       <section aria-label="Planes">{PricingCards}</section>
 
-      <section aria-label="Comparación detallada" className="mt-16">
-        <h3 className="mb-6 hidden text-center font-display text-2xl font-bold text-foreground md:block">
-          Comparación detallada
-        </h3>
+      <section aria-label="Comparación detallada" className="mt-10 md:mt-16">
         {ComparisonTable}
       </section>
     </div>
