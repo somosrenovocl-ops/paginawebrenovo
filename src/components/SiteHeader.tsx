@@ -80,7 +80,7 @@ export default function SiteHeader({ espacio = true }: { espacio?: boolean }) {
           ))}
         </nav>
 
-        <IconoCarrito className="ml-auto lg:ml-5 2xl:ml-8" />
+        <IconoCarrito className="ml-auto lg:pl-5" />
 
         <button
           aria-label="Abrir menú"
