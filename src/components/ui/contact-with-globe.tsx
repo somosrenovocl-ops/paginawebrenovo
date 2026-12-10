@@ -1,0 +1,283 @@
+"use client";
+
+// Basado en "Contact with Globe" (ScrollX UI), adaptado a Renovo:
+// colores marfil, contacto por WhatsApp y globo centrado en Chile.
+import * as React from "react";
+import { useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
+import { ArrowRight, Mail } from "lucide-react";
+import * as d3 from "d3";
+import { feature } from "topojson-client";
+import type { Topology, GeometryCollection } from "topojson-specification";
+import { cn } from "@/lib/utils";
+
+const smoothEase = [0.25, 0.1, 0.25, 1] as const;
+
+export function WhatsAppIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className={className}>
+      <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.4 9.4 0 0 1-1.45-5.02c0-5.2 4.24-9.43 9.45-9.43 2.52 0 4.89.98 6.67 2.77a9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.24 9.43-9.44 9.43M20.08 3.9A11.3 11.3 0 0 0 12.05.58C5.79.58.7 5.67.7 11.92c0 2 .52 3.95 1.52 5.67L.6 23.5l6.03-1.58a11.33 11.33 0 0 0 5.42 1.38h.01c6.25 0 11.34-5.09 11.35-11.34 0-3.03-1.18-5.88-3.33-8.03" />
+    </svg>
+  );
+}
+
+interface WorldAtlas extends Topology {
+  objects: { countries: GeometryCollection };
+}
+
+// Globo de líneas que gira solo y se puede arrastrar
+function GlobeWireframe({ className, start = [-70.67, -33.45] }: { className?: string; start?: [number, number] }) {
+  const svgRef = useRef<SVGSVGElement>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
+  const [size, setSize] = useState(0);
+  const [world, setWorld] = useState<d3.GeoPermissibleObjects[]>([]);
+  const [rot, setRot] = useState<[number, number]>([-start[0], -start[1]]);
+  const [visible, setVisible] = useState(false);
+  const drag = useRef<[number, number] | null>(null);
+
+  useEffect(() => {
+    const el = boxRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setSize(el.offsetWidth));
+    ro.observe(el);
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.1 });
+    io.observe(el);
+    return () => {
+      ro.disconnect();
+      io.disconnect();
+    };
+  }, []);
+
+  useEffect(() => {
+    fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json")
+      .then((r) => r.json())
+      .then((w: WorldAtlas) => setWorld(feature(w, w.objects.countries).features))
+      .catch(() => setWorld([]));
+  }, []);
+
+  useEffect(() => {
+    if (!visible) return;
+    let id = 0;
+    const tick = () => {
+      if (!drag.current) setRot(([x, y]) => [(x + 0.2) % 360, y]);
+      id = requestAnimationFrame(tick);
+    };
+    id = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(id);
+  }, [visible]);
+
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg || !size) return;
+    const projection = d3.geoOrthographic().scale(size * 0.45).translate([size / 2, size / 2]).rotate(rot).precision(0.1);
+    const path = d3.geoPath(projection);
+    const sel = d3.select(svg);
+    sel.selectAll("*").remove();
+    sel.append("path").attr("d", path(d3.geoGraticule()()) ?? "").attr("fill", "none").attr("stroke", "currentColor").attr("opacity", 0.12);
+    sel
+      .selectAll("path.country")
+      .data(world)
+      .enter()
+      .append("path")
+      .attr("class", "country")
+      .attr("d", (d) => path(d) ?? "")
+      .attr("fill", "none")
+      .attr("stroke", "currentColor")
+      .attr("stroke-width", 0.6);
+    sel.append("path").attr("d", path({ type: "Sphere" }) ?? "").attr("fill", "none").attr("stroke", "currentColor").attr("stroke-width", 1.5).attr("opacity", 0.8);
+  }, [size, rot, world]);
+
+  return (
+    <div ref={boxRef} className={cn("relative aspect-square", className)}>
+      <svg
+        ref={svgRef}
+        width={size}
+        height={size}
+        className="cursor-grab touch-none active:cursor-grabbing"
+        onPointerDown={(e) => (drag.current = [e.clientX, e.clientY])}
+        onPointerMove={(e) => {
+          if (!drag.current) return;
+          const [x0, y0] = drag.current;
+          drag.current = [e.clientX, e.clientY];
+          setRot(([x, y]) => [x + (e.clientX - x0) * 0.5, Math.max(-90, Math.min(90, y - (e.clientY - y0) * 0.5))]);
+        }}
+        onPointerUp={() => (drag.current = null)}
+        onPointerLeave={() => (drag.current = null)}
+      />
+    </div>
+  );
+}
+
+// Separador de puntitos
+function FormDots() {
+  return (
+    <div role="separator" className="h-4 w-full text-[#FBF2E0]/30">
+      <div
+        className="h-full w-full"
+        style={{
+          backgroundImage: "radial-gradient(circle, currentColor 0.8px, transparent 0.8px)",
+          backgroundSize: "6px 100%",
+          maskImage: "linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)",
+        }}
+      />
+    </div>
+  );
+}
+
+const campo =
+  "w-full rounded-xl border border-[#FBF2E0]/25 bg-[#FBF2E0]/5 px-4 py-3 text-[16px] text-[#FBF2E0] outline-none transition-all duration-200 placeholder:text-[#FBF2E0]/40 focus:border-[#FBF2E0]/70 focus:ring-2 focus:ring-[#FBF2E0]/15";
+const etiqueta = "text-xs font-semibold uppercase tracking-widest text-[#FBF2E0]/60";
+
+export interface ContactWithGlobeProps {
+  /** Número de WhatsApp en formato internacional, solo dígitos (ej: 56912345678) */
+  whatsapp: string;
+  /** Cómo se muestra el número */
+  whatsappLabel: string;
+  email: string;
+  className?: string;
+}
+
+export default function ContactWithGlobe({ whatsapp, whatsappLabel, email, className }: ContactWithGlobeProps) {
+  const [nombre, setNombre] = useState("");
+  const [negocio, setNegocio] = useState("");
+  const [mensaje, setMensaje] = useState("");
+
+  const links = [
+    { Icon: WhatsAppIcon, label: whatsappLabel, href: `https://wa.me/${whatsapp}` },
+    { Icon: Mail, label: email, href: `mailto:${email}` },
+  ];
+
+  // El formulario abre WhatsApp con el mensaje ya escrito
+  const enviar = (e: React.FormEvent) => {
+    e.preventDefault();
+    const texto = [`Hola, soy ${nombre}${negocio ? ` de ${negocio}` : ""}.`, mensaje].join("\n");
+    window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
+  };
+
+  return (
+    <section className={cn("relative w-full overflow-hidden bg-ink py-12 text-[#FBF2E0] lg:py-20", className)}>
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-6">
+        <div className="mb-10 flex flex-col items-center gap-4 text-center lg:mb-12">
+          <motion.div
+            initial={{ opacity: 0, y: -12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, ease: smoothEase }}
+            className="inline-flex items-center rounded-full border border-[#FBF2E0]/40 bg-[#FBF2E0]/10 px-4 py-1.5"
+          >
+            <span className="text-sm font-medium">Contacto</span>
+          </motion.div>
+          <motion.h1
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.9, delay: 0.15, ease: smoothEase }}
+            className="font-display text-[40px] font-extrabold leading-[1.02] tracking-[-0.02em] lg:text-[60px]"
+          >
+            Contáctanos
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.9, delay: 0.3, ease: smoothEase }}
+            className="max-w-md text-[17px] text-[#FBF2E0]/80"
+          >
+            ¿Tienes dudas sobre los productos o los planes? Escríbenos y te ayudamos a elegir.
+          </motion.p>
+        </div>
+
+        <div className="mx-auto grid max-w-5xl grid-cols-1 items-start gap-10 lg:grid-cols-2">
+          <motion.div
+            initial={{ opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1.0, delay: 0.2, ease: smoothEase }}
+            className="flex flex-col gap-6"
+          >
+            <div className="flex flex-col gap-1">
+              <h2 className="font-display text-[24px] font-bold">Hablemos</h2>
+              <p className="max-w-xs text-[15px] leading-relaxed text-[#FBF2E0]/75">
+                La forma más rápida es WhatsApp. También puedes escribirnos un correo.
+              </p>
+            </div>
+
+            <div className="flex flex-col gap-3">
+              {links.map(({ Icon, label, href }, i) => (
+                <motion.a
+                  key={href}
+                  href={href}
+                  target={href.startsWith("http") ? "_blank" : undefined}
+                  rel="noopener noreferrer"
+                  initial={{ opacity: 0, x: -12 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: 0.3 + i * 0.1, ease: smoothEase }}
+                  className="group flex w-fit items-center gap-3 text-[16px] text-[#FBF2E0]/80 transition-colors duration-200 hover:text-[#FBF2E0]"
+                >
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#FBF2E0]/25 bg-[#FBF2E0]/5 transition-all duration-200 group-hover:border-[#FBF2E0]/70 group-hover:bg-[#FBF2E0]/10">
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  {label}
+                </motion.a>
+              ))}
+            </div>
+
+            <div className="relative h-52 overflow-hidden text-[#FBF2E0]/70 lg:h-64">
+              <GlobeWireframe className="absolute left-0 top-0 w-full" />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink to-transparent" />
+            </div>
+          </motion.div>
+
+          <motion.form
+            onSubmit={enviar}
+            initial={{ opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1.0, delay: 0.35, ease: smoothEase }}
+            className="flex flex-col gap-5 rounded-2xl border border-[#FBF2E0]/25 bg-[#171717] p-6 sm:p-8"
+          >
+            <div>
+              <h2 className="mb-0.5 font-display text-[22px] font-bold">Envíanos un mensaje</h2>
+              <p className="text-[15px] text-[#FBF2E0]/70">Se abrirá WhatsApp con tu mensaje listo para enviar.</p>
+            </div>
+
+            <FormDots />
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <label className="flex flex-col gap-2">
+                <span className={etiqueta}>Nombre</span>
+                <input required value={nombre} onChange={(e) => setNombre(e.target.value)} type="text" placeholder="Tu nombre" className={campo} />
+              </label>
+              <label className="flex flex-col gap-2">
+                <span className={etiqueta}>Negocio</span>
+                <input value={negocio} onChange={(e) => setNegocio(e.target.value)} type="text" placeholder="Nombre de tu negocio" className={campo} />
+              </label>
+            </div>
+
+            <label className="flex flex-col gap-2">
+              <span className={etiqueta}>Mensaje</span>
+              <textarea
+                required
+                value={mensaje}
+                onChange={(e) => setMensaje(e.target.value)}
+                placeholder="Cuéntanos en qué te podemos ayudar"
+                rows={4}
+                className={cn(campo, "resize-none")}
+              />
+            </label>
+
+            <button
+              type="submit"
+              className="group flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#FBF2E0] px-8 text-[16px] font-bold text-ink transition-opacity hover:opacity-90 sm:w-fit"
+            >
+              <WhatsAppIcon className="h-5 w-5" />
+              Enviar por WhatsApp
+              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+            </button>
+          </motion.form>
+        </div>
+      </div>
+    </section>
+  );
+}

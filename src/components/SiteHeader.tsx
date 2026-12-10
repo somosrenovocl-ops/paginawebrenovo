@@ -11,7 +11,7 @@ const NAV = [
   { label: "Planes", href: "/#plan-pro" },
   { label: "Quiénes somos", href: "/quienes-somos" },
   { label: "Preguntas frecuentes", href: "/preguntas" },
-  { label: "Contáctanos", href: "/#contacto" },
+  { label: "Contáctanos", href: "/contacto" },
 ];
 
 // Huincha superior: en computador una barra con borde (logo | menú | envío);
