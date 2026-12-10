@@ -199,7 +199,7 @@ export default function ContactWithGlobe({ whatsapp, whatsappLabel, email, class
             <div className="flex flex-col gap-1">
               <h2 className="font-display text-[24px] font-bold">Hablemos</h2>
               <p className="max-w-xs text-[15px] leading-relaxed text-[#FBF2E0]/75">
-                Escríbenos por WhatsApp y te respondemos a la brevedad.
+                La forma más rápida es WhatsApp. También puedes escribirnos un correo.
               </p>
             </div>
 
