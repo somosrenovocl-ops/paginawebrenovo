@@ -159,15 +159,6 @@ export default function ContactWithGlobe({ whatsapp, whatsappLabel, email, class
     <section className={cn("relative w-full overflow-hidden bg-ink py-12 text-[#FBF2E0] lg:py-20", className)}>
       <div className="relative mx-auto max-w-7xl px-5 sm:px-6">
         <div className="mb-10 flex flex-col items-center gap-4 text-center lg:mb-12">
-          <motion.div
-            initial={{ opacity: 0, y: -12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, ease: smoothEase }}
-            className="inline-flex items-center rounded-full border border-[#FBF2E0]/40 bg-[#FBF2E0]/10 px-4 py-1.5"
-          >
-            <span className="text-sm font-medium">Contacto</span>
-          </motion.div>
           <motion.h1
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
