@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Headphones, Mail, Truck } from "lucide-react";
+import { Headphones, Mail, MessagesSquare, Truck, Wallet } from "lucide-react";
 import { WhatsAppIcon } from "@/components/ui/contact-with-globe";
 
 // Bolsa de compras con corazón (compra segura)
@@ -14,8 +14,10 @@ function BolsaCorazon({ className, strokeWidth = 2 }: { className?: string; stro
 }
 
 const BENEFICIOS = [
+  { Icon: Wallet, titulo: "Sin mensualidad obligatoria", texto: "Lo que compras funciona siempre." },
+  { Icon: MessagesSquare, titulo: "Te acompañamos hasta que funcione", texto: "Resolvemos cada duda hasta que tu página quede lista." },
   { Icon: Truck, titulo: "Envío gratis", texto: "En compras desde $29.990, a todo Chile." },
-  { Icon: Headphones, titulo: "Ayuda y soporte", texto: "Para cualquier consulta o duda, te ayudamos por WhatsApp." },
+  { Icon: Headphones, titulo: "Ayuda y soporte", texto: "Te ayudamos por WhatsApp todos los días, de 6:00 a 23:00." },
   { Icon: BolsaCorazon, titulo: "Compra segura", texto: "Pagas a través de sistemas de pago seguros." },
 ];
 
@@ -31,9 +33,9 @@ export default function Footer() {
   return (
     <footer className="border-t border-[#FBF2E0]/15 bg-ink text-[#FBF2E0]">
       <div className="mx-auto max-w-[1180px] px-6 py-12 lg:px-10 lg:py-16">
-        <ul className="grid gap-8 md:grid-cols-3 md:gap-10">
+        <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
           {BENEFICIOS.map(({ Icon, titulo, texto }) => (
-            <li key={titulo} className="flex items-start gap-5">
+            <li key={titulo} className="flex items-start gap-4 lg:flex-col lg:gap-3">
               <Icon className="h-10 w-10 shrink-0 text-[#FBF2E0]/80 lg:h-12 lg:w-12" strokeWidth={1.8} aria-hidden />
               <div>
                 <h3 className="text-[15px] font-bold uppercase tracking-wide">{titulo}</h3>
