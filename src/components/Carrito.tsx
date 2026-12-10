@@ -23,6 +23,7 @@ interface CarritoCtx {
 
 const Ctx = createContext<CarritoCtx | null>(null);
 const KEY = "renovo-carrito";
+const ENVIO_GRATIS = 29990;
 
 export const pesos = (n: number) => "$" + n.toLocaleString("es-CL");
 export const aNumero = (precio: string) => Number(precio.replace(/\D/g, ""));
@@ -131,6 +132,32 @@ function PanelCarrito() {
           </button>
         </div>
 
+        {/* Barra de envío gratis */}
+        <div className="border-b border-[#FBF2E0]/20 px-6 py-4" aria-live="polite">
+          <p className="text-[15px] leading-snug">
+            {subtotal >= ENVIO_GRATIS ? (
+              <strong className="font-bold">¡Conseguiste el envío gratis! 🎉</strong>
+            ) : (
+              <>
+                Te faltan <strong className="font-bold">{pesos(ENVIO_GRATIS - subtotal)}</strong> para el envío gratis.
+              </>
+            )}
+          </p>
+          <div
+            className="mt-2.5 h-2.5 overflow-hidden rounded-full bg-[#FBF2E0]/15"
+            role="progressbar"
+            aria-label="Avance hacia el envío gratis"
+            aria-valuemin={0}
+            aria-valuemax={ENVIO_GRATIS}
+            aria-valuenow={Math.min(subtotal, ENVIO_GRATIS)}
+          >
+            <div
+              className="h-full rounded-full bg-[#FBF2E0] transition-[width] duration-500"
+              style={{ width: `${Math.min(100, (subtotal / ENVIO_GRATIS) * 100)}%` }}
+            />
+          </div>
+        </div>
+
         {items.length === 0 ? (
           <p className="flex-1 px-6 py-10 text-center text-[17px] text-[#FBF2E0]/80">Tu carrito está vacío.</p>
         ) : (
@@ -160,7 +187,6 @@ function PanelCarrito() {
             <span className="text-[17px]">Subtotal</span>
             <span className="font-display text-[28px] font-extrabold">{pesos(subtotal)}</span>
           </div>
-          <p className="mt-1 text-[13px] text-[#FBF2E0]/70">Envío gratis a todo Chile desde $29.990</p>
           <button
             type="button"
             disabled={items.length === 0}
