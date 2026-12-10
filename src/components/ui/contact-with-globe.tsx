@@ -5,13 +5,15 @@
 import * as React from "react";
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Mail } from "lucide-react";
+import { ChevronDown, Mail, Phone } from "lucide-react";
 import * as d3 from "d3";
 import { feature } from "topojson-client";
 import type { Topology, GeometryCollection } from "topojson-specification";
 import { cn } from "@/lib/utils";
 
 const smoothEase = [0.25, 0.1, 0.25, 1] as const;
+
+const INTERESES = ["No sé todavía", "Stand", "Tarjetas", "Tarjetas de mesa"];
 
 export function WhatsAppIcon({ className }: { className?: string }) {
   return (
@@ -141,18 +143,50 @@ export interface ContactWithGlobeProps {
 export default function ContactWithGlobe({ whatsapp, whatsappLabel, email, className }: ContactWithGlobeProps) {
   const [nombre, setNombre] = useState("");
   const [negocio, setNegocio] = useState("");
+  const [interes, setInteres] = useState(INTERESES[0]);
+  const [telefono, setTelefono] = useState("");
   const [mensaje, setMensaje] = useState("");
+  const [estado, setEstado] = useState<"" | "enviando" | "listo" | "error">("");
 
   const links = [
     { Icon: WhatsAppIcon, label: whatsappLabel, href: `https://wa.me/${whatsapp}` },
     ...(email ? [{ Icon: Mail, label: email, href: `mailto:${email}` }] : []),
   ];
 
-  // El formulario abre WhatsApp con el mensaje ya escrito
-  const enviar = (e: React.FormEvent) => {
+  const texto = () =>
+    [
+      `Hola, soy ${nombre}${negocio ? `, tengo ${negocio}` : ""}.`,
+      `Me interesa: ${interes}.`,
+      mensaje,
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+  // Botón "Enviar mensaje por WhatsApp": abre WhatsApp con el mensaje listo
+  const porWhatsApp = (form: HTMLFormElement) => {
+    if (!form.reportValidity()) return;
+    window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(texto())}`, "_blank", "noopener");
+  };
+
+  // Botón "Quiero que me contacten": envía los datos a Renovo
+  const pedirContacto = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const texto = [`Hola, soy ${nombre}${negocio ? ` de ${negocio}` : ""}.`, mensaje].join("\n");
-    window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
+    if (!telefono.trim()) {
+      setEstado("");
+      document.getElementById("contacto-telefono")?.focus();
+      return;
+    }
+    setEstado("enviando");
+    try {
+      const r = await fetch("/api/contacto", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nombre, negocio, interes, telefono, mensaje }),
+      });
+      setEstado(r.ok ? "listo" : "error");
+    } catch {
+      setEstado("error");
+    }
   };
 
   return (
@@ -222,7 +256,7 @@ export default function ContactWithGlobe({ whatsapp, whatsappLabel, email, class
           </motion.div>
 
           <motion.form
-            onSubmit={enviar}
+            onSubmit={pedirContacto}
             initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -231,7 +265,7 @@ export default function ContactWithGlobe({ whatsapp, whatsappLabel, email, class
           >
             <div>
               <h2 className="mb-0.5 font-display text-[22px] font-bold">Envíanos un mensaje</h2>
-              <p className="text-[15px] text-[#FBF2E0]/70">Se abrirá WhatsApp con tu mensaje listo para enviar.</p>
+              <p className="text-[15px] text-[#FBF2E0]/70">Te llamamos o te escribimos, como prefieras.</p>
             </div>
 
             <FormDots />
@@ -239,34 +273,69 @@ export default function ContactWithGlobe({ whatsapp, whatsappLabel, email, class
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <label className="flex flex-col gap-2">
                 <span className={etiqueta}>Nombre</span>
-                <input required value={nombre} onChange={(e) => setNombre(e.target.value)} type="text" placeholder="Tu nombre" className={campo} />
+                <input required value={nombre} onChange={(e) => setNombre(e.target.value)} type="text" autoComplete="name" placeholder="Tu nombre" className={campo} />
               </label>
               <label className="flex flex-col gap-2">
-                <span className={etiqueta}>Negocio</span>
-                <input value={negocio} onChange={(e) => setNegocio(e.target.value)} type="text" placeholder="Nombre de tu negocio" className={campo} />
+                <span className={etiqueta}>Tipo de negocio</span>
+                <input required value={negocio} onChange={(e) => setNegocio(e.target.value)} type="text" placeholder="Ej: cafetería, barbería" className={campo} />
+              </label>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <label className="flex flex-col gap-2">
+                <span className={etiqueta}>¿Qué te interesa?</span>
+                <span className="relative">
+                  <select value={interes} onChange={(e) => setInteres(e.target.value)} className={cn(campo, "appearance-none pr-10 [&>option]:bg-ink")}>
+                    {INTERESES.map((i) => (
+                      <option key={i} value={i}>{i}</option>
+                    ))}
+                  </select>
+                  <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-[#FBF2E0]/70" aria-hidden />
+                </span>
+              </label>
+              <label className="flex flex-col gap-2">
+                <span className={etiqueta}>Teléfono</span>
+                <input id="contacto-telefono" value={telefono} onChange={(e) => setTelefono(e.target.value)} type="tel" autoComplete="tel" placeholder="+56 9 1234 5678" className={campo} />
               </label>
             </div>
 
             <label className="flex flex-col gap-2">
-              <span className={etiqueta}>Mensaje</span>
+              <span className={etiqueta}>
+                Mensaje <span className="normal-case tracking-normal text-[#FBF2E0]/45">(opcional)</span>
+              </span>
               <textarea
-                required
                 value={mensaje}
                 onChange={(e) => setMensaje(e.target.value)}
                 placeholder="Cuéntanos en qué te podemos ayudar"
-                rows={4}
+                rows={3}
                 className={cn(campo, "resize-none")}
               />
             </label>
 
-            <button
-              type="submit"
-              className="group flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#FBF2E0] px-8 text-[16px] font-bold text-ink transition-opacity hover:opacity-90 sm:w-fit"
-            >
-              <WhatsAppIcon className="h-5 w-5" />
-              Enviar por WhatsApp
-              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-            </button>
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <button
+                type="submit"
+                disabled={estado === "enviando"}
+                className="group flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-[#FBF2E0] px-5 text-[16px] font-bold text-ink transition-opacity hover:opacity-90 disabled:opacity-60"
+              >
+                <Phone className="h-5 w-5" aria-hidden />
+                {estado === "enviando" ? "Enviando…" : "Quiero que me contacten"}
+              </button>
+              <button
+                type="button"
+                onClick={(e) => porWhatsApp(e.currentTarget.form!)}
+                className="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl border-2 border-[#FBF2E0] px-5 text-[16px] font-bold transition-colors hover:bg-[#FBF2E0]/10"
+              >
+                <WhatsAppIcon className="h-5 w-5" />
+                Enviar por WhatsApp
+              </button>
+            </div>
+
+            <p aria-live="polite" className="min-h-[1.25em] text-[15px]">
+              {estado === "listo" && "¡Gracias! Te contactaremos pronto."}
+              {estado === "error" && "No pudimos enviar tus datos. Escríbenos por WhatsApp, por favor."}
+              {estado === "" && !telefono && "Para que te contactemos, déjanos tu teléfono."}
+            </p>
           </motion.form>
         </div>
       </div>
