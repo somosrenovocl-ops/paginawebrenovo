@@ -80,11 +80,12 @@ function Miniatura({ fotos, className }: { fotos: Foto[]; className?: string }) 
     );
   }
   return (
-    <div className={cn("relative aspect-[4/3] overflow-hidden rounded-xl bg-[#c9b8a6]", className)}>
-      <Image src={IMG[fotos[0]]} alt="" width={716} height={724} sizes="25vw"
-        className="absolute inset-y-0 left-0 h-full w-[62%] object-cover" />
-      <Image src={IMG[fotos[1]]} alt="" width={716} height={724} sizes="25vw"
-        className="absolute bottom-[8%] right-[4%] w-[52%] rounded-lg border-2 border-ink object-cover shadow-lg" />
+    <div className={cn("flex aspect-[4/3] items-center overflow-hidden rounded-xl bg-[#FBF2E0]", className)}>
+      {/* Mismo fondo marfil que las fotos: se ven como una sola imagen */}
+      <Image src={IMG[fotos[0]]} alt="" width={1254} height={1254} sizes="20vw"
+        className="h-full w-[42%] scale-[1.35] object-contain" />
+      <Image src={IMG[fotos[1]]} alt="" width={1254} height={1254} sizes="20vw"
+        className="h-full w-[58%] scale-[1.2] object-contain" />
     </div>
   );
 }
@@ -173,7 +174,7 @@ export default function Catalogo() {
           {PRODUCTOS.map((p) => (
             <li key={p.id} className="flex flex-col overflow-hidden rounded-2xl border border-[#FBF2E0]/50 text-center transition-all duration-300 md:hover:border-[#FBF2E0] md:hover:ring-2 md:hover:ring-[#FBF2E0]">
               <Image src={IMG[p.id]} alt={p.nombre} width={716} height={724} sizes="(min-width: 768px) 33vw, 100vw"
-                className="aspect-[3/2] w-full object-cover" />
+                className="aspect-[3/2] w-full bg-[#FBF2E0] object-contain" />
               <div className="flex flex-1 flex-col items-center px-5 pb-5 pt-4">
                 <h2 className="font-display text-[26px] font-bold lg:text-[30px]">{p.nombre}</h2>
                 <p className="mt-1 text-[15px] leading-snug text-[#FBF2E0]/90 md:min-h-[2.75em] lg:text-[17px]">{p.uso}</p>

@@ -39,7 +39,7 @@ export default function Productos() {
                 width={716}
                 height={724}
                 sizes="(min-width: 1024px) 33vw, 50vw"
-                className="aspect-[4/3] w-[48%] shrink-0 rounded-xl object-cover lg:aspect-[4/3] lg:w-full lg:rounded-none lg:border-b lg:border-[#FBF2E0]/70"
+                className="aspect-[4/3] w-[48%] shrink-0 rounded-xl bg-[#FBF2E0] object-contain lg:aspect-[4/3] lg:w-full lg:rounded-none lg:border-b lg:border-[#FBF2E0]/70"
               />
               <div className="min-w-0 lg:px-7 lg:py-5">
                 <h3 className="font-display text-[22px] font-bold leading-tight lg:text-[30px]">{p.nombre}</h3>
