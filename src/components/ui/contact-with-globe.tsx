@@ -133,7 +133,8 @@ export interface ContactWithGlobeProps {
   whatsapp: string;
   /** Cómo se muestra el número */
   whatsappLabel: string;
-  email: string;
+  /** Correo opcional: si no se indica, no se muestra */
+  email?: string;
   className?: string;
 }
 
@@ -144,7 +145,7 @@ export default function ContactWithGlobe({ whatsapp, whatsappLabel, email, class
 
   const links = [
     { Icon: WhatsAppIcon, label: whatsappLabel, href: `https://wa.me/${whatsapp}` },
-    { Icon: Mail, label: email, href: `mailto:${email}` },
+    ...(email ? [{ Icon: Mail, label: email, href: `mailto:${email}` }] : []),
   ];
 
   // El formulario abre WhatsApp con el mensaje ya escrito
@@ -198,7 +199,7 @@ export default function ContactWithGlobe({ whatsapp, whatsappLabel, email, class
             <div className="flex flex-col gap-1">
               <h2 className="font-display text-[24px] font-bold">Hablemos</h2>
               <p className="max-w-xs text-[15px] leading-relaxed text-[#FBF2E0]/75">
-                La forma más rápida es WhatsApp. También puedes escribirnos un correo.
+                Escríbenos por WhatsApp y te respondemos a la brevedad.
               </p>
             </div>
 
