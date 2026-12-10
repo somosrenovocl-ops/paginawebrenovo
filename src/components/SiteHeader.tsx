@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { IconoCarrito } from "./Carrito";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
@@ -21,6 +21,15 @@ export default function SiteHeader({ espacio = true }: { espacio?: boolean }) {
   const [open, setOpen] = useState(false);
   const [bajo, setBajo] = useState(false);
   const pathname = usePathname();
+  const router = useRouter();
+
+  // Llegamos al inicio desde el logo: partir arriba
+  useEffect(() => {
+    if (pathname === "/" && sessionStorage.getItem("renovo-arriba")) {
+      sessionStorage.removeItem("renovo-arriba");
+      window.scrollTo(0, 0);
+    }
+  }, [pathname]);
 
   // Al bajar, la cabecera toma fondo para que se lea sobre el contenido
   useEffect(() => {
@@ -44,10 +53,17 @@ export default function SiteHeader({ espacio = true }: { espacio?: boolean }) {
         <Link
           href="/"
           onClick={(e) => {
-            // Ya en el inicio: sube hasta arriba
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; // abrir en otra pestaña
+            e.preventDefault();
+            setOpen(false);
             if (pathname === "/") {
-              e.preventDefault();
+              // Ya en el inicio: sube hasta arriba (y asegura llegar si algo corta la animación)
               window.scrollTo({ top: 0, behavior: "smooth" });
+              setTimeout(() => window.scrollY > 0 && window.scrollTo(0, 0), 900);
+            } else {
+              // Desde otra pantalla: abre el inicio desde arriba
+              sessionStorage.setItem("renovo-arriba", "1");
+              router.push("/");
             }
           }}
           className="font-display text-[28px] font-black leading-none tracking-tight text-white lg:text-[30px] xl:text-[36px]">
