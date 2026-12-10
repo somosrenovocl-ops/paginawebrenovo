@@ -5,7 +5,7 @@
 import * as React from "react";
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { ChevronDown, Mail, Phone } from "lucide-react";
+import { Check, ChevronDown, Mail, Phone } from "lucide-react";
 import * as d3 from "d3";
 import { feature } from "topojson-client";
 import type { Topology, GeometryCollection } from "topojson-specification";
@@ -183,7 +183,17 @@ export default function ContactWithGlobe({ whatsapp, whatsappLabel, email, class
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ nombre, negocio, interes, telefono, mensaje }),
       });
-      setEstado(r.ok ? "listo" : "error");
+      if (r.ok) {
+        // Formulario vacío para la próxima vez
+        setNombre("");
+        setNegocio("");
+        setInteres(INTERESES[0]);
+        setTelefono("");
+        setMensaje("");
+        setEstado("listo");
+      } else {
+        setEstado("error");
+      }
     } catch {
       setEstado("error");
     }
@@ -332,11 +342,39 @@ export default function ContactWithGlobe({ whatsapp, whatsappLabel, email, class
             </div>
 
             <p aria-live="polite" className="min-h-[1.25em] text-[15px]">
-              {estado === "listo" && "¡Gracias! Te contactaremos pronto."}
               {estado === "error" && "No pudimos enviar tus datos. Escríbenos por WhatsApp, por favor."}
               {estado === "" && !telefono && "Para que te contactemos, déjanos tu teléfono."}
             </p>
           </motion.form>
+
+          {/* Aviso de éxito */}
+          {estado === "listo" && (
+            <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/70 p-5" onClick={() => setEstado("")}>
+              <div
+                role="alertdialog"
+                aria-modal="true"
+                aria-labelledby="exito-titulo"
+                onClick={(e) => e.stopPropagation()}
+                className="w-full max-w-sm rounded-3xl border border-[#FBF2E0]/30 bg-[#171717] p-7 text-center text-[#FBF2E0]"
+              >
+                <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#FBF2E0] text-ink">
+                  <Check className="h-8 w-8" strokeWidth={2.6} aria-hidden />
+                </span>
+                <h2 id="exito-titulo" className="mt-4 font-display text-[26px] font-bold leading-tight">
+                  Formulario enviado con éxito
+                </h2>
+                <p className="mt-2 text-[17px] text-[#FBF2E0]/85">Pronto te contactaremos.</p>
+                <button
+                  type="button"
+                  autoFocus
+                  onClick={() => setEstado("")}
+                  className="mt-6 h-12 w-full rounded-xl bg-[#FBF2E0] text-[17px] font-bold text-ink transition-opacity hover:opacity-90"
+                >
+                  Aceptar
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </section>
