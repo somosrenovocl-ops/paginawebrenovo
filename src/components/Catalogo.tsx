@@ -171,7 +171,7 @@ export default function Catalogo() {
       {tab === "productos" ? (
         <ul className="mt-6 grid gap-4 md:grid-cols-3 lg:gap-6">
           {PRODUCTOS.map((p) => (
-            <li key={p.id} className="flex flex-col overflow-hidden rounded-2xl border border-[#FBF2E0]/50 text-center">
+            <li key={p.id} className="flex flex-col overflow-hidden rounded-2xl border border-[#FBF2E0]/50 text-center transition-all duration-300 md:hover:border-[#FBF2E0] md:hover:ring-2 md:hover:ring-[#FBF2E0]">
               <Image src={IMG[p.id]} alt={p.nombre} width={716} height={724} sizes="(min-width: 768px) 33vw, 100vw"
                 className="aspect-[3/2] w-full object-cover" />
               <div className="flex flex-1 flex-col items-center px-5 pb-5 pt-4">
@@ -192,7 +192,7 @@ export default function Catalogo() {
       ) : (
         <ul className="mt-6 grid gap-3 lg:grid-cols-2 lg:gap-5">
           {PACKS.map((p) => (
-            <li key={p.nombre} className="flex items-center gap-3 rounded-2xl border border-[#FBF2E0]/50 p-3 sm:gap-5">
+            <li key={p.nombre} className="flex items-center gap-3 rounded-2xl border border-[#FBF2E0]/50 p-3 transition-all duration-300 sm:gap-5 md:hover:border-[#FBF2E0] md:hover:ring-2 md:hover:ring-[#FBF2E0]">
               <Miniatura fotos={p.fotos} className="w-[34%] shrink-0 sm:w-[38%]" />
               <div className="min-w-0 flex-1">
                 <h2 className="whitespace-nowrap font-display text-[17px] font-bold leading-tight sm:text-[22px]">{p.nombre}</h2>
