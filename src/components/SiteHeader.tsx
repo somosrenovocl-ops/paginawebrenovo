@@ -9,7 +9,7 @@ const NAV = [
   { label: "Funciones", href: "/#funciones" },
   { label: "Productos", href: "/productos" },
   { label: "Planes", href: "/#plan-pro" },
-  { label: "Preguntas frecuentes", href: "/#preguntas" },
+  { label: "Preguntas frecuentes", href: "/preguntas" },
   { label: "Contáctanos", href: "/#contacto" },
 ];
 

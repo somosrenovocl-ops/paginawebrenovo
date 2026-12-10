@@ -69,7 +69,7 @@ export default function Preguntas() {
       subtitle="Resolvemos tus dudas"
       categories={CATEGORIAS}
       faqData={PREGUNTAS}
-      className="bg-ink py-16 text-[#FBF2E0] lg:py-24"
+      className="bg-ink pb-16 pt-8 text-[#FBF2E0] lg:pb-24 lg:pt-12"
     />
   );
 }
