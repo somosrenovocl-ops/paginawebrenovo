@@ -140,7 +140,7 @@ export default function Catalogo() {
   }, [ficha]);
 
   return (
-    <div className="mx-auto max-w-[1180px] px-5 pb-14 pt-6 lg:px-10 lg:pt-8">
+    <div className="mx-auto max-w-[1180px] px-5 pb-14 pt-6 text-[#FBF2E0] lg:px-10 lg:pt-8">
       <h1 className="font-display text-[40px] font-extrabold leading-[1.02] tracking-[-0.02em] lg:text-[60px]">
         Productos y packs
       </h1>
@@ -176,9 +176,9 @@ export default function Catalogo() {
                 className="aspect-[3/2] w-full object-cover" />
               <div className="flex flex-1 flex-col items-center px-5 pb-5 pt-4">
                 <h2 className="font-display text-[26px] font-bold lg:text-[30px]">{p.nombre}</h2>
-                <p className="mt-1 text-[15px] text-[#FBF2E0]/90 lg:text-[17px]">{p.uso}</p>
+                <p className="mt-1 text-[15px] leading-snug text-[#FBF2E0]/90 md:min-h-[2.75em] lg:text-[17px]">{p.uso}</p>
                 <p className="mt-3 font-display text-[44px] font-extrabold leading-none lg:text-[54px]">{p.precio}</p>
-                <p className="mt-2 min-h-[1.4em] text-[15px] text-[#FBF2E0]/85 lg:text-[17px]">
+                <p className="mb-4 mt-2 min-h-[1.4em] whitespace-nowrap text-[15px] text-[#FBF2E0]/85 lg:text-[17px]">
                   {p.despues && `Desde el 1 de enero, ${p.despues}`}
                 </p>
                 <BotonCarrito id={p.id} nombre={p.nombre} precio={p.precio} className="mt-auto w-full max-w-[22rem] py-3 text-[18px] lg:text-[22px]" />
@@ -192,20 +192,20 @@ export default function Catalogo() {
       ) : (
         <ul className="mt-6 grid gap-3 lg:grid-cols-2 lg:gap-5">
           {PACKS.map((p) => (
-            <li key={p.nombre} className="flex items-center gap-3 rounded-2xl border border-[#FBF2E0]/50 p-2.5 sm:gap-5 sm:p-3">
-              <Miniatura fotos={p.fotos} className="w-[30%] shrink-0 sm:w-[32%]" />
+            <li key={p.nombre} className="flex items-center gap-3 rounded-2xl border border-[#FBF2E0]/50 p-3 sm:gap-5">
+              <Miniatura fotos={p.fotos} className="w-[34%] shrink-0 sm:w-[38%]" />
               <div className="min-w-0 flex-1">
-                <h2 className="font-display text-[17px] font-bold leading-tight sm:text-[22px]">{p.nombre}</h2>
-                {p.detalle && <p className="text-[13px] text-[#FBF2E0]/90 sm:text-[16px]">{p.detalle}</p>}
+                <h2 className="whitespace-nowrap font-display text-[17px] font-bold leading-tight sm:text-[22px]">{p.nombre}</h2>
+                {p.detalle && <p className="whitespace-nowrap text-[13px] text-[#FBF2E0]/90 sm:text-[15px]">{p.detalle}</p>}
                 {p.recomendado && (
-                  <span className="mt-1 inline-block rounded-lg bg-[#FBF2E0] px-2.5 py-0.5 text-[12px] font-bold text-ink sm:text-[14px]">
+                  <span className="mt-1 inline-block rounded-lg bg-[#FBF2E0] px-2.5 py-0.5 text-[12px] font-bold text-ink sm:text-[13px]">
                     Recomendado
                   </span>
                 )}
-                <p className="mt-1 font-display text-[26px] font-extrabold leading-none sm:text-[36px]">{p.precio}</p>
-                <p className="mt-1 text-[12px] text-[#FBF2E0]/85 sm:text-[15px]">Desde el 1 de enero, {p.despues}</p>
+                <p className="mt-1 font-display text-[28px] font-extrabold leading-none sm:text-[34px]">{p.precio}</p>
+                <p className="mt-1 whitespace-nowrap text-[12px] text-[#FBF2E0]/85 sm:text-[14px]">Desde el 1 de enero, {p.despues}</p>
+                <BotonCarrito id={p.nombre} nombre={p.nombre} precio={p.precio} className="mt-2.5 w-full max-w-[15rem] py-2 text-[14px] sm:text-[16px]" />
               </div>
-              <BotonCarrito id={p.nombre} nombre={p.nombre} precio={p.precio} className="shrink-0 flex-col gap-1 px-2.5 py-2 text-[12px] leading-tight sm:flex-row sm:px-4 sm:py-3 sm:text-[16px]" />
             </li>
           ))}
         </ul>
