@@ -9,6 +9,7 @@ const NAV = [
   { label: "Funciones", href: "/#funciones" },
   { label: "Productos", href: "/productos" },
   { label: "Planes", href: "/#plan-pro" },
+  { label: "Quiénes somos", href: "/quienes-somos" },
   { label: "Preguntas frecuentes", href: "/preguntas" },
   { label: "Contáctanos", href: "/#contacto" },
 ];
@@ -37,25 +38,22 @@ export default function SiteHeader({ espacio = true }: { espacio?: boolean }) {
         bajo && "bg-ink/85 backdrop-blur-md",
       )}
     >
-      <header className="flex items-center gap-5 border-b border-[#FBF2E0]/60 pb-3 lg:gap-0 lg:rounded-2xl lg:border lg:border-[#FBF2E0]/40 lg:bg-ink/40 lg:px-10 lg:py-3.5">
-        <Link href="/" className="font-display text-[28px] font-black leading-none tracking-tight text-white lg:text-[36px]">
+      <header className="flex items-center gap-5 border-b border-[#FBF2E0]/60 pb-3 lg:gap-0 lg:rounded-2xl lg:border lg:border-[#FBF2E0]/40 lg:bg-ink/40 lg:px-6 lg:py-3.5 xl:px-10">
+        <Link href="/" className="font-display text-[28px] font-black leading-none tracking-tight text-white lg:text-[30px] xl:text-[36px]">
           renovo
         </Link>
 
-        <span className="hidden h-9 w-px bg-[#FBF2E0]/50 lg:mx-6 lg:block xl:mx-10" />
-        <nav className="hidden shrink-0 items-center gap-5 text-[17px] lg:flex xl:gap-6 xl:text-[18px]">
+        <span className="hidden h-9 w-px bg-[#FBF2E0]/50 lg:mx-4 lg:block xl:mx-8" />
+        <nav className="hidden shrink-0 items-center gap-3 text-[15px] lg:flex xl:gap-4 xl:text-[17px] 2xl:gap-5 2xl:text-[18px]">
           {NAV.map((n, i) => (
-            <span key={n.href} className="flex items-center gap-5 xl:gap-6">
+            <span key={n.href} className="flex items-center gap-3 xl:gap-4 2xl:gap-5">
               {i > 0 && <span className="h-1 w-1 rounded-full bg-[#FBF2E0]" />}
               <Link href={n.href} className="whitespace-nowrap hover:opacity-70">{n.label}</Link>
             </span>
           ))}
         </nav>
 
-        <span className="ml-auto hidden h-9 w-px bg-[#FBF2E0]/50 2xl:mx-10 2xl:block" />
-        <p className="hidden whitespace-nowrap text-[17px] 2xl:block">Envío gratis a todo Chile desde $29.990</p>
-
-        <IconoCarrito className="ml-auto lg:ml-8" />
+        <IconoCarrito className="ml-auto lg:ml-5 2xl:ml-8" />
 
         <button
           aria-label="Abrir menú"
@@ -68,7 +66,7 @@ export default function SiteHeader({ espacio = true }: { espacio?: boolean }) {
           <span className="h-[2px] w-7 bg-[#FBF2E0]" />
         </button>
       </header>
-      <p className="pt-1.5 text-center text-[12px] text-[#FBF2E0]/85 2xl:hidden">
+      <p className="pt-1.5 text-center text-[12px] text-[#FBF2E0]/85 lg:text-[14px]">
         Envío gratis a todo Chile desde $29.990
       </p>
 
