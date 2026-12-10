@@ -99,6 +99,34 @@ export function IconoCarrito({ className }: { className?: string }) {
   );
 }
 
+// Camión con reloj: aún falta para el envío gratis
+function CamionReloj({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden className={className}>
+      <path d="M11.5 17H14V7a1 1 0 0 0-1-1h-1.2" />
+      <path d="M3 12.5V16a1 1 0 0 0 1 1h1" />
+      <path d="M14 9h3.6a1 1 0 0 1 .8.4l2.4 3.2a1 1 0 0 1 .2.6V16a1 1 0 0 1-1 1h-1" />
+      <circle cx="7.5" cy="17.5" r="1.8" />
+      <circle cx="16.5" cy="17.5" r="1.8" />
+      <circle cx="6.5" cy="6.5" r="4.2" />
+      <path d="M6.5 4.6v2l1.3 1" />
+    </svg>
+  );
+}
+
+// Camión en movimiento: envío gratis conseguido
+function CamionRapido({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden className={className}>
+      <path d="M2 8h4M1 11h5M3 14h3" />
+      <path d="M9 17h5V6a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v1" />
+      <path d="M14 9h3.6a1 1 0 0 1 .8.4l2.4 3.2a1 1 0 0 1 .2.6V16a1 1 0 0 1-1 1h-1" />
+      <circle cx="7.5" cy="17.5" r="1.8" />
+      <circle cx="16.5" cy="17.5" r="1.8" />
+    </svg>
+  );
+}
+
 function PanelCarrito() {
   const { items, abierto, setAbierto, cambiar } = useCarrito();
   const subtotal = items.reduce((s, i) => s + i.precio * i.cantidad, 0);
@@ -134,13 +162,14 @@ function PanelCarrito() {
 
         {/* Barra de envío gratis */}
         <div className="border-b border-[#FBF2E0]/20 px-6 py-4" aria-live="polite">
-          <p className="text-[15px] leading-snug">
+          <p className="flex items-center gap-2.5 text-[15px] leading-snug">
+            {subtotal >= ENVIO_GRATIS ? <CamionRapido className="h-6 w-6 shrink-0" /> : <CamionReloj className="h-6 w-6 shrink-0" />}
             {subtotal >= ENVIO_GRATIS ? (
-              <strong className="font-bold">¡Conseguiste el envío gratis! 🎉</strong>
+              <strong className="font-bold">¡Conseguiste el envío gratis!</strong>
             ) : (
-              <>
+              <span>
                 Te faltan <strong className="font-bold">{pesos(ENVIO_GRATIS - subtotal)}</strong> para el envío gratis.
-              </>
+              </span>
             )}
           </p>
           <div
