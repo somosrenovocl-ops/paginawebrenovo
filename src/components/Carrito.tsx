@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import { Minus, Plus, ShoppingCart, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -23,7 +24,7 @@ interface CarritoCtx {
 
 const Ctx = createContext<CarritoCtx | null>(null);
 const KEY = "renovo-carrito";
-const ENVIO_GRATIS = 29990;
+export const ENVIO_GRATIS = 29990;
 
 export const pesos = (n: number) => "$" + n.toLocaleString("es-CL");
 export const aNumero = (precio: string) => Number(precio.replace(/\D/g, ""));
@@ -129,6 +130,7 @@ function CamionRapido({ className }: { className?: string }) {
 
 function PanelCarrito() {
   const { items, abierto, setAbierto, cambiar } = useCarrito();
+  const router = useRouter();
   const subtotal = items.reduce((s, i) => s + i.precio * i.cantidad, 0);
 
   useEffect(() => {
@@ -219,6 +221,10 @@ function PanelCarrito() {
           <button
             type="button"
             disabled={items.length === 0}
+            onClick={() => {
+              setAbierto(false);
+              router.push("/checkout");
+            }}
             className="mt-4 w-full rounded-2xl bg-[#FBF2E0] py-3.5 text-[18px] font-bold text-ink transition-opacity hover:opacity-90 disabled:opacity-40"
           >
             Continuar al pago

@@ -1,0 +1,190 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { ArrowLeft, ChevronDown } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { REGIONES } from "@/lib/chile";
+import { ENVIO_GRATIS, pesos, useCarrito } from "./Carrito";
+
+const campo =
+  "w-full rounded-xl border border-[#FBF2E0]/60 bg-transparent px-4 py-3 text-[16px] text-[#FBF2E0] outline-none transition-colors placeholder:text-[#FBF2E0]/70 focus:border-[#FBF2E0] focus:ring-2 focus:ring-[#FBF2E0]/20";
+
+function Select({ value, onChange, placeholder, opciones, disabled }: {
+  value: string;
+  onChange: (v: string) => void;
+  placeholder: string;
+  opciones: string[];
+  disabled?: boolean;
+}) {
+  return (
+    <span className="relative block">
+      <select
+        required
+        aria-label={placeholder}
+        value={value}
+        disabled={disabled}
+        onChange={(e) => onChange(e.target.value)}
+        className={cn(campo, "appearance-none pr-10 disabled:opacity-50 [&>option]:bg-ink", !value && "text-[#FBF2E0]/70")}
+      >
+        <option value="" disabled>{placeholder}</option>
+        {opciones.map((o) => (
+          <option key={o} value={o}>{o}</option>
+        ))}
+      </select>
+      <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-5 w-5 -translate-y-1/2" aria-hidden />
+    </span>
+  );
+}
+
+export default function Checkout() {
+  const { items, setAbierto } = useCarrito();
+  const [region, setRegion] = useState("");
+  const [comuna, setComuna] = useState("");
+  const [factura, setFactura] = useState(false);
+  const [verPedido, setVerPedido] = useState(false);
+  const [aviso, setAviso] = useState("");
+
+  const subtotal = items.reduce((s, i) => s + i.precio * i.cantidad, 0);
+  const unidades = items.reduce((s, i) => s + i.cantidad, 0);
+  const envioGratis = subtotal >= ENVIO_GRATIS;
+  const comunas = REGIONES.find((r) => r.nombre === region)?.comunas ?? [];
+
+  if (items.length === 0) {
+    return (
+      <div className="mx-auto max-w-xl px-5 py-20 text-center">
+        <h1 className="font-display text-[34px] font-extrabold">Tu carrito está vacío</h1>
+        <p className="mt-2 text-[17px] text-[#FBF2E0]/80">Agrega un producto para finalizar tu compra.</p>
+        <Link href="/productos" className="mt-6 inline-block rounded-xl bg-[#FBF2E0] px-8 py-3 text-[17px] font-bold text-ink">
+          Ver productos
+        </Link>
+      </div>
+    );
+  }
+
+  const pagar = (e: React.FormEvent) => {
+    e.preventDefault();
+    // TODO: conectar con Mercado Pago
+    setAviso("¡Datos listos! El pago con Mercado Pago estará disponible muy pronto.");
+  };
+
+  const lineas = (
+    <ul className="space-y-3 text-[17px] lg:text-[19px]">
+      {items.map((i) => (
+        <li key={i.id} className="flex justify-between gap-4">
+          <span>{i.cantidad} × {i.nombre}</span>
+          <span className="shrink-0">{pesos(i.precio * i.cantidad)}</span>
+        </li>
+      ))}
+    </ul>
+  );
+
+  const totales = (
+    <div className="space-y-2 text-[17px] lg:text-[19px]">
+      <div className="flex justify-between"><span>Subtotal</span><span>{pesos(subtotal)}</span></div>
+      <div className="flex justify-between">
+        <span>Envío</span>
+        <span>{envioGratis ? "Gratis" : "Se calcula al pagar"}</span>
+      </div>
+    </div>
+  );
+
+  return (
+    <form onSubmit={pagar} className="mx-auto max-w-[1180px] px-5 pb-40 pt-2 lg:px-10 lg:pb-20 lg:pt-6">
+      <Link
+        href="/productos"
+        onClick={() => setAbierto(true)}
+        className="inline-flex items-center gap-2 text-[16px] underline underline-offset-4 hover:opacity-80 lg:text-[19px]"
+      >
+        <ArrowLeft className="h-5 w-5" aria-hidden /> Volver al carrito
+      </Link>
+      <h1 className="mt-2 font-display text-[34px] font-extrabold leading-tight lg:mt-4 lg:text-[52px]">Finaliza tu compra</h1>
+
+      {/* Celular: pedido desplegable */}
+      <div className="mt-4 rounded-xl border border-[#FBF2E0]/60 lg:hidden">
+        <button
+          type="button"
+          aria-expanded={verPedido}
+          onClick={() => setVerPedido(!verPedido)}
+          className="flex w-full items-center justify-between px-4 py-3 text-[17px] font-semibold"
+        >
+          Ver pedido ({unidades} {unidades === 1 ? "producto" : "productos"})
+          <ChevronDown className={cn("h-5 w-5 transition-transform", verPedido && "rotate-180")} aria-hidden />
+        </button>
+        {verPedido && (
+          <div className="space-y-4 border-t border-[#FBF2E0]/20 px-4 py-4">
+            {lineas}
+            <div className="border-t border-[#FBF2E0]/20 pt-3">{totales}</div>
+          </div>
+        )}
+      </div>
+
+      <div className="mt-6 grid gap-10 lg:mt-8 lg:grid-cols-[1.15fr_1fr] lg:items-start lg:gap-14">
+        <div className="space-y-8">
+          <fieldset className="space-y-3">
+            <legend className="mb-3 font-display text-[22px] font-bold lg:text-[26px]">Contacto</legend>
+            <input required name="nombre" autoComplete="name" placeholder="Nombre y apellido" className={campo} />
+            <input required name="correo" type="email" autoComplete="email" placeholder="Correo electrónico" className={campo} />
+            <input required name="telefono" type="tel" autoComplete="tel" placeholder="Teléfono" className={campo} />
+          </fieldset>
+
+          <fieldset className="space-y-3">
+            <legend className="mb-3 font-display text-[22px] font-bold lg:text-[26px]">Dirección de envío</legend>
+            <div className="grid grid-cols-2 gap-3 lg:grid-cols-1">
+              <Select value={region} onChange={(v) => { setRegion(v); setComuna(""); }} placeholder="Región" opciones={REGIONES.map((r) => r.nombre)} />
+              <Select value={comuna} onChange={setComuna} placeholder="Comuna" opciones={comunas} disabled={!region} />
+            </div>
+            <input required name="calle" autoComplete="address-line1" placeholder="Calle y número" className={campo} />
+            <input name="depto" autoComplete="address-line2" placeholder="Depto. u oficina (opcional)" className={campo} />
+          </fieldset>
+
+          <div className="space-y-3">
+            <label className="flex w-fit cursor-pointer items-center gap-3 text-[17px] lg:text-[19px]">
+              <input
+                type="checkbox"
+                checked={factura}
+                onChange={(e) => setFactura(e.target.checked)}
+                className="h-6 w-6 appearance-none rounded-md border-2 border-[#FBF2E0]/70 bg-transparent checked:border-[#FBF2E0] checked:bg-[#FBF2E0] checked:bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23101010%22 stroke-width=%223%22><path d=%22M5 12l5 5L20 7%22/></svg>')] bg-center bg-no-repeat"
+              />
+              Necesito factura
+            </label>
+            {factura && (
+              <div className="space-y-3">
+                <input required name="rut" placeholder="RUT de la empresa" className={campo} />
+                <input required name="razon" placeholder="Razón social" className={campo} />
+                <input required name="giro" placeholder="Giro" className={campo} />
+              </div>
+            )}
+          </div>
+
+          {aviso && <p aria-live="polite" className="rounded-xl border border-[#FBF2E0]/40 px-4 py-3 text-[16px]">{aviso}</p>}
+        </div>
+
+        {/* Computador: resumen del pedido */}
+        <aside className="hidden rounded-2xl border border-[#FBF2E0]/60 p-8 lg:sticky lg:top-28 lg:block">
+          <h2 className="font-display text-[28px] font-bold">Resumen del pedido</h2>
+          <div className="mt-5">{lineas}</div>
+          <div className="mt-5 border-t border-[#FBF2E0]/30 pt-5">{totales}</div>
+          <div className="mt-5 flex items-baseline justify-between border-t border-[#FBF2E0]/30 pt-5">
+            <span className="font-display text-[26px] font-bold">Total</span>
+            <span className="font-display text-[30px] font-extrabold">{pesos(subtotal)}</span>
+          </div>
+          <button type="submit" className="mt-8 w-full rounded-2xl bg-[#FBF2E0] py-4 text-[22px] font-bold text-ink transition-opacity hover:opacity-90">
+            Ir a pagar
+          </button>
+        </aside>
+      </div>
+
+      {/* Celular: barra fija abajo */}
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#FBF2E0]/25 bg-ink px-5 pb-5 pt-3 lg:hidden">
+        <div className="flex justify-between text-[17px] font-semibold">
+          <span>{envioGratis ? "Envío gratis" : "Envío por calcular"}</span>
+          <span>Total {pesos(subtotal)}</span>
+        </div>
+        <button type="submit" className="mt-3 w-full rounded-2xl bg-[#FBF2E0] py-3.5 text-[20px] font-bold text-ink">
+          Ir a pagar
+        </button>
+      </div>
+    </form>
+  );
+}
