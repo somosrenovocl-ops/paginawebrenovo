@@ -43,17 +43,17 @@ export default function SiteHeader({ espacio = true }: { espacio?: boolean }) {
         </Link>
 
         <span className="hidden h-9 w-px bg-[#FBF2E0]/50 lg:mx-6 lg:block xl:mx-10" />
-        <nav className="hidden items-center gap-5 text-[17px] lg:flex xl:gap-6 xl:text-[18px]">
+        <nav className="hidden shrink-0 items-center gap-5 text-[17px] lg:flex xl:gap-6 xl:text-[18px]">
           {NAV.map((n, i) => (
             <span key={n.href} className="flex items-center gap-5 xl:gap-6">
               {i > 0 && <span className="h-1 w-1 rounded-full bg-[#FBF2E0]" />}
-              <Link href={n.href} className="hover:opacity-70">{n.label}</Link>
+              <Link href={n.href} className="whitespace-nowrap hover:opacity-70">{n.label}</Link>
             </span>
           ))}
         </nav>
 
-        <span className="ml-auto hidden h-9 w-px bg-[#FBF2E0]/50 xl:mx-10 xl:block" />
-        <p className="hidden text-[17px] xl:block">Envío gratis a todo Chile desde $29.990</p>
+        <span className="ml-auto hidden h-9 w-px bg-[#FBF2E0]/50 2xl:mx-10 2xl:block" />
+        <p className="hidden whitespace-nowrap text-[17px] 2xl:block">Envío gratis a todo Chile desde $29.990</p>
 
         <IconoCarrito className="ml-auto lg:ml-8" />
 
@@ -68,7 +68,7 @@ export default function SiteHeader({ espacio = true }: { espacio?: boolean }) {
           <span className="h-[2px] w-7 bg-[#FBF2E0]" />
         </button>
       </header>
-      <p className="pt-1.5 text-center text-[12px] text-[#FBF2E0]/85 xl:hidden">
+      <p className="pt-1.5 text-center text-[12px] text-[#FBF2E0]/85 2xl:hidden">
         Envío gratis a todo Chile desde $29.990
       </p>
 
