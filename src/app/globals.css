@@ -11,7 +11,7 @@
   --secondary: #222222;
   --secondary-foreground: #FBF2E0;
   --muted: #1f1f1f;
-  --muted-foreground: #a9a59e;
+  --muted-foreground: rgba(251, 242, 224, 0.72);
   --accent: #2a2a2a;
   --accent-foreground: #FBF2E0;
   --destructive: #dc2626;

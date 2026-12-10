@@ -39,9 +39,9 @@ function Onda({ className = "" }: { className?: string }) {
     <svg viewBox="0 0 1200 60" preserveAspectRatio="none" className={cn("h-10 w-full lg:h-14", className)} aria-hidden>
       <defs>
         <linearGradient id="onda-g" x1="0" x2="1">
-          <stop offset="0" stopColor="#f6f1e7" stopOpacity="0" />
-          <stop offset="0.45" stopColor="#f6f1e7" stopOpacity="0.9" />
-          <stop offset="1" stopColor="#f6f1e7" stopOpacity="0" />
+          <stop offset="0" stopColor="#FBF2E0" stopOpacity="0" />
+          <stop offset="0.45" stopColor="#FBF2E0" stopOpacity="0.9" />
+          <stop offset="1" stopColor="#FBF2E0" stopOpacity="0" />
         </linearGradient>
         <filter id="onda-blur"><feGaussianBlur stdDeviation="3" /></filter>
       </defs>
