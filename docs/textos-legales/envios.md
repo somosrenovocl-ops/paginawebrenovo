@@ -9,7 +9,7 @@
 
 ## Cuándo sale
 
-Si pagas antes de las 18:00, despachamos tu pedido ese mismo día. Si pagas después, sale el día siguiente.
+Despachamos todos los días. Si pagas antes de las 18:00, tu pedido sale ese mismo día; si pagas después, sale al día siguiente.
 
 ## Cuánto demora en llegar
 

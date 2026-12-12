@@ -20,8 +20,9 @@ Escríbenos dentro de los primeros 5 días desde que lo recibes, con una foto de
 
 1. Escríbenos por WhatsApp al **+56 9 3315 7989** o a **hola@somosrenovo.cl** con tu número de pedido y qué pasa.
 2. Muchas veces se arregla en minutos desde tu panel; te ayudamos a revisarlo.
-3. Si hay que cambiarlo, te decimos cómo enviarlo. **El envío de la garantía lo pagamos nosotros.**
-4. Si eliges la devolución, te devolvemos el dinero por el mismo medio de pago, dentro de los 10 días hábiles siguientes a recibir el producto. El plazo en que se ve reflejado depende de tu banco.
+3. Si no se puede arreglar, te pedimos un video corto donde se vea la falla (por ejemplo, acercando el celular sin que se abra tu página). Revisamos también el registro de lecturas de ese producto en la plataforma.
+4. Si corresponde, te enviamos uno nuevo conectado a tu misma página, **sin costo de envío y sin que tengas que devolver el anterior**. El producto con falla queda desactivado.
+5. Si eliges la devolución, te devolvemos el dinero por el mismo medio de pago, dentro de los 10 días hábiles siguientes a confirmar la falla. El plazo en que se ve reflejado depende de tu banco.
 
 ## Lo que no se acepta
 
