@@ -51,7 +51,7 @@ La marca Renovo, los diseños de los productos y los textos e imágenes de este 
 
 ## 9. Responsabilidad
 
-Respondemos por los productos según la ley y esta garantía. No respondemos por fallas causadas por golpes, cortes, calor excesivo, humedad prolongada sobre el stand o un uso distinto al indicado, ni por el contenido que cada negocio publica en su página.
+Respondemos por los productos según la ley y esta garantía. No respondemos por el desgaste normal por uso (rayas, roce, pérdida de brillo o color), por fallas causadas por golpes, cortes, calor excesivo, humedad prolongada sobre el stand o un uso distinto al indicado, ni por el contenido que cada negocio publica en su página.
 
 ## 10. Tus datos
 
