@@ -27,22 +27,24 @@ interface WorldAtlas extends Topology {
   objects: { countries: GeometryCollection };
 }
 
-// Globo de líneas que gira solo y se puede arrastrar
+// Globo de líneas que gira solo y se puede arrastrar.
+// La rotación vive en una ref y se dibuja directo con d3 (sin estado de React por cuadro),
+// para no bloquear la navegación de la página mientras gira.
 function GlobeWireframe({ className, start = [-70.67, -33.45] }: { className?: string; start?: [number, number] }) {
   const svgRef = useRef<SVGSVGElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState(0);
   const [world, setWorld] = useState<d3.GeoPermissibleObjects[]>([]);
-  const [rot, setRot] = useState<[number, number]>([-start[0], -start[1]]);
-  const [visible, setVisible] = useState(false);
+  const rot = useRef<[number, number]>([-start[0], -start[1]]);
   const drag = useRef<[number, number] | null>(null);
+  const visible = useRef(false);
 
   useEffect(() => {
     const el = boxRef.current;
     if (!el) return;
     const ro = new ResizeObserver(() => setSize(el.offsetWidth));
     ro.observe(el);
-    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.1 });
+    const io = new IntersectionObserver(([e]) => (visible.current = e.isIntersecting), { threshold: 0.1 });
     io.observe(el);
     return () => {
       ro.disconnect();
@@ -58,54 +60,69 @@ function GlobeWireframe({ className, start = [-70.67, -33.45] }: { className?: s
   }, []);
 
   useEffect(() => {
-    if (!visible) return;
-    let id = 0;
-    const tick = () => {
-      if (!drag.current) setRot(([x, y]) => [(x + 0.2) % 360, y]);
-      id = requestAnimationFrame(tick);
-    };
-    id = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(id);
-  }, [visible]);
-
-  useEffect(() => {
     const svg = svgRef.current;
     if (!svg || !size) return;
-    const projection = d3.geoOrthographic().scale(size * 0.45).translate([size / 2, size / 2]).rotate(rot).precision(0.1);
+    const projection = d3.geoOrthographic().scale(size * 0.45).translate([size / 2, size / 2]).precision(0.1);
     const path = d3.geoPath(projection);
     const sel = d3.select(svg);
     sel.selectAll("*").remove();
-    sel.append("path").attr("d", path(d3.geoGraticule()()) ?? "").attr("fill", "none").attr("stroke", "currentColor").attr("opacity", 0.12);
-    sel
-      .selectAll("path.country")
+    const grat = sel.append("path").datum(d3.geoGraticule()()).attr("fill", "none").attr("stroke", "currentColor").attr("opacity", 0.12);
+    const countries = sel
+      .selectAll<SVGPathElement, d3.GeoPermissibleObjects>("path.country")
       .data(world)
       .enter()
       .append("path")
       .attr("class", "country")
-      .attr("d", (d) => path(d) ?? "")
       .attr("fill", "none")
       .attr("stroke", "currentColor")
       .attr("stroke-width", 0.6);
-    sel.append("path").attr("d", path({ type: "Sphere" }) ?? "").attr("fill", "none").attr("stroke", "currentColor").attr("stroke-width", 1.5).attr("opacity", 0.8);
-  }, [size, rot, world]);
+    const sphere = sel.append("path").datum({ type: "Sphere" } as d3.GeoPermissibleObjects).attr("fill", "none").attr("stroke", "currentColor").attr("stroke-width", 1.5).attr("opacity", 0.8);
+
+    const draw = () => {
+      projection.rotate(rot.current);
+      grat.attr("d", (d) => path(d) ?? "");
+      countries.attr("d", (d) => path(d) ?? "");
+      sphere.attr("d", (d) => path(d) ?? "");
+    };
+    draw();
+
+    let id = 0;
+    const tick = () => {
+      if (visible.current && !drag.current) {
+        rot.current = [(rot.current[0] + 0.2) % 360, rot.current[1]];
+        draw();
+      }
+      id = requestAnimationFrame(tick);
+    };
+    id = requestAnimationFrame(tick);
+
+    const el = svg;
+    const down = (e: PointerEvent) => (drag.current = [e.clientX, e.clientY]);
+    const move = (e: PointerEvent) => {
+      if (!drag.current) return;
+      const [x0, y0] = drag.current;
+      drag.current = [e.clientX, e.clientY];
+      const [x, y] = rot.current;
+      rot.current = [x + (e.clientX - x0) * 0.5, Math.max(-90, Math.min(90, y - (e.clientY - y0) * 0.5))];
+      draw();
+    };
+    const up = () => (drag.current = null);
+    el.addEventListener("pointerdown", down);
+    el.addEventListener("pointermove", move);
+    el.addEventListener("pointerup", up);
+    el.addEventListener("pointerleave", up);
+    return () => {
+      cancelAnimationFrame(id);
+      el.removeEventListener("pointerdown", down);
+      el.removeEventListener("pointermove", move);
+      el.removeEventListener("pointerup", up);
+      el.removeEventListener("pointerleave", up);
+    };
+  }, [size, world]);
 
   return (
     <div ref={boxRef} className={cn("relative aspect-square", className)}>
-      <svg
-        ref={svgRef}
-        width={size}
-        height={size}
-        className="cursor-grab touch-none active:cursor-grabbing"
-        onPointerDown={(e) => (drag.current = [e.clientX, e.clientY])}
-        onPointerMove={(e) => {
-          if (!drag.current) return;
-          const [x0, y0] = drag.current;
-          drag.current = [e.clientX, e.clientY];
-          setRot(([x, y]) => [x + (e.clientX - x0) * 0.5, Math.max(-90, Math.min(90, y - (e.clientY - y0) * 0.5))]);
-        }}
-        onPointerUp={() => (drag.current = null)}
-        onPointerLeave={() => (drag.current = null)}
-      />
+      <svg ref={svgRef} width={size} height={size} className="cursor-grab touch-none active:cursor-grabbing" />
     </div>
   );
 }
