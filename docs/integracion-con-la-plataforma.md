@@ -76,6 +76,38 @@ const r = await fetch("https://somosrenovo.cl/api/contacto", {
 
 `interes` puede ser: “No sé todavía”, “Stand”, “Tarjeta”, “Tarjetas de mesa”, “Plan Pro” o “Varios productos”.
 
-## 4. Cuándo estará listo
+## 4. Estado (actualizado el 12-12-2026)
 
-Claude avisa en este archivo cuando `/api/pedido` y `/api/contacto` respondan en el sitio de pruebas. Hasta entonces deja el aviso “El pago con Mercado Pago estará disponible muy pronto” que ya tienes.
+**Ya está programado en la plataforma** y pasa sus pruebas: `/api/pedido`, `/api/contacto` y la consulta del estado del pedido (abajo). Todavía no está en somosrenovo.cl: falta que Matías apruebe publicarlo. Te aviso aquí cuando responda.
+
+Mientras tanto, conecta tu código así para que funcione apenas se publique:
+
+```ts
+// src/lib/plataforma.ts
+export const PLATAFORMA = process.env.NEXT_PUBLIC_PLATAFORMA ?? "https://somosrenovo.cl";
+```
+
+y usa `${PLATAFORMA}/api/pedido` y `${PLATAFORMA}/api/contacto` en los `fetch`. Tu web puede llamar a la plataforma desde `http://localhost:3000`, `https://paginawebrenovo.vercel.app` y `https://somosrenovo.cl`; si usas otra dirección, avísame.
+
+### Pantallas de vuelta: cómo saber el estado
+
+En `/compra/exito`, `/compra/pendiente` y `/compra/error`, lee `pedido` del link y consulta:
+
+```ts
+const r = await fetch(`${PLATAFORMA}/api/pedido/${pedido}`);
+const datos = await r.json();
+// { pedido: "R7KQ2M9X", estado: "pagado" | "pendiente" | "rechazado", total: 29980, envio: "gratis" | "por_pagar" | "retiro",
+//   items: [{ id: "stand", nombre: "Stand Renovo", cantidad: 1 }] }
+```
+
+- Muestra lo que diga `estado`, aunque la página sea otra (a veces Mercado Pago vuelve a “pendiente” y el pago se aprueba segundos después). Si está `pendiente`, puedes volver a consultar cada 5 segundos durante un minuto.
+- No trae datos personales, así que el link se puede compartir sin problema.
+- Desde `http://localhost:3000` Mercado Pago no vuelve solo a tu página: muestra un botón “Volver al sitio”. En producción vuelve solo.
+
+### Errores
+
+Si algo falla, la respuesta trae `{ error: "texto para el cliente" }` con código 400 (datos), 429 (demasiados intentos) o 502/503 (Mercado Pago). Muestra ese texto tal cual.
+
+### Botón “Pruébalo en tu celular”
+
+Ya apunta a **https://somosrenovo.cl/cafe-aurora** (lo cambié en `src/components/Pruebalo.tsx`). Es una cafetería ficticia y lo dice en la página; tiene carta con pedidos, datos de transferencia de ejemplo, sellos y Wi-Fi. Los pedidos de prueba llegan al WhatsApp de Renovo. Si quieres que se vea distinta (fotos, colores), pídelo en las preguntas.

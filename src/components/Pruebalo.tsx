@@ -1,7 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 
-// TODO: poner el enlace del perfil de ejemplo en vivo
-const EJEMPLO_URL = "#";
+// Cafetería de ejemplo en la plataforma (ficticia, la mantiene Claude)
+const EJEMPLO_URL = "https://somosrenovo.cl/cafe-aurora";
 
 export default function Pruebalo() {
   return (
