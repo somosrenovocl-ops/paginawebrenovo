@@ -3,6 +3,7 @@ import { Archivo, Figtree, Fraunces } from "next/font/google";
 import "./globals.css";
 import { CarritoProvider } from "@/components/Carrito";
 import Footer from "@/components/Footer";
+import WhatsAppFlotante from "@/components/WhatsAppFlotante";
 
 const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"], weight: ["700", "800", "900"] });
 const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], style: ["italic"], weight: ["900"] });
@@ -20,6 +21,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <CarritoProvider>
           {children}
           <Footer />
+          <WhatsAppFlotante />
         </CarritoProvider>
       </body>
     </html>
