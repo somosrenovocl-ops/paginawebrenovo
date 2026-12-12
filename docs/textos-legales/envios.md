@@ -13,16 +13,13 @@ Despachamos todos los días. Si pagas antes de las 18:00, tu pedido sale ese mis
 
 ## Cuánto demora en llegar
 
-Enviamos con **Blue Express**. Plazos referenciales desde que sale tu pedido:
+Enviamos con **Blue Express**. Plazos referenciales desde que entregamos tu pedido a Blue Express:
 
 | Destino | Plazo |
 |---|---|
-| Región Metropolitana | 1 día hábil |
-| Entre Copiapó y Puerto Montt | 2 días hábiles |
-| Antofagasta, Calama e Iquique | 3 días hábiles |
-| Arica | 4 días hábiles |
-| Coyhaique | 7 días hábiles |
-| Punta Arenas | 9 días hábiles |
+| Región Metropolitana | 1 a 3 días hábiles |
+| Regiones (norte, centro y sur) | 1 a 6 días hábiles; hasta 7 u 8 en sectores más alejados o en Los Lagos |
+| Zonas extremas (Aysén y Magallanes) | 2 a 16 días hábiles, según la localidad |
 
 Los plazos son de Blue Express y pueden variar por clima, feriados o zonas de difícil acceso. Isla de Pascua y zonas sin cobertura se coordinan por WhatsApp.
 
