@@ -6,7 +6,7 @@ Queremos que tu stand o tu tarjeta funcione desde el primer día. Si algo falla,
 
 ## Garantía de 6 meses
 
-Todos los productos tienen **garantía legal de 6 meses** desde que los recibes. Si el producto falla (el chip no lee, el código QR no abre tu página o llega con un defecto de fabricación), **tú eliges**:
+Todos los productos tienen **garantía legal de 6 meses** desde que los recibes. La garantía cubre **fallas de funcionamiento**: el chip no lee, el código QR no abre tu página o llega con un defecto de fabricación. Si falla, **tú eliges**:
 
 - que lo cambiemos por uno nuevo, conectado a tu misma página;
 - que lo reparemos, si se puede;
@@ -28,6 +28,7 @@ Escríbenos dentro de los primeros 5 días desde que lo recibes, con una foto de
 
 - **Devoluciones por arrepentimiento.** Esta tienda no acepta el derecho a retracto, y te lo informamos antes de pagar.
 - **Daños por mal uso:** golpes, cortes, quemaduras, perforaciones o un uso distinto al indicado.
+- **Desgaste normal por uso:** rayas, roce, pérdida de brillo o de color. Si el producto se ve gastado pero sigue funcionando, no es una falla. Para renovarlo, compras uno nuevo y lo dejamos conectado a tu misma página (con Plan Pro, con 20 % de descuento).
 - **Tarjetas de mesa ya pegadas**, salvo que fallen: en ese caso aplica la garantía como a cualquier producto.
 
 ## Si lo pierdes
