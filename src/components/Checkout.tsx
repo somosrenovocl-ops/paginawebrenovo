@@ -7,7 +7,12 @@ import { cn } from "@/lib/utils";
 import { REGIONES } from "@/lib/chile";
 import { ENVIO_GRATIS, pesos, useCarrito } from "./Carrito";
 
-const RETRACTO = "Esta compra no tiene derecho a retracto. Tienes 6 meses de garantía legal por fallas.";
+const RETRACTO = (
+  <>
+    Esta tienda no acepta el derecho a retracto. Revisa bien tu compra antes de pagar.{" "}
+    <Link href="/terminos" className="underline underline-offset-2">Ver términos</Link>
+  </>
+);
 
 const campo =
   "w-full rounded-xl border border-[#FBF2E0]/60 bg-transparent px-4 py-3 text-[16px] text-[#FBF2E0] outline-none transition-colors placeholder:text-[#FBF2E0]/70 focus:border-[#FBF2E0] focus:ring-2 focus:ring-[#FBF2E0]/20";
