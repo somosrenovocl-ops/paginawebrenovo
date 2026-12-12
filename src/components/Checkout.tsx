@@ -6,11 +6,12 @@ import { ArrowLeft, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { REGIONES } from "@/lib/chile";
 import { ENVIO_GRATIS, pesos, useCarrito } from "./Carrito";
+import { PLATAFORMA } from "@/lib/plataforma";
 
 const RETRACTO = (
   <>
     Esta tienda no acepta el derecho a retracto. Revisa bien tu compra antes de pagar.{" "}
-    <Link href="/terminos" className="underline underline-offset-2">Ver términos</Link>
+    <Link href="/terminos-de-venta" className="underline underline-offset-2">Ver términos</Link>
   </>
 );
 
@@ -51,6 +52,7 @@ export default function Checkout() {
   const [factura, setFactura] = useState(false);
   const [verPedido, setVerPedido] = useState(false);
   const [aviso, setAviso] = useState("");
+  const [enviando, setEnviando] = useState(false);
 
   const subtotal = items.reduce((s, i) => s + i.precio * i.cantidad, 0);
   const unidades = items.reduce((s, i) => s + i.cantidad, 0);
@@ -69,10 +71,40 @@ export default function Checkout() {
     );
   }
 
-  const pagar = (e: React.FormEvent) => {
+  // El pedido lo crea la plataforma (calcula los precios) y devuelve el link de Mercado Pago.
+  // Ver docs/integracion-con-la-plataforma.md
+  const pagar = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // TODO: conectar con Mercado Pago
-    setAviso("¡Datos listos! El pago con Mercado Pago estará disponible muy pronto.");
+    if (enviando) return;
+    if (!region || !comuna) {
+      setAviso("Elige tu región y comuna.");
+      return;
+    }
+    const f = new FormData(e.currentTarget);
+    const v = (k: string) => String(f.get(k) ?? "").trim();
+    setAviso("");
+    setEnviando(true);
+    try {
+      const r = await fetch(`${PLATAFORMA}/api/pedido`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          items: items.map((i) => ({ id: i.id, cantidad: i.cantidad })),
+          cliente: { nombre: v("nombre"), correo: v("correo"), telefono: v("telefono") },
+          entrega: { region, comuna, calle: v("calle"), depto: v("depto") },
+          factura: factura ? { rut: v("rut"), razon: v("razon"), giro: v("giro") } : null,
+        }),
+      });
+      const datos = await r.json().catch(() => ({}));
+      if (r.ok && datos.url) {
+        window.location.href = datos.url;
+        return;
+      }
+      setAviso(datos.error ?? "No pudimos abrir Mercado Pago. Intenta de nuevo en un momento.");
+    } catch {
+      setAviso("No pudimos conectarnos. Revisa tu internet e intenta de nuevo.");
+    }
+    setEnviando(false);
   };
 
   const lineas = (
@@ -177,8 +209,8 @@ export default function Checkout() {
             <span className="font-display text-[30px] font-extrabold">{pesos(subtotal)}</span>
           </div>
           <p className="mt-6 text-[14px] leading-snug text-[#FBF2E0]/75">{RETRACTO}</p>
-          <button type="submit" className="mt-4 w-full rounded-2xl bg-[#FBF2E0] py-4 text-[22px] font-bold text-ink transition-opacity hover:opacity-90">
-            Ir a pagar
+          <button type="submit" disabled={enviando} className="mt-4 w-full rounded-2xl bg-[#FBF2E0] py-4 text-[22px] font-bold text-ink transition-opacity hover:opacity-90 disabled:opacity-60">
+            {enviando ? "Abriendo Mercado Pago…" : "Ir a pagar"}
           </button>
         </aside>
       </div>
@@ -190,8 +222,8 @@ export default function Checkout() {
           <span>Total {pesos(subtotal)}</span>
         </div>
         <p className="mt-1.5 text-[12px] leading-snug text-[#FBF2E0]/70">{RETRACTO}</p>
-        <button type="submit" className="mt-2 w-full rounded-2xl bg-[#FBF2E0] py-3.5 text-[20px] font-bold text-ink">
-          Ir a pagar
+        <button type="submit" disabled={enviando} className="mt-2 w-full rounded-2xl bg-[#FBF2E0] py-3.5 text-[20px] font-bold text-ink disabled:opacity-60">
+          {enviando ? "Abriendo Mercado Pago…" : "Ir a pagar"}
         </button>
       </div>
     </form>

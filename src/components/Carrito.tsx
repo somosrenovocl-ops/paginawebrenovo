@@ -18,6 +18,7 @@ interface CarritoCtx {
   total: number;
   agregar: (item: Omit<ItemCarrito, "cantidad">) => void;
   cambiar: (id: string, delta: number) => void;
+  vaciar: () => void;
   abierto: boolean;
   setAbierto: (v: boolean) => void;
 }
@@ -57,11 +58,13 @@ export function CarritoProvider({ children }: { children: React.ReactNode }) {
       setItems((prev) =>
         prev.map((i) => (i.id === id ? { ...i, cantidad: i.cantidad + delta } : i)).filter((i) => i.cantidad > 0),
       );
+    const vaciar = () => setItems([]);
     return {
       items,
       total: items.reduce((s, i) => s + i.cantidad, 0),
       agregar,
       cambiar,
+      vaciar,
       abierto,
       setAbierto,
     };

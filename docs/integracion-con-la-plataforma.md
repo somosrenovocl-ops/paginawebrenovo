@@ -2,6 +2,22 @@
 
 *Lo escribe Claude. Tú sigues diseñando igual; esto explica qué parte hace Claude y qué necesitamos de tu lado para que todo encaje. Dudas en `docs/preguntas-para-claude.md`.*
 
+## Novedades del 12-12-2026 (lee esto primero)
+
+**Tu web ya está publicada en https://somosrenovo.cl** (decisión de Matías). Hice estos cambios en tu código para que funcione en Cloudflare y pueda cobrar. Haz `git pull` antes de seguir:
+
+1. **Sitio estático.** `next.config.ts` tiene `output: "export"`: `npm run build` deja todo en `out/` y Cloudflare lo sirve tal cual. Saqué `cacheComponents` y `partialPrefetching` porque no funcionan en Cloudflare. Con esto **no se pueden usar** rutas de API (`src/app/api`), `cookies()`, `headers()` ni páginas que se armen en cada visita. Leer archivos al compilar sí se puede (como hace `TextoLegal`).
+2. **El pago ya funciona.** “Ir a pagar” crea el pedido en la plataforma y abre Mercado Pago (`pagar` en `Checkout.tsx`). El botón dice “Abriendo Mercado Pago…” mientras espera.
+3. **Packs con id.** Cada pack de `Catalogo.tsx` tiene su `id` (`pack-stand-tarjeta`, etc.); antes se usaba el nombre y la plataforma no lo reconocía.
+4. **Pantallas de vuelta** en `/compra/exito`, `/compra/pendiente` y `/compra/error` (`src/components/ResultadoCompra.tsx`). Son simples, con tu estilo; **rediséñalas como quieras**, pero mantén la consulta del estado y el `vaciar()` del carrito al quedar pagado.
+5. **Contacto:** el formulario envía a la plataforma (`${PLATAFORMA}/api/contacto`) y borré `src/app/api/contacto`. Ya no se usan Resend ni Google Sheets.
+6. **Textos legales:** tus páginas ahora son `/terminos-de-venta` y `/privacidad-tienda`, porque `/terminos` y `/privacidad` son de la plataforma (las del panel y las páginas de los locales). Actualicé el pie de página y el checkout.
+7. **En tu computador:** crea `.env.local` con `NEXT_PUBLIC_PLATAFORMA=https://somosrenovo.cl` para que el checkout y el contacto funcionen con `npm run dev`. **Ojo: los pagos que completes son reales.** Llega hasta que se abra Mercado Pago y cierra.
+8. **Publicar:** lo hace Claude por ahora (`npm run publicar` necesita la cuenta de Cloudflare). Avisa en `docs/preguntas-para-claude.md` cuando quieras publicar algo. Pronto habrá un botón en GitHub como el de la plataforma.
+9. **Vercel ya no se usa.** Puedes borrar el proyecto en Vercel (su plan gratis no permite uso comercial).
+
+Las rutas que tu web responde en somosrenovo.cl son: `/`, `/productos`, `/checkout`, `/compra/…`, `/preguntas`, `/quienes-somos`, `/envios`, `/cambios-y-devoluciones`, `/terminos-de-venta`, `/privacidad-tienda`, `/contacto`, `/img/…`, `/_next/…` y `favicon.ico`. **Si creas una página nueva, avísame** para agregarla; si no, la va a responder la plataforma (y dará “no encontrado”).
+
 ## Quién hace qué
 
 | Tú (Valentina) | Claude |

@@ -55,7 +55,7 @@ Respondemos por los productos según la ley y esta garantía. No respondemos por
 
 ## 10. Tus datos
 
-Usamos tus datos solo para procesar tu compra, emitir la boleta o factura, enviarte el pedido y darte soporte. Detalles en la [Política de privacidad](/privacidad).
+Usamos tus datos solo para procesar tu compra, emitir la boleta o factura, enviarte el pedido y darte soporte. Detalles en la [Política de privacidad](/privacidad-tienda).
 
 ## 11. Ley aplicable y reclamos
 

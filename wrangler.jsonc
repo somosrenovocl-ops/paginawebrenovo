@@ -1,0 +1,14 @@
+{
+  // Web de venta de Renovo: sitio estático (carpeta out/ de `npm run build`) en Cloudflare Workers, sin código propio.
+  // No tiene dominio propio: la plataforma (worker "renovo", dueña de somosrenovo.cl) le pasa la portada,
+  // /productos, /checkout, /compra/…, sus textos legales y sus archivos (ver esRutaWeb en la plataforma).
+  // Producción: npm run publicar · Pruebas (pruebas.somosrenovo.cl): npm run publicar:pruebas
+  "name": "renovo-web",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": { "directory": "./out", "html_handling": "drop-trailing-slash", "not_found_handling": "404-page" },
+  "env": {
+    "pruebas": { "name": "renovo-web-pruebas", "workers_dev": false, "preview_urls": false }
+  }
+}

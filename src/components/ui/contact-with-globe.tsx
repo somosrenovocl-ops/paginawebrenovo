@@ -10,6 +10,7 @@ import * as d3 from "d3";
 import { feature } from "topojson-client";
 import type { Topology, GeometryCollection } from "topojson-specification";
 import { cn } from "@/lib/utils";
+import { PLATAFORMA } from "@/lib/plataforma";
 
 const smoothEase = [0.25, 0.1, 0.25, 1] as const;
 
@@ -195,7 +196,7 @@ export default function ContactWithGlobe({ whatsapp, whatsappLabel, email, class
     }
     setEstado("enviando");
     try {
-      const r = await fetch("/api/contacto", {
+      const r = await fetch(`${PLATAFORMA}/api/contacto`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ nombre, negocio, interes, telefono, mensaje }),

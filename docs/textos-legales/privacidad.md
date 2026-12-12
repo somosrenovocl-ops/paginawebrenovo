@@ -32,7 +32,7 @@ Solo con quienes nos ayudan a venderte, y solo lo necesario:
 - **Mercado Pago:** procesa tu pago.
 - **Blue Express:** recibe tu nombre, teléfono y dirección para entregarte el pedido.
 - **Cloudflare:** aloja este sitio.
-- **Resend y Google:** envían y reciben nuestros correos y guardan las solicitudes de contacto.
+- **Resend y Google:** envían y reciben nuestros correos.
 - **Servicio de Impuestos Internos:** recibe los datos de boletas y facturas, como exige la ley.
 
 Algunos de estos servicios guardan datos fuera de Chile, con medidas de seguridad adecuadas. **No vendemos ni arrendamos tus datos.**

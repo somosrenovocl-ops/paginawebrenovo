@@ -60,6 +60,8 @@ const PRODUCTOS: {
 ];
 
 const PACKS: {
+  /** id que entiende la plataforma (docs/integracion-con-la-plataforma.md) */
+  id: string;
   nombre: string;
   detalle?: string;
   fotos: Foto[];
@@ -67,11 +69,11 @@ const PACKS: {
   despues: string;
   recomendado?: boolean;
 }[] = [
-  { nombre: "Stand + tarjeta", fotos: ["stand", "tarjeta"], precio: "$26.990", despues: "$32.990", recomendado: true },
-  { nombre: "Pack 3 tarjetas", fotos: ["tarjeta"], precio: "$24.990", despues: "$29.990" },
-  { nombre: "Pack 6 tarjetas de mesa", fotos: ["mesa"], precio: "$34.990", despues: "$39.990" },
-  { nombre: "Pack 12 tarjetas de mesa", fotos: ["mesa"], precio: "$59.990", despues: "$69.990" },
-  { nombre: "Combo local", detalle: "1 stand + 6 tarjetas de mesa", fotos: ["stand", "mesa"], precio: "$49.990", despues: "$54.990" },
+  { id: "pack-stand-tarjeta", nombre: "Stand + tarjeta", fotos: ["stand", "tarjeta"], precio: "$26.990", despues: "$32.990", recomendado: true },
+  { id: "pack-3-tarjetas", nombre: "Pack 3 tarjetas", fotos: ["tarjeta"], precio: "$24.990", despues: "$29.990" },
+  { id: "pack-6-mesas", nombre: "Pack 6 tarjetas de mesa", fotos: ["mesa"], precio: "$34.990", despues: "$39.990" },
+  { id: "pack-12-mesas", nombre: "Pack 12 tarjetas de mesa", fotos: ["mesa"], precio: "$59.990", despues: "$69.990" },
+  { id: "combo-local", nombre: "Combo local", detalle: "1 stand + 6 tarjetas de mesa", fotos: ["stand", "mesa"], precio: "$49.990", despues: "$54.990" },
 ];
 
 // Miniatura: una foto, o dos superpuestas cuando el pack combina productos
@@ -208,7 +210,7 @@ export default function Catalogo() {
                 )}
                 <p className="mt-1 font-display text-[28px] font-extrabold leading-none sm:text-[34px]">{p.precio}</p>
                 <p className="mt-1 whitespace-nowrap text-[12px] text-[#FBF2E0]/85 sm:text-[14px]">Desde el 1 de enero, {p.despues}</p>
-                <BotonCarrito id={p.nombre} nombre={p.nombre} precio={p.precio} className="mt-2.5 w-full max-w-[15rem] py-2 text-[14px] sm:text-[16px]" />
+                <BotonCarrito id={p.id} nombre={p.nombre} precio={p.precio} className="mt-2.5 w-full max-w-[15rem] py-2 text-[14px] sm:text-[16px]" />
               </div>
             </li>
           ))}

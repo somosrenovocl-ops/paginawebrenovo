@@ -23,10 +23,10 @@ const BENEFICIOS = [
 
 // Páginas por crear
 const SERVICIO = [
-  { label: "Términos y condiciones", href: "/terminos" },
+  { label: "Términos y condiciones", href: "/terminos-de-venta" },
   { label: "Cambios y devoluciones", href: "/cambios-y-devoluciones" },
   { label: "Información sobre envío", href: "/envios" },
-  { label: "Política de privacidad", href: "/privacidad" },
+  { label: "Política de privacidad", href: "/privacidad-tienda" },
 ];
 
 export default function Footer() {
