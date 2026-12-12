@@ -1,27 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useCarrito } from "./Carrito";
 import { WhatsAppIcon } from "./ui/contact-with-globe";
 
-const NUMERO = "56933157989";
 const VISTO = "renovo-wsp-visto";
 
-// Mensajes automáticos según la página (editables)
-const MENSAJES = {
-  inicio: "¡Hola! Me gustaría conocer más sobre Renovo.",
-  productos: "¡Hola! Necesito ayuda para elegir un producto.",
-  planPro: "¡Hola! Tengo una consulta sobre el Plan Pro.",
-  carrito: "¡Hola! Necesito ayuda con mi compra.",
-  pago: "¡Hola! Tengo una duda antes de finalizar mi compra.",
-};
-
+// Botón flotante de ayuda: lleva a la pantalla Contáctanos
 export default function WhatsAppFlotante() {
   const pathname = usePathname();
-  const { abierto: carritoAbierto } = useCarrito();
+  const { abierto: carritoAbierto, setAbierto } = useCarrito();
   const [burbuja, setBurbuja] = useState(false);
 
   // «¿Te ayudamos?»: aparece a los 4 s, se recoge a los 8 s, una vez por sesión
@@ -39,27 +31,10 @@ export default function WhatsAppFlotante() {
   }, []);
 
   const pago = pathname.startsWith("/checkout");
-  const mensaje = carritoAbierto
-    ? MENSAJES.carrito
-    : pago
-      ? MENSAJES.pago
-      : pathname.startsWith("/productos")
-        ? MENSAJES.productos
-        : MENSAJES.inicio;
-  // En el inicio, si el cliente está viendo los planes, pregunta por el Plan Pro
-  const [enPlanes, setEnPlanes] = useState(false);
-  useEffect(() => {
-    if (pathname !== "/") return;
-    const el = document.getElementById("plan-pro");
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => setEnPlanes(e.isIntersecting), { threshold: 0.3 });
-    io.observe(el);
-    return () => {
-      io.disconnect();
-      setEnPlanes(false);
-    };
-  }, [pathname]);
-  const texto = pathname === "/" && enPlanes && !carritoAbierto ? MENSAJES.planPro : mensaje;
+  const ir = () => {
+    setBurbuja(false);
+    setAbierto(false);
+  };
 
   return (
     <div
@@ -76,23 +51,22 @@ export default function WhatsAppFlotante() {
         )}
         aria-hidden={!burbuja}
       >
-        <a href={`https://wa.me/${NUMERO}?text=${encodeURIComponent(texto)}`} target="_blank" rel="noopener noreferrer">
+        <Link href="/contacto" onClick={ir}>
           ¿Te ayudamos?
-        </a>
+        </Link>
         <button type="button" aria-label="Cerrar" onClick={() => setBurbuja(false)} className="rounded-full p-1 hover:bg-[#FBF2E0]/10">
           <X className="h-4 w-4" strokeWidth={2.5} />
         </button>
       </div>
 
-      <a
-        href={`https://wa.me/${NUMERO}?text=${encodeURIComponent(texto)}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Escríbenos por WhatsApp"
+      <Link
+        href="/contacto"
+        onClick={ir}
+        aria-label="Contáctanos"
         className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full bg-[#FBF2E0] text-ink shadow-lg shadow-black/40 transition-transform hover:scale-105 lg:h-[60px] lg:w-[60px]"
       >
         <WhatsAppIcon className="h-7 w-7 lg:h-8 lg:w-8" />
-      </a>
+      </Link>
     </div>
   );
 }
