@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -31,6 +33,12 @@ export interface PriceTier {
   priceSuffix?: string;
   /** Línea chica bajo el precio, p. ej. "30 días gratis" */
   priceNote?: string;
+  /** Formas de pago (Mensual, 3 meses, Anual): muestra un selector en la tarjeta */
+  periodos?: { label: string; price: string; suffix: string; lineas: string[]; badge?: string }[];
+  /** Funciones destacadas en la tarjeta (en vez de la lista completa) + enlace «Ver todas las funciones» */
+  highlights?: string[];
+  /** Línea chica bajo el botón, p. ej. "Sin tarjeta de crédito" */
+  buttonNote?: string;
   isPopular: boolean;
   badge?: string;
   /** Sin botón si no se indica (p. ej. la opción de referencia) */
@@ -51,6 +59,47 @@ interface PricingComponentProps extends Omit<React.HTMLAttributes<HTMLDivElement
   title: React.ReactNode;
   subtitle?: React.ReactNode;
 }
+
+// Precio de la tarjeta; si el plan tiene formas de pago, permite elegir entre ellas
+const PrecioPlan: React.FC<{ plan: PriceTier; i: number; setI: (i: number) => void }> = ({ plan, i, setI }) => {
+  const p = plan.periodos?.[i];
+  const price = p?.price ?? plan.price;
+  const suffix = p?.suffix ?? plan.priceSuffix;
+  const lineas = p?.lineas ?? (plan.priceNote ? [plan.priceNote] : []);
+  return (
+    <div className="mt-4">
+      {plan.periodos && (
+        <div role="radiogroup" aria-label="Forma de pago" className="mb-3 flex rounded-full border border-border p-1">
+          {plan.periodos.map((op, j) => (
+            <button
+              key={op.label}
+              type="button"
+              role="radio"
+              aria-checked={i === j}
+              onClick={() => setI(j)}
+              className={cn(
+                "flex-1 rounded-full px-2 py-1.5 text-[13px] font-semibold transition-colors",
+                i === j ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground",
+              )}
+            >
+              {op.label}
+            </button>
+          ))}
+        </div>
+      )}
+      <p className="font-display text-4xl font-extrabold text-foreground">
+        {price}
+        {suffix && <span className="ml-1 font-sans text-base font-normal text-muted-foreground">{suffix}</span>}
+      </p>
+      {/* Alto fijo cuando hay formas de pago: la tarjeta no salta al cambiar */}
+      <div className={cn("mt-1 space-y-0.5 text-sm text-muted-foreground", plan.periodos && "min-h-[4.25rem]")}>
+        {lineas.map((l, k) => (
+          <p key={l} className={cn(k > 0 && l.startsWith("Ahorras") && "font-semibold text-foreground")}>{l}</p>
+        ))}
+      </div>
+    </div>
+  );
+};
 
 const FeatureItem: React.FC<{ feature: Feature }> = ({ feature }) => {
   const Icon = feature.isIncluded ? Check : X;
@@ -86,7 +135,9 @@ const PricingComponent: React.FC<PricingComponentProps> = ({
   const isIncluded = (plan: PriceTier, name: string) =>
     plan.features.find((f) => f.name === name)?.isIncluded ?? false;
 
+  const [periodo, setPeriodo] = React.useState(0);
   const cards = plans.map((plan) => {
+        const badge = plan.periodos?.[periodo]?.badge ?? plan.badge;
         const isFeatured = plan.isPopular;
         const included = plan.features.filter((f) => f.isIncluded);
         const shown = included.length ? included.slice(0, 6) : plan.features.slice(0, 3);
@@ -105,40 +156,50 @@ const PricingComponent: React.FC<PricingComponentProps> = ({
             <CardHeader className="p-6 pb-4">
               <div className="flex items-start justify-between gap-3">
                 <CardTitle className="font-display text-2xl font-bold">{plan.name}</CardTitle>
-                {plan.badge && (
+                {badge && (
                   <span className="whitespace-nowrap rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground">
-                    {plan.badge}
+                    {badge}
                   </span>
                 )}
               </div>
               <CardDescription className="mt-1 text-[15px]">{plan.description}</CardDescription>
-              <div className="mt-4">
-                <p className="font-display text-4xl font-extrabold text-foreground">
-                  {plan.price}
-                  {plan.priceSuffix && (
-                    <span className="ml-1 font-sans text-base font-normal text-muted-foreground">
-                      {plan.priceSuffix}
-                    </span>
-                  )}
-                </p>
-                {plan.priceNote && (
-                  <p className="mt-1 text-sm text-muted-foreground">{plan.priceNote}</p>
-                )}
-              </div>
+              <PrecioPlan plan={plan} i={periodo} setI={setPeriodo} />
             </CardHeader>
             <CardContent className="flex-grow p-6 pt-0">
-              <h4 className="mb-2 mt-2 text-sm font-semibold text-foreground/80">Incluye:</h4>
-              <ul className="list-none">
-                {shown.map((feature) => (
-                  <FeatureItem key={feature.name} feature={feature} />
-                ))}
-                {rest > 0 && (
-                  <li className="mt-2 text-sm text-muted-foreground">+ {rest} funciones más</li>
-                )}
-              </ul>
+              {plan.highlights ? (
+                <>
+                  <ul className="list-none">
+                    {plan.highlights.map((h) => (
+                      <FeatureItem key={h} feature={{ name: h, isIncluded: true }} />
+                    ))}
+                  </ul>
+                  <a
+                    href="#comparar"
+                    onClick={() => {
+                      const d = document.getElementById("comparar") as HTMLDetailsElement | null;
+                      if (d) d.open = true;
+                    }}
+                    className="mt-3 block text-center text-[15px] underline underline-offset-4 hover:opacity-80"
+                  >
+                    Ver todas las funciones
+                  </a>
+                </>
+              ) : (
+                <>
+                  <h4 className="mb-2 mt-2 text-sm font-semibold text-foreground/80">Incluye:</h4>
+                  <ul className="list-none">
+                    {shown.map((feature) => (
+                      <FeatureItem key={feature.name} feature={feature} />
+                    ))}
+                    {rest > 0 && (
+                      <li className="mt-2 text-sm text-muted-foreground">+ {rest} funciones más</li>
+                    )}
+                  </ul>
+                </>
+              )}
             </CardContent>
             {plan.buttonLabel && (
-              <CardFooter className="p-6 pt-0">
+              <CardFooter className="flex-col gap-2 p-6 pt-0">
                 <Button
                   asChild
                   size="lg"
@@ -151,6 +212,7 @@ const PricingComponent: React.FC<PricingComponentProps> = ({
                 >
                   <a href={plan.href ?? "#productos"}>{plan.buttonLabel}</a>
                 </Button>
+                {plan.buttonNote && <p className="text-sm text-muted-foreground">{plan.buttonNote}</p>}
               </CardFooter>
             )}
           </Card>
@@ -173,7 +235,7 @@ const PricingComponent: React.FC<PricingComponentProps> = ({
   // Tabla desplegable: cerrada por defecto, se abre al tocar "Comparar todas las funciones".
   // En celular se usa la misma tabla, más compacta y con nombres cortos.
   const ComparisonTable = (
-    <details className="group overflow-hidden rounded-2xl border shadow-sm">
+    <details id="comparar" className="group scroll-mt-32 overflow-hidden rounded-2xl border shadow-sm">
       <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-muted/40 md:px-6 md:py-5 [&::-webkit-details-marker]:hidden">
         <span className="font-display text-lg font-bold text-foreground md:text-2xl">
           Comparar todas las funciones
@@ -186,7 +248,7 @@ const PricingComponent: React.FC<PricingComponentProps> = ({
       {/* Estilo basado en Comparison 02 de Hirael (MIT, Mohammad Shehadeh) */}
       <div className="border-t px-2 pb-4 pt-2 md:px-6 md:pb-6 md:pt-4">
         <table className="w-full table-fixed border-collapse text-start md:table-auto">
-          <caption className="sr-only">Comparación de funciones entre Stand simple, Renovo Básico y Renovo Pro</caption>
+          <caption className="sr-only">Comparación de funciones entre Stand simple, Incluido con tu compra y Plan Pro</caption>
           <colgroup>
             <col />
             {plans.map((plan) => (

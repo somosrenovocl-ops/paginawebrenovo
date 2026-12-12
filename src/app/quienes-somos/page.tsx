@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
@@ -8,15 +7,12 @@ export const metadata: Metadata = {
   title: "Quiénes somos · Renovo",
 };
 
-// TODO: cambiar por la foto del local con el stand cuando esté lista
-const FOTO = "/img/hero-stand.jpg";
-
 export default function QuienesSomosPage() {
   return (
     <main className="min-h-svh bg-ink text-[#FBF2E0]">
       <SiteHeader />
-      <section className="mx-auto flex max-w-[1180px] flex-col gap-8 px-5 pb-16 pt-6 lg:grid lg:grid-cols-2 lg:items-center lg:gap-14 lg:px-10 lg:pb-24 lg:pt-12">
-        <div className="lg:order-last">
+      <section className="mx-auto flex max-w-[1180px] flex-col gap-8 px-5 pb-16 pt-6 lg:max-w-[860px] lg:px-10 lg:pb-24 lg:pt-12">
+        <div>
           <p className="text-[17px] lg:text-[19px]">Hecho en Chile</p>
           <h1 className="mt-1 font-display text-[40px] font-extrabold leading-[1.05] tracking-[-0.02em] lg:text-[60px]">
             Quiénes somos
@@ -35,15 +31,6 @@ export default function QuienesSomosPage() {
           </Link>
         </div>
 
-        <Image
-          src={FOTO}
-          alt="Stand Renovo sobre el mesón de un local"
-          width={1609}
-          height={977}
-          priority
-          sizes="(min-width: 1024px) 560px, 100vw"
-          className="aspect-[16/10] w-full rounded-2xl border border-[#FBF2E0]/20 object-cover lg:aspect-square"
-        />
 
         <Link
           href="/contacto"

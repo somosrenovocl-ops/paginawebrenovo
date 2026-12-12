@@ -7,6 +7,8 @@ import { cn } from "@/lib/utils";
 import { REGIONES } from "@/lib/chile";
 import { ENVIO_GRATIS, pesos, useCarrito } from "./Carrito";
 
+const RETRACTO = "Esta compra no tiene derecho a retracto. Tienes 6 meses de garantía legal por fallas.";
+
 const campo =
   "w-full rounded-xl border border-[#FBF2E0]/60 bg-transparent px-4 py-3 text-[16px] text-[#FBF2E0] outline-none transition-colors placeholder:text-[#FBF2E0]/70 focus:border-[#FBF2E0] focus:ring-2 focus:ring-[#FBF2E0]/20";
 
@@ -84,7 +86,7 @@ export default function Checkout() {
       <div className="flex justify-between"><span>Subtotal</span><span>{pesos(subtotal)}</span></div>
       <div className="flex justify-between">
         <span>Envío</span>
-        <span>{envioGratis ? "Gratis" : "Se calcula al pagar"}</span>
+        <span className="text-right">{envioGratis ? "Gratis" : "Por pagar al recibir"}</span>
       </div>
     </div>
   );
@@ -146,7 +148,7 @@ export default function Checkout() {
                 onChange={(e) => setFactura(e.target.checked)}
                 className="h-6 w-6 appearance-none rounded-md border-2 border-[#FBF2E0]/70 bg-transparent checked:border-[#FBF2E0] checked:bg-[#FBF2E0] checked:bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23101010%22 stroke-width=%223%22><path d=%22M5 12l5 5L20 7%22/></svg>')] bg-center bg-no-repeat"
               />
-              Necesito factura
+              Necesito factura (si no, te enviamos boleta)
             </label>
             {factura && (
               <div className="space-y-3">
@@ -169,7 +171,8 @@ export default function Checkout() {
             <span className="font-display text-[26px] font-bold">Total</span>
             <span className="font-display text-[30px] font-extrabold">{pesos(subtotal)}</span>
           </div>
-          <button type="submit" className="mt-8 w-full rounded-2xl bg-[#FBF2E0] py-4 text-[22px] font-bold text-ink transition-opacity hover:opacity-90">
+          <p className="mt-6 text-[14px] leading-snug text-[#FBF2E0]/75">{RETRACTO}</p>
+          <button type="submit" className="mt-4 w-full rounded-2xl bg-[#FBF2E0] py-4 text-[22px] font-bold text-ink transition-opacity hover:opacity-90">
             Ir a pagar
           </button>
         </aside>
@@ -178,10 +181,11 @@ export default function Checkout() {
       {/* Celular: barra fija abajo */}
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#FBF2E0]/25 bg-ink px-5 pb-5 pt-3 lg:hidden">
         <div className="flex justify-between text-[17px] font-semibold">
-          <span>{envioGratis ? "Envío gratis" : "Envío por calcular"}</span>
+          <span>{envioGratis ? "Envío gratis" : "Envío por pagar"}</span>
           <span>Total {pesos(subtotal)}</span>
         </div>
-        <button type="submit" className="mt-3 w-full rounded-2xl bg-[#FBF2E0] py-3.5 text-[20px] font-bold text-ink">
+        <p className="mt-1.5 text-[12px] leading-snug text-[#FBF2E0]/70">{RETRACTO}</p>
+        <button type="submit" className="mt-2 w-full rounded-2xl bg-[#FBF2E0] py-3.5 text-[20px] font-bold text-ink">
           Ir a pagar
         </button>
       </div>

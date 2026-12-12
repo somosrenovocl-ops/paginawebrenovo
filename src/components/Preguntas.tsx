@@ -33,7 +33,7 @@ const PREGUNTAS: Record<keyof typeof CATEGORIAS, FAQEntry[]> = {
     {
       question: "¿Tengo que pagar una mensualidad?",
       answer:
-        "No. Todos los productos incluyen Renovo Básico sin mensualidad: tu página editable, link para compartir, reseñas, redes, WhatsApp, datos de transferencia, carta y catálogo.",
+        "No. Todos los productos incluyen tu página sin mensualidad: tu página editable, link para compartir, reseñas, redes, WhatsApp, datos de transferencia, carta y catálogo.",
     },
     {
       question: "¿Qué agrega el Plan Pro?",
@@ -42,7 +42,7 @@ const PREGUNTAS: Record<keyof typeof CATEGORIAS, FAQEntry[]> = {
     },
     {
       question: "¿Cómo pruebo el Plan Pro?",
-      answer: "Tienes 30 días gratis. Después, el plan cuesta $19.990 al mes.",
+      answer: "Tienes 30 días gratis. Después eliges cómo pagarlo: $22.990 al mes, $59.990 por 3 meses o $219.990 al año.",
     },
   ],
   compras: [

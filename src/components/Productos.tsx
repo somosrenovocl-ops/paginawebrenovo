@@ -24,7 +24,7 @@ export default function Productos() {
           Elige tu producto
         </h2>
         <p className="mt-2 text-center text-[16px] leading-snug text-[#FBF2E0]/90 lg:text-[22px]">
-          Todos incluyen Renovo Básico <strong className="font-semibold text-[#FBF2E0]">sin mensualidad.</strong>
+          Todos traen tu página <strong className="font-semibold text-[#FBF2E0]">sin mensualidad.</strong>
         </p>
 
         <ul className="mt-7 flex flex-col gap-3 lg:mt-10 lg:grid lg:grid-cols-3 lg:gap-5">
@@ -64,7 +64,7 @@ export default function Productos() {
           </Link>
         </div>
         <p className="mt-4 text-center text-[14px] text-[#FBF2E0]/90 lg:text-[17px]">
-          Envío gratis a todo Chile desde $29.990 · Venta con factura
+          Envío gratis a todo Chile desde $29.990 · Boleta o factura, como prefieras
         </p>
       </div>
     </section>

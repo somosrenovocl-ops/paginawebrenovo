@@ -24,7 +24,7 @@ export default function BotonOrientamos() {
         "group fixed right-4 z-[65] flex items-center gap-2 rounded-full bg-[#FBF2E0] px-4 py-2.5 text-[15px] font-bold text-ink shadow-lg shadow-black/40",
         "transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl lg:right-6 lg:gap-3 lg:px-7 lg:py-3.5 lg:text-[20px]",
         // Sobre la barra de pago (celular) o la parte baja del carrito
-        carritoAbierto ? "bottom-44" : pago ? "bottom-36 lg:bottom-6" : "bottom-5 lg:bottom-6",
+        carritoAbierto ? "bottom-44" : pago ? "bottom-48 lg:bottom-6" : "bottom-5 lg:bottom-6",
       )}
     >
       ¿Te orientamos?

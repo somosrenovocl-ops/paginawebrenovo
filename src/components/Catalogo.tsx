@@ -17,11 +17,14 @@ interface Ficha {
   uso: string;
   medidas: string;
   material: string;
+  chip: string;
+  otros: string;
+  peso: string;
   compatibilidad: string;
 }
 
 const COMPATIBLE =
-  "Se abre acercando cualquier celular con NFC (iPhone XS o más nuevo y la mayoría de los Android). Si el celular no tiene NFC, se escanea el código QR con la cámara.";
+  "Funciona con un toque en iPhone XS o más nuevo y en Android con NFC; cualquier celular puede escanear el QR. No necesita app ni batería.";
 
 const PRODUCTOS: {
   id: Foto;
@@ -37,7 +40,7 @@ const PRODUCTOS: {
     uso: "Para el mesón o la caja.",
     precio: "$19.990",
     despues: "$24.990",
-    ficha: { uso: "Se para solo sobre el mesón o junto a la caja.", medidas: "Por confirmar", material: "Acrílico negro con impresión blanca", compatibilidad: COMPATIBLE },
+    ficha: { uso: "Se apoya sola en el mesón o junto a la caja.", medidas: "Placa de 105 × 148 mm (tamaño A6) y base de 60 mm de fondo. Esquinas superiores redondeadas.", material: "Acrílico negro esmerilado (mate), una sola pieza doblada en L. Impresión UV blanca y gris al frente.", chip: "NFC NXP NTAG213 original", otros: "Código QR único por unidad (25 mm).", peso: "68 g", compatibilidad: COMPATIBLE },
   },
   {
     id: "tarjeta",
@@ -45,14 +48,14 @@ const PRODUCTOS: {
     uso: "Para llevar contigo y compartir tu negocio.",
     precio: "$9.990",
     despues: "$12.990",
-    ficha: { uso: "Cabe en la billetera: la acercas al celular de tu cliente.", medidas: "Por confirmar", material: "PVC negro con impresión blanca", compatibilidad: COMPATIBLE },
+    ficha: { uso: "Cabe en la billetera: la acercas al celular de tu cliente.", medidas: "85,6 × 54 mm (tamaño de tarjeta bancaria).", material: "PVC negro mate con laminado mate. Impresión UV blanca y gris, frente y dorso.", chip: "NFC NXP NTAG213 original", otros: "Código QR único por unidad (18 mm). Resistente al agua.", peso: "6 g", compatibilidad: COMPATIBLE },
   },
   {
     id: "mesa",
     nombre: "Tarjeta de mesa",
     uso: "Adhesiva, para abrir la carta desde la mesa.",
     precio: "$8.990",
-    ficha: { uso: "Se pega en la mesa y abre la carta o el pedido por mesa.", medidas: "Por confirmar", material: "PVC negro adhesivo con impresión blanca", compatibilidad: COMPATIBLE },
+    ficha: { uso: "Se pega en la mesa y abre la carta o el pedido por mesa.", medidas: "85,6 × 54 mm.", material: "PVC negro mate con laminado mate, adhesivo 3M 9080A y capa anti-metal. Impresión UV blanca y gris, una cara.", chip: "NFC NXP NTAG213 original", otros: "Código QR único por unidad (18 mm). Resistente al agua. Se pega también sobre metal.", peso: "11 g", compatibilidad: COMPATIBLE },
   },
 ];
 
@@ -146,7 +149,7 @@ export default function Catalogo() {
         Productos y packs
       </h1>
       <p className="mt-1 text-[17px] text-[#FBF2E0]/90 lg:text-[24px]">
-        Tu compra incluye Renovo Básico sin mensualidad.
+        Tu compra incluye tu página, sin mensualidad.
       </p>
 
       <div className="mt-5 flex flex-col gap-3 border-[#FBF2E0]/60 lg:flex-row lg:items-center lg:justify-between lg:border-b lg:pb-3">
@@ -212,7 +215,7 @@ export default function Catalogo() {
         </ul>
       )}
 
-      <p className="mt-8 text-center text-[16px] text-[#FBF2E0]/90 lg:text-[19px]">¿Necesitas factura? Pídela al comprar.</p>
+      <p className="mt-8 text-center text-[16px] text-[#FBF2E0]/90 lg:text-[19px]">Boleta o factura, como prefieras: la pides al comprar.</p>
 
       {/* Ficha: panel que se cierra y deja al cliente donde estaba */}
       {ficha && (
@@ -235,6 +238,9 @@ export default function Catalogo() {
                 ["Uso", ficha.ficha.uso],
                 ["Medidas", ficha.ficha.medidas],
                 ["Material", ficha.ficha.material],
+                ["Chip", ficha.ficha.chip],
+                ["Además", ficha.ficha.otros],
+                ["Peso", ficha.ficha.peso],
                 ["Compatibilidad", ficha.ficha.compatibilidad],
               ] as const).map(([k, v]) => (
                 <div key={k} className="py-3">

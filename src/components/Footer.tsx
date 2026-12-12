@@ -73,9 +73,9 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="mailto:somosrenovo.cl@gmail.com" className="flex items-center gap-3 break-all hover:text-[#FBF2E0]">
+                <a href="mailto:hola@somosrenovo.cl" className="flex items-center gap-3 break-all hover:text-[#FBF2E0]">
                   <Mail className="h-5 w-5 shrink-0" aria-hidden />
-                  somosrenovo.cl@gmail.com
+                  hola@somosrenovo.cl
                 </a>
               </li>
             </ul>

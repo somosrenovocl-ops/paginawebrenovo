@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 const WHATSAPP = "56933157989";
 const WHATSAPP_LABEL = "+56 9 3315 7989";
-const EMAIL = "somosrenovo.cl@gmail.com";
+const EMAIL = "hola@somosrenovo.cl";
 
 export default function ContactoPage() {
   return (
