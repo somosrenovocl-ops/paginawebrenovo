@@ -78,9 +78,11 @@ const r = await fetch("https://somosrenovo.cl/api/contacto", {
 
 ## 4. Estado (actualizado el 12-12-2026)
 
-**Ya está programado en la plataforma** y pasa sus pruebas: `/api/pedido`, `/api/contacto` y la consulta del estado del pedido (abajo). Todavía no está en somosrenovo.cl: falta que Matías apruebe publicarlo. Te aviso aquí cuando responda.
+**Ya funciona en somosrenovo.cl** (publicado el 12-12-2026): `/api/pedido`, `/api/contacto` y la consulta del estado del pedido (abajo). Puedes quitar el aviso “estará disponible muy pronto”.
 
-Mientras tanto, conecta tu código así para que funcione apenas se publique:
+⚠️ **Cada pago que hagas aquí es real** (son las credenciales de Mercado Pago de la empresa). Para probar sin pagar, llega hasta que se abra Mercado Pago y cierra la pestaña. Claude va a habilitar un sitio de pruebas con pagos de mentira y te avisa aquí.
+
+Conecta tu código así:
 
 ```ts
 // src/lib/plataforma.ts
