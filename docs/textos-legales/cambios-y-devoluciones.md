@@ -1,0 +1,36 @@
+# Cambios y devoluciones
+
+*Última actualización: 12 de diciembre de 2026*
+
+Queremos que tu stand o tu tarjeta funcione desde el primer día. Si algo falla, lo resolvemos.
+
+## Garantía de 6 meses
+
+Todos los productos tienen **garantía legal de 6 meses** desde que los recibes. Si el producto falla (el chip no lee, el código QR no abre tu página o llega con un defecto de fabricación), **tú eliges**:
+
+- que lo cambiemos por uno nuevo, conectado a tu misma página;
+- que lo reparemos, si se puede;
+- o que te devolvamos el dinero.
+
+## Si llega dañado
+
+Escríbenos dentro de los primeros 5 días desde que lo recibes, con una foto del producto y del empaque. Te enviamos uno nuevo sin costo.
+
+## Cómo pedir un cambio o devolución
+
+1. Escríbenos por WhatsApp al **+56 9 3315 7989** o a **hola@somosrenovo.cl** con tu número de pedido y qué pasa.
+2. Muchas veces se arregla en minutos desde tu panel; te ayudamos a revisarlo.
+3. Si hay que cambiarlo, te decimos cómo enviarlo. **El envío de la garantía lo pagamos nosotros.**
+4. Si eliges la devolución, te devolvemos el dinero por el mismo medio de pago, dentro de los 10 días hábiles siguientes a recibir el producto. El plazo en que se ve reflejado depende de tu banco.
+
+## Lo que no se acepta
+
+- **Devoluciones por arrepentimiento.** Esta tienda no acepta el derecho a retracto, y te lo informamos antes de pagar.
+- **Daños por mal uso:** golpes, cortes, quemaduras, perforaciones o un uso distinto al indicado.
+- **Tarjetas de mesa ya pegadas**, salvo que fallen: en ese caso aplica la garantía como a cualquier producto.
+
+## Si lo pierdes
+
+La garantía no cubre pérdidas, pero compras otro y lo dejamos conectado a tu misma página. Con Plan Pro tienes 20 % de descuento en la reposición.
+
+*Esta política se rige por la Ley 19.496 sobre Protección de los Derechos de los Consumidores.*
