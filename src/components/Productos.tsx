@@ -16,8 +16,8 @@ export default function Productos() {
       <SilkBackground className="-z-20" />
       <div className="absolute inset-0 -z-10 bg-ink/60" />
       {/* Funde arriba y abajo con el negro de las secciones vecinas */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-24 bg-gradient-to-b from-ink to-transparent" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-t from-ink to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-64 bg-gradient-to-b from-ink via-ink/70 to-transparent lg:h-80" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-48 bg-gradient-to-t from-ink via-ink/60 to-transparent lg:h-64" />
 
       <div className="mx-auto max-w-[1180px] px-4 lg:px-8">
         <h2 className="text-center font-display text-[40px] font-extrabold leading-[1.02] tracking-[-0.02em] lg:text-[64px]">
