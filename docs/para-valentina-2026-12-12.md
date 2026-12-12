@@ -25,7 +25,8 @@ El espesor no se acordó con el proveedor: no publicarlo.
 - Si pagas antes de las 21:00, el pedido sale ese mismo día.
 - Retiro en Quilicura, coordinado por WhatsApp (no publicar la dirección).
 - Boleta o factura: se pide al comprar.
-- **Pendiente:** courier (Starken, Chilexpress o Blue Express) y plazos de entrega por zona.
+- Courier: **Blue Express** (decisión de Matías, 12-12). El cliente también puede retirar en un punto o locker Blue Express.
+- Plazos referenciales de Blue Express desde que sale el pedido: Santiago 0 a 1 día hábil; entre Copiapó y Puerto Montt, 2 días; Antofagasta, Iquique y Calama, 3 días; Arica, 4 días; Coyhaique, 7 días; Punta Arenas, 9 días.
 
 ## 3. Cambios, devoluciones y garantía
 
