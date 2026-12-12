@@ -22,7 +22,7 @@ El espesor no se acordó con el proveedor: no publicarlo.
 
 - Envío gratis a todo Chile en compras desde $29.990.
 - En compras menores, el envío es **por pagar**: el cliente lo paga al recibir.
-- Si pagas antes de las 21:00, el pedido sale ese mismo día.
+- Si pagas antes de las 18:00, el pedido sale ese mismo día.
 - Retiro en Quilicura, coordinado por WhatsApp (no publicar la dirección).
 - Boleta o factura: se pide al comprar.
 - Courier: **Blue Express** (decisión de Matías, 12-12). El cliente también puede retirar en un punto o locker Blue Express.

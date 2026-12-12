@@ -9,7 +9,7 @@
 
 ## Cuándo sale
 
-Si pagas antes de las 21:00, despachamos tu pedido ese mismo día. Si pagas después, sale el día siguiente.
+Si pagas antes de las 18:00, despachamos tu pedido ese mismo día. Si pagas después, sale el día siguiente.
 
 ## Cuánto demora en llegar
 
@@ -34,7 +34,7 @@ Los plazos son de Blue Express y pueden variar por clima, feriados o zonas de di
 
 ## Seguimiento
 
-Cuando tu pedido sale, te enviamos el número de seguimiento por correo y WhatsApp.
+Cuando tu pedido sale, te enviamos el número de seguimiento por correo.
 
 ## Si hay un problema
 
