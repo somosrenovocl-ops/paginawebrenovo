@@ -4,10 +4,14 @@ const GROUPS: FeatureGroup[] = [
   {
     title: "Tu página y tu local",
     features: [
-      "Página editable y link para compartir",
-      "Reseñas, redes y WhatsApp",
-      "Transferencia y envío de comprobante",
-      "Carta, catálogo, servicios, mapa, horario y Wi-Fi",
+      "Tu página, editable cuando quieras",
+      "Link propio y código QR único",
+      "Se abre con un toque o con el QR, sin app",
+      "Botón para dejar reseña en Google",
+      "Tus redes sociales y WhatsApp a un toque",
+      "Datos de transferencia para copiar y envío de comprobante",
+      "Carta o catálogo con fotos y precios",
+      "Servicios, horario, ubicación en el mapa y Wi-Fi",
     ],
   },
   {
