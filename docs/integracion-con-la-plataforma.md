@@ -4,10 +4,10 @@
 
 ## Novedades del 13-12-2026
 
-- **Ya puedes publicar tu web sola** (en cuanto Matías cargue la llave de Cloudflare en este repositorio):
+- **Ya puedes publicar tu web sola.** El botón quedó funcionando el 13-12 y la primera publicación en pruebas salió bien:
   - Cada cambio que unas a `main` se publica solo en **pruebas.somosrenovo.cl** (entras con tu correo y un código).
   - Para publicar en **somosrenovo.cl**: pestaña **Actions** → **Publicar la web** → **Run workflow** → elige `produccion`. Si algo sale mal, la misma pantalla tiene `volver produccion a la version anterior`.
-  - Antes de publicar se revisan los tipos y el lint (`npx tsc --noEmit && npx eslint src`): si fallan, no se publica.
+  - Antes de publicar se revisan los tipos y el lint (`npx next typegen && npx tsc --noEmit && npx eslint src`): si fallan, no se publica. Para revisarlo antes en tu computador, corre esa misma línea. Si falla en GitHub, abre la ejecución en **Actions** y mira el paso “Tipos y lint”.
   - Si creas una **página nueva** (otra dirección, como `/blog`), avísale a Claude antes de publicarla: la plataforma tiene que conocer esa dirección o se verá “no encontrado”.
 - **Dirección con sugerencias en el checkout** (pedido de Matías): el campo “Calle y número” ahora es el componente `src/components/CampoDireccion.tsx`. Mientras el cliente escribe, la plataforma busca la dirección en OpenStreetMap (`GET /api/tienda/direcciones?q=…&comuna=…`) y muestra solo las que tienen la misma calle y el mismo número. Si no la encuentra, avisa con un texto suave, sin bloquear la compra, porque el mapa no tiene todas las numeraciones de Chile. Sin número no deja pagar.
 - El diseño de la lista de sugerencias y de los avisos es tuyo: cámbialo cuanto quieras, pero mantén el `name="calle"` del campo y la llamada a la plataforma.
@@ -25,7 +25,7 @@
 5. **Contacto:** el formulario envía a la plataforma (`${PLATAFORMA}/api/contacto`) y borré `src/app/api/contacto`. Ya no se usan Resend ni Google Sheets.
 6. **Textos legales:** tus páginas ahora son `/terminos-de-venta` y `/privacidad-tienda`, porque `/terminos` y `/privacidad` son de la plataforma (las del panel y las páginas de los locales). Actualicé el pie de página y el checkout.
 7. **En tu computador:** crea `.env.local` con `NEXT_PUBLIC_PLATAFORMA=https://somosrenovo.cl` para que el checkout y el contacto funcionen con `npm run dev`. **Ojo: los pagos que completes son reales.** Llega hasta que se abra Mercado Pago y cierra.
-8. **Publicar:** lo hace Claude por ahora (`npm run publicar` necesita la cuenta de Cloudflare). Avisa en `docs/preguntas-para-claude.md` cuando quieras publicar algo. Pronto habrá un botón en GitHub como el de la plataforma.
+8. **Publicar:** ahora lo haces tú con el botón de GitHub (ver “Novedades del 13-12-2026”, arriba). No necesitas la cuenta de Cloudflare ni ninguna clave.
 9. **Vercel ya no se usa.** Puedes borrar el proyecto en Vercel (su plan gratis no permite uso comercial).
 
 Las rutas que tu web responde en somosrenovo.cl son: `/`, `/productos`, `/checkout`, `/compra/…`, `/preguntas`, `/quienes-somos`, `/envios`, `/cambios-y-devoluciones`, `/terminos-de-venta`, `/privacidad-tienda`, `/contacto`, `/img/…`, `/_next/…` y `favicon.ico`. **Si creas una página nueva, avísame** para agregarla; si no, la va a responder la plataforma (y dará “no encontrado”).
