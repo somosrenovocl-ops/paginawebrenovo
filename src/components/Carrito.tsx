@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Minus, Plus, ShoppingCart, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { FOTOS_POR_ID, Miniatura } from "./FotoProducto";
+import { aplicarPacks } from "@/lib/packs";
 
 export interface ItemCarrito {
   id: string;
@@ -158,7 +159,8 @@ function CamionRapido({ className }: { className?: string }) {
 function PanelCarrito() {
   const { items, abierto, setAbierto, cambiar } = useCarrito();
   const router = useRouter();
-  const subtotal = items.reduce((s, i) => s + i.precio * i.cantidad, 0);
+  // Si los productos sueltos forman un pack, se aplica su precio solo (src/lib/packs.ts)
+  const { packs, total: subtotal } = aplicarPacks(items);
 
   useEffect(() => {
     if (!abierto) return;
@@ -236,6 +238,14 @@ function PanelCarrito() {
                     <Plus className="h-4 w-4" />
                   </button>
                 </div>
+              </li>
+            ))}
+            {packs.map((p) => (
+              <li key={p.id} className="flex items-center justify-between gap-4 py-3 text-[15px]">
+                <span>
+                  <strong className="font-bold">Precio de pack aplicado:</strong> {p.cantidad > 1 && `${p.cantidad} × `}{p.nombre}
+                </span>
+                <span className="shrink-0 font-semibold">−{pesos(p.ahorro)}</span>
               </li>
             ))}
           </ul>

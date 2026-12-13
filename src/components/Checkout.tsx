@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { REGIONES } from "@/lib/chile";
+import { aplicarPacks } from "@/lib/packs";
 import { ENVIO_GRATIS, idCarrito, pesos, useCarrito, type ItemCarrito } from "./Carrito";
 import { PLATAFORMA } from "@/lib/plataforma";
 import CampoDireccion from "./CampoDireccion";
@@ -65,7 +66,9 @@ export default function Checkout() {
   const [aviso, setAviso] = useState("");
   const [enviando, setEnviando] = useState(false);
 
-  const subtotal = items.reduce((s, i) => s + i.precio * i.cantidad, 0);
+  // Los productos sueltos que forman un pack se cobran como pack (src/lib/packs.ts)
+  const cobro = aplicarPacks(items);
+  const subtotal = cobro.total;
   const unidades = items.reduce((s, i) => s + i.cantidad, 0);
   const envioGratis = subtotal >= ENVIO_GRATIS;
   const comunas = REGIONES.find((r) => r.nombre === region)?.comunas ?? [];
@@ -150,7 +153,7 @@ export default function Checkout() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           carrito: idCarrito(),
-          items: items.map((i) => ({ id: i.id, cantidad: i.cantidad })),
+          items: cobro.lineas.map((i) => ({ id: i.id, cantidad: i.cantidad })),
           cliente: { nombre: v("nombre"), correo: v("correo"), telefono: v("telefono") },
           entrega: { region, comuna, calle: v("calle"), depto: v("depto") },
           factura: factura ? { rut: v("rut"), razon: v("razon"), giro: v("giro") } : null,
@@ -158,7 +161,7 @@ export default function Checkout() {
       });
       const datos = await r.json().catch(() => ({}));
       if (r.ok && datos.url) {
-        window.location.href = datos.url;
+        window.location.assign(datos.url);
         return;
       }
       setAviso(datos.error ?? "No pudimos abrir Mercado Pago. Intenta de nuevo en un momento.");
@@ -170,12 +173,15 @@ export default function Checkout() {
 
   const lineas = (
     <ul className="space-y-3 text-[17px] lg:text-[19px]">
-      {items.map((i) => (
+      {cobro.lineas.map((i) => (
         <li key={i.id} className="flex justify-between gap-4">
           <span>{i.cantidad} × {i.nombre}</span>
           <span className="shrink-0">{pesos(i.precio * i.cantidad)}</span>
         </li>
       ))}
+      {cobro.ahorro > 0 && (
+        <li className="text-[15px] text-[#FBF2E0]/80 lg:text-[17px]">Ahorras {pesos(cobro.ahorro)} con precio de pack.</li>
+      )}
     </ul>
   );
 
