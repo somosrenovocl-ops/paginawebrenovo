@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { Check, ShoppingCart, X } from "lucide-react";
+import { Minus, Plus, ShoppingCart, X } from "lucide-react";
 import { aNumero, useCarrito } from "./Carrito";
 import { cn } from "@/lib/utils";
 
@@ -96,33 +96,46 @@ function Miniatura({ fotos, className }: { fotos: Foto[]; className?: string }) 
 }
 
 export function BotonCarrito({ id, nombre, precio, className }: { id: string; nombre: string; precio: string; className?: string }) {
-  const { agregar, items } = useCarrito();
+  const { agregar, cambiar, items, setAbierto } = useCarrito();
   const cantidad = items.find((i) => i.id === id)?.cantidad ?? 0;
   const sumar = () => agregar({ id, nombre, precio: aNumero(precio) });
-  const base = "flex items-center justify-center gap-2.5 whitespace-nowrap rounded-2xl bg-[#FBF2E0] font-bold text-ink";
 
-  // Ya está en el carrito: lo dice y deja sumar otra unidad con +1
+  // Ya está en el carrito: elegir cantidad (− n +) y botón para ver el carrito.
+  // Con − hasta 0 sale del carrito y vuelve "Agregar al carrito".
   if (cantidad > 0) {
+    const paso = "grid h-full w-[2.2em] place-items-center transition-opacity hover:opacity-70";
     return (
-      <div role="group" aria-label={`${nombre} en el carrito`} className={cn(base, "gap-2", className)}>
-        <Check className="h-5 w-5 shrink-0 lg:h-6 lg:w-6" strokeWidth={2.6} aria-hidden />
-        <span aria-live="polite">
-          Agregado al carrito{cantidad > 1 && ` (${cantidad})`}
-        </span>
+      <div className={cn("flex items-stretch gap-2 rounded-2xl p-0 font-bold", className)}>
+        <div role="group" aria-label={`Cantidad de ${nombre}`} className="flex shrink-0 items-center rounded-[inherit] border border-[#FBF2E0]/80 text-[#FBF2E0]">
+          <button type="button" onClick={() => cambiar(id, -1)} aria-label={`Quitar una unidad de ${nombre}`} className={paso}>
+            <Minus className="h-[1em] w-[1em]" strokeWidth={2.6} aria-hidden />
+          </button>
+          <span aria-live="polite" className="min-w-[1.4em] text-center tabular-nums">{cantidad}</span>
+          <button type="button" onClick={sumar} aria-label={`Agregar una unidad de ${nombre}`} className={paso}>
+            <Plus className="h-[1em] w-[1em]" strokeWidth={2.6} aria-hidden />
+          </button>
+        </div>
         <button
           type="button"
-          onClick={sumar}
-          aria-label={`Agregar otra unidad de ${nombre}`}
-          className="-my-1 ml-1 shrink-0 rounded-lg bg-ink px-2.5 py-1 leading-none text-[#FBF2E0] transition-opacity hover:opacity-80"
+          onClick={() => setAbierto(true)}
+          className="flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-[inherit] bg-[#FBF2E0] px-3 py-[0.6em] text-ink transition-opacity hover:opacity-90"
         >
-          +1
+          <ShoppingCart className="h-[1.1em] w-[1.1em] shrink-0" strokeWidth={2.2} aria-hidden />
+          Ver carrito
         </button>
       </div>
     );
   }
 
   return (
-    <button type="button" onClick={sumar} className={cn(base, "transition-opacity hover:opacity-90", className)}>
+    <button
+      type="button"
+      onClick={sumar}
+      className={cn(
+        "flex items-center justify-center gap-2.5 whitespace-nowrap rounded-2xl bg-[#FBF2E0] font-bold text-ink transition-opacity hover:opacity-90",
+        className,
+      )}
+    >
       <ShoppingCart className="h-5 w-5 shrink-0 lg:h-6 lg:w-6" strokeWidth={2.2} aria-hidden />
       Agregar al carrito
     </button>
