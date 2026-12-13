@@ -19,12 +19,30 @@ interface CarritoCtx {
   agregar: (item: Omit<ItemCarrito, "cantidad">) => void;
   cambiar: (id: string, delta: number) => void;
   vaciar: () => void;
+  /** Reemplaza todo el carrito (link del correo del día siguiente). */
+  reemplazar: (items: ItemCarrito[]) => void;
   abierto: boolean;
   setAbierto: (v: boolean) => void;
 }
 
 const Ctx = createContext<CarritoCtx | null>(null);
 const KEY = "renovo-carrito";
+const KEY_ID = "renovo-carrito-id";
+
+/** Identificador de este carrito en la plataforma (posibles clientes). Se crea la primera vez y se borra al pagar. */
+export function idCarrito(nuevo?: string): string {
+  try {
+    if (nuevo) localStorage.setItem(KEY_ID, nuevo);
+    let id = localStorage.getItem(KEY_ID);
+    if (!id) {
+      id = crypto.randomUUID();
+      localStorage.setItem(KEY_ID, id);
+    }
+    return id;
+  } catch {
+    return nuevo ?? "";
+  }
+}
 export const ENVIO_GRATIS = 29990;
 
 export const pesos = (n: number) => "$" + n.toLocaleString("es-CL");
@@ -58,13 +76,18 @@ export function CarritoProvider({ children }: { children: React.ReactNode }) {
       setItems((prev) =>
         prev.map((i) => (i.id === id ? { ...i, cantidad: i.cantidad + delta } : i)).filter((i) => i.cantidad > 0),
       );
-    const vaciar = () => setItems([]);
+    const vaciar = () => {
+      setItems([]);
+      try { localStorage.removeItem(KEY_ID); } catch {}
+    };
+    const reemplazar = (nuevos: ItemCarrito[]) => setItems(nuevos);
     return {
       items,
       total: items.reduce((s, i) => s + i.cantidad, 0),
       agregar,
       cambiar,
       vaciar,
+      reemplazar,
       abierto,
       setAbierto,
     };

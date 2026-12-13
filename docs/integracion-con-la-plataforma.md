@@ -6,6 +6,7 @@
 
 - **Dirección con sugerencias en el checkout** (pedido de Matías): el campo “Calle y número” ahora es el componente `src/components/CampoDireccion.tsx`. Mientras el cliente escribe, la plataforma busca la dirección en OpenStreetMap (`GET /api/tienda/direcciones?q=…&comuna=…`) y muestra solo las que tienen la misma calle y el mismo número. Si no la encuentra, avisa con un texto suave, sin bloquear la compra, porque el mapa no tiene todas las numeraciones de Chile. Sin número no deja pagar.
 - El diseño de la lista de sugerencias y de los avisos es tuyo: cámbialo cuanto quieras, pero mantén el `name="calle"` del campo y la llamada a la plataforma.
+- **Carritos y posibles clientes** (pedido de Matías): apenas el cliente escribe un correo o un WhatsApp válido en el checkout, el carrito se guarda en la plataforma (`POST /api/carrito`, al salir de cada campo). Si no paga, al día siguiente le llega un correo con el botón “Terminar mi compra”, que abre `/checkout?carrito=ID` y arma de nuevo el carrito y sus datos (`GET /api/carrito/:id`). El identificador vive en el navegador (`renovo-carrito-id`, en `Carrito.tsx`) y se borra al pagar. Mientras carga se ve “Cargando tu carrito…”: cámbiale el diseño si quieres. La privacidad de la tienda ya lo explica (sección 2 y 5).
 - **Falta un enlace “Ingresar”** (por ejemplo en el pie de página) que lleve a `/ingresar`: es por donde entran los dueños a su panel. Ponlo donde te parezca, discreto.
 
 ## Novedades del 12-12-2026

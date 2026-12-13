@@ -10,8 +10,8 @@ type Sugerencia = { texto: string; calle: string };
 
 const puedeBuscar = (q: string, elegida: boolean) => !elegida && q.length >= 4 && /\d/.test(q);
 
-export default function CampoDireccion({ comuna, className }: { comuna: string; className: string }) {
-  const [valor, setValor] = useState("");
+export default function CampoDireccion({ comuna, className, inicial = "" }: { comuna: string; className: string; inicial?: string }) {
+  const [valor, setValor] = useState(inicial);
   const [encontradas, setEncontradas] = useState<Sugerencia[]>([]);
   const [abierta, setAbierta] = useState(false);
   const [elegida, setElegida] = useState(false);

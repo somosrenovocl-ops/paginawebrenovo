@@ -1,11 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { REGIONES } from "@/lib/chile";
-import { ENVIO_GRATIS, pesos, useCarrito } from "./Carrito";
+import { ENVIO_GRATIS, idCarrito, pesos, useCarrito, type ItemCarrito } from "./Carrito";
 import { PLATAFORMA } from "@/lib/plataforma";
 import CampoDireccion from "./CampoDireccion";
 
@@ -46,8 +46,18 @@ function Select({ value, onChange, placeholder, opciones, disabled }: {
   );
 }
 
+type Prellenado = { nombre: string; correo: string; telefono: string; calle: string; depto: string };
+const VACIO: Prellenado = { nombre: "", correo: "", telefono: "", calle: "", depto: "" };
+const PATRON_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+
 export default function Checkout() {
-  const { items, setAbierto } = useCarrito();
+  const { items, setAbierto, reemplazar } = useCarrito();
+  const formulario = useRef<HTMLFormElement>(null);
+  const ultimoGuardado = useRef("");
+  const restaurado = useRef(false);
+  const [restaurando, setRestaurando] = useState(false);
+  const [prellenado, setPrellenado] = useState<Prellenado>(VACIO);
+  const [version, setVersion] = useState(0); // vuelve a dibujar los campos con lo prellenado
   const [region, setRegion] = useState("");
   const [comuna, setComuna] = useState("");
   const [factura, setFactura] = useState(false);
@@ -59,6 +69,51 @@ export default function Checkout() {
   const unidades = items.reduce((s, i) => s + i.cantidad, 0);
   const envioGratis = subtotal >= ENVIO_GRATIS;
   const comunas = REGIONES.find((r) => r.nombre === region)?.comunas ?? [];
+
+  // Link del correo del día siguiente (/checkout?carrito=…): arma de nuevo el carrito y los datos. Ver docs/integracion-con-la-plataforma.md
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get("carrito")?.toLowerCase() ?? "";
+    if (!PATRON_ID.test(id) || restaurado.current) return;
+    restaurado.current = true;
+    setRestaurando(true);
+    fetch(`${PLATAFORMA}/api/carrito/${id}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (!d) return;
+        idCarrito(id);
+        reemplazar((d.items as ItemCarrito[]).map((i) => ({ id: i.id, nombre: i.nombre, precio: i.precio, cantidad: i.cantidad })));
+        const e = d.entrega ?? {};
+        if (e.region) setRegion(e.region);
+        if (e.comuna) setComuna(e.comuna);
+        setPrellenado({ nombre: d.cliente?.nombre ?? "", correo: d.cliente?.correo ?? "", telefono: d.cliente?.telefono ?? "", calle: e.calle ?? "", depto: e.depto ?? "" });
+        setVersion((v) => v + 1);
+      })
+      .catch(() => {})
+      .finally(() => setRestaurando(false));
+  }, [reemplazar]);
+
+  // Apenas hay un correo o un WhatsApp, el carrito queda guardado en la plataforma (posibles clientes)
+  const guardar = () => {
+    if (!formulario.current || items.length === 0) return;
+    const f = new FormData(formulario.current);
+    const v = (k: string) => String(f.get(k) ?? "").trim();
+    const correoOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("correo"));
+    const telefonoOk = v("telefono").replace(/\D/g, "").length >= 8;
+    if (!correoOk && !telefonoOk) return;
+    const cuerpo = JSON.stringify({
+      id: idCarrito(),
+      items: items.map((i) => ({ id: i.id, cantidad: i.cantidad })),
+      cliente: { nombre: v("nombre"), correo: v("correo"), telefono: v("telefono") },
+      entrega: { region, comuna, calle: v("calle"), depto: v("depto") },
+    });
+    if (cuerpo === ultimoGuardado.current) return;
+    ultimoGuardado.current = cuerpo;
+    fetch(`${PLATAFORMA}/api/carrito`, { method: "POST", headers: { "Content-Type": "application/json" }, body: cuerpo, keepalive: true }).catch(() => {});
+  };
+
+  if (items.length === 0 && restaurando) {
+    return <p className="mx-auto max-w-xl px-5 py-20 text-center text-[17px]">Cargando tu carrito…</p>;
+  }
 
   if (items.length === 0) {
     return (
@@ -94,6 +149,7 @@ export default function Checkout() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          carrito: idCarrito(),
           items: items.map((i) => ({ id: i.id, cantidad: i.cantidad })),
           cliente: { nombre: v("nombre"), correo: v("correo"), telefono: v("telefono") },
           entrega: { region, comuna, calle: v("calle"), depto: v("depto") },
@@ -134,7 +190,7 @@ export default function Checkout() {
   );
 
   return (
-    <form onSubmit={pagar} className="mx-auto max-w-[1180px] px-5 pb-40 pt-2 lg:px-10 lg:pb-20 lg:pt-6">
+    <form ref={formulario} onSubmit={pagar} onBlur={guardar} className="mx-auto max-w-[1180px] px-5 pb-40 pt-2 lg:px-10 lg:pb-20 lg:pt-6">
       <Link
         href="/productos"
         onClick={() => setAbierto(true)}
@@ -167,9 +223,9 @@ export default function Checkout() {
         <div className="space-y-8">
           <fieldset className="space-y-3">
             <legend className="mb-3 font-display text-[22px] font-bold lg:text-[26px]">Contacto</legend>
-            <input required name="nombre" autoComplete="name" placeholder="Nombre y apellido" className={campo} />
-            <input required name="correo" type="email" autoComplete="email" placeholder="Correo electrónico" className={campo} />
-            <input required name="telefono" type="tel" autoComplete="tel" placeholder="Teléfono" className={campo} />
+            <input key={`nombre-${version}`} required name="nombre" autoComplete="name" placeholder="Nombre y apellido" defaultValue={prellenado.nombre} className={campo} />
+            <input key={`correo-${version}`} required name="correo" type="email" autoComplete="email" placeholder="Correo electrónico" defaultValue={prellenado.correo} className={campo} />
+            <input key={`telefono-${version}`} required name="telefono" type="tel" autoComplete="tel" placeholder="Teléfono" defaultValue={prellenado.telefono} className={campo} />
           </fieldset>
 
           <fieldset className="space-y-3">
@@ -178,8 +234,8 @@ export default function Checkout() {
               <Select value={region} onChange={(v) => { setRegion(v); setComuna(""); }} placeholder="Región" opciones={REGIONES.map((r) => r.nombre)} />
               <Select value={comuna} onChange={setComuna} placeholder="Comuna" opciones={comunas} disabled={!region} />
             </div>
-            <CampoDireccion comuna={comuna} className={campo} />
-            <input name="depto" autoComplete="address-line2" placeholder="Depto. u oficina (opcional)" className={campo} />
+            <CampoDireccion key={`calle-${version}`} inicial={prellenado.calle} comuna={comuna} className={campo} />
+            <input key={`depto-${version}`} defaultValue={prellenado.depto} name="depto" autoComplete="address-line2" placeholder="Depto. u oficina (opcional)" className={campo} />
           </fieldset>
 
           <div className="space-y-3">

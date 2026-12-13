@@ -1,6 +1,6 @@
 # Política de privacidad
 
-*Última actualización: 12 de diciembre de 2026*
+*Última actualización: 13 de diciembre de 2026*
 
 Esta política explica qué datos pedimos cuando compras o nos contactas en somosrenovo.cl, para qué los usamos y qué derechos tienes. El uso de la plataforma (tu página y tu panel) tiene su propia [Política de privacidad de la plataforma](https://somosrenovo.cl/privacidad).
 
@@ -15,6 +15,7 @@ Esta política explica qué datos pedimos cuando compras o nos contactas en somo
 | Cuándo | Datos | Para qué |
 |---|---|---|
 | Al comprar | Nombre, correo, teléfono y dirección de envío | Procesar tu compra, enviarte el pedido y avisarte su estado |
+| Si empiezas una compra y no la terminas | Los productos del carrito y los datos que alcanzaste a escribir (nombre, correo, teléfono y dirección) | Guardarte el carrito, enviarte **un solo correo** al día siguiente para que puedas terminarla y, si nos dejaste tu WhatsApp, escribirte para ayudarte |
 | Si pides factura | RUT, razón social y giro | Emitir la factura |
 | En el formulario de contacto | Nombre, teléfono, tipo de negocio, interés y mensaje | Responderte y ayudarte a elegir |
 | Al pagar | Los datos de tu tarjeta los recibe **Mercado Pago**, no Renovo | Cobrar tu compra |
@@ -41,6 +42,7 @@ Algunos de estos servicios guardan datos fuera de Chile, con medidas de segurida
 
 - Datos de compras, boletas y facturas: **6 años**, porque lo exige la ley tributaria.
 - Solicitudes de contacto que no terminan en compra: **12 meses**.
+- Compras que quedaron a medias: **12 meses**.
 
 ## 6. Tus derechos
 
