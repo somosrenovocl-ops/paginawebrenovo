@@ -95,7 +95,7 @@ function Miniatura({ fotos, className }: { fotos: Foto[]; className?: string }) 
   );
 }
 
-function BotonCarrito({ id, nombre, precio, className }: { id: string; nombre: string; precio: string; className?: string }) {
+export function BotonCarrito({ id, nombre, precio, className }: { id: string; nombre: string; precio: string; className?: string }) {
   const { agregar } = useCarrito();
   const [listo, setListo] = useState(false);
 

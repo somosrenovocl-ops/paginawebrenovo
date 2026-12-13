@@ -2,11 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import SilkBackground from "./SilkBackground";
+import { BotonCarrito } from "./Catalogo";
 
 const PRODUCTOS = [
-  { nombre: "Stand", precio: "$19.990", despues: "$24.990", img: "/img/producto-stand.jpg", alt: "Stand NFC Renovo negro con código QR" },
-  { nombre: "Tarjeta", precio: "$9.990", despues: "$12.990", img: "/img/producto-tarjeta.jpg", alt: "Tarjeta NFC Renovo negra con código QR" },
-  { nombre: "Tarjeta de mesa", precio: "$8.990", img: "/img/producto-mesa.jpg", alt: "Tarjeta de mesa Renovo para ver la carta" },
+  { id: "stand", nombre: "Stand", precio: "$19.990", despues: "$24.990", img: "/img/producto-stand.jpg", alt: "Stand NFC Renovo negro con código QR" },
+  { id: "tarjeta", nombre: "Tarjeta", precio: "$9.990", despues: "$12.990", img: "/img/producto-tarjeta.jpg", alt: "Tarjeta NFC Renovo negra con código QR" },
+  { id: "mesa", nombre: "Tarjeta de mesa", precio: "$8.990", img: "/img/producto-mesa.jpg", alt: "Tarjeta de mesa Renovo para ver la carta" },
 ];
 
 export default function Productos() {
@@ -41,7 +42,7 @@ export default function Productos() {
                 sizes="(min-width: 1024px) 33vw, 50vw"
                 className="aspect-[4/3] w-[48%] shrink-0 rounded-xl bg-[#FBF2E0] object-contain lg:aspect-[4/3] lg:w-full lg:rounded-none lg:border-b lg:border-[#FBF2E0]/70"
               />
-              <div className="min-w-0 lg:px-7 lg:py-5">
+              <div className="flex min-w-0 flex-1 flex-col self-stretch py-1 lg:px-7 lg:py-5">
                 <h3 className="font-display text-[22px] font-bold leading-tight lg:text-[30px]">{p.nombre}</h3>
                 <p className="mt-1 font-display text-[34px] font-extrabold leading-none lg:text-[48px]">{p.precio}</p>
                 {p.despues && (
@@ -49,6 +50,15 @@ export default function Productos() {
                     Desde el 1 de enero, {p.despues}
                   </p>
                 )}
+                {/* Abajo de la tarjeta, alineado aunque no haya precio "desde el 1 de enero" */}
+                <div className="mt-auto pt-3 lg:pt-5">
+                  <BotonCarrito
+                    id={p.id}
+                    nombre={p.nombre}
+                    precio={p.precio}
+                    className="w-full rounded-xl py-2.5 text-[15px] lg:py-3 lg:text-[19px]"
+                  />
+                </div>
               </div>
             </li>
           ))}
