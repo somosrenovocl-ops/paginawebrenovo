@@ -4,6 +4,7 @@ import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Minus, Plus, ShoppingCart, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { FOTOS_POR_ID, Miniatura } from "./FotoProducto";
 
 export interface ItemCarrito {
   id: string;
@@ -221,6 +222,7 @@ function PanelCarrito() {
           <ul className="flex-1 divide-y divide-[#FBF2E0]/15 overflow-y-auto px-6">
             {items.map((i) => (
               <li key={i.id} className="flex items-center gap-4 py-4">
+                {FOTOS_POR_ID[i.id] && <Miniatura fotos={FOTOS_POR_ID[i.id]} className="w-20 shrink-0 bg-[#FBF2E0] object-contain" />}
                 <div className="min-w-0 flex-1">
                   <p className="font-display text-[18px] font-bold leading-tight">{i.nombre}</p>
                   <p className="text-[15px] text-[#FBF2E0]/80">{pesos(i.precio)}</p>

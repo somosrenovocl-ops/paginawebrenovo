@@ -4,14 +4,8 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Minus, Plus, ShoppingCart, X } from "lucide-react";
 import { aNumero, useCarrito } from "./Carrito";
+import { IMG, Miniatura, type Foto } from "./FotoProducto";
 import { cn } from "@/lib/utils";
-
-type Foto = "stand" | "tarjeta" | "mesa";
-const IMG: Record<Foto, string> = {
-  stand: "/img/producto-stand.jpg",
-  tarjeta: "/img/producto-tarjeta.jpg",
-  mesa: "/img/producto-mesa.jpg",
-};
 
 interface Ficha {
   uso: string;
@@ -75,25 +69,6 @@ const PACKS: {
   { id: "pack-12-mesas", nombre: "Pack 12 tarjetas de mesa", fotos: ["mesa"], precio: "$59.990", despues: "$69.990" },
   { id: "combo-local", nombre: "Combo local", detalle: "1 stand + 6 tarjetas de mesa", fotos: ["stand", "mesa"], precio: "$49.990", despues: "$54.990" },
 ];
-
-// Miniatura: una foto, o dos superpuestas cuando el pack combina productos
-function Miniatura({ fotos, className }: { fotos: Foto[]; className?: string }) {
-  if (fotos.length === 1) {
-    return (
-      <Image src={IMG[fotos[0]]} alt="" width={716} height={724} sizes="40vw"
-        className={cn("aspect-[4/3] rounded-xl object-cover", className)} />
-    );
-  }
-  return (
-    <div className={cn("flex aspect-[4/3] items-center overflow-hidden rounded-xl bg-[#FBF2E0]", className)}>
-      {/* Mismo fondo marfil que las fotos: se ven como una sola imagen */}
-      <Image src={IMG[fotos[0]]} alt="" width={1254} height={1254} sizes="20vw"
-        className="h-full w-[42%] scale-[1.35] object-contain" />
-      <Image src={IMG[fotos[1]]} alt="" width={1254} height={1254} sizes="20vw"
-        className="h-full w-[58%] scale-[1.2] object-contain" />
-    </div>
-  );
-}
 
 export function BotonCarrito({ id, nombre, precio, className }: { id: string; nombre: string; precio: string; className?: string }) {
   const { agregar, cambiar, items, setAbierto } = useCarrito();
