@@ -42,7 +42,7 @@ jobs:
         run: npx wrangler rollback --message "Vuelta atrás desde GitHub por ${{ github.actor }}"
       - name: Tipos y lint
         if: env.DONDE != 'volver produccion a la version anterior'
-        run: npx tsc --noEmit && npx eslint src
+        run: npx next typegen && npx tsc --noEmit && npx eslint src
       - name: Publicar en pruebas
         if: env.DONDE == 'pruebas'
         run: npm run publicar:pruebas
