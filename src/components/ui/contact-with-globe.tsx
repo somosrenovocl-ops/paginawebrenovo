@@ -292,7 +292,7 @@ export default function ContactWithGlobe({ whatsapp, whatsappLabel, email, class
             className="flex flex-col gap-5 rounded-2xl border border-[#FBF2E0]/25 bg-[#171717] p-6 sm:p-8"
           >
             <div>
-              <h2 className="mb-0.5 font-display text-[22px] font-bold">Conversemos</h2>
+              <h2 className="mb-0.5 font-display text-[22px] font-bold">¿Cómo quieres que te contactemos?</h2>
               <p className="text-[15px] text-[#FBF2E0]/70">Déjanos tus datos y te contactaremos, o escríbenos directo por WhatsApp.</p>
             </div>
 
