@@ -32,7 +32,7 @@ export default function Productos() {
           {PRODUCTOS.map((p) => (
             <li
               key={p.nombre}
-              className="flex items-center gap-4 rounded-2xl border border-[#FBF2E0]/70 bg-ink/80 p-2.5 lg:flex-col lg:items-stretch lg:gap-0 lg:overflow-hidden lg:p-0"
+              className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-2xl border border-[#FBF2E0]/70 bg-ink/80 p-2.5 lg:flex-col lg:flex-nowrap lg:items-stretch lg:gap-0 lg:overflow-hidden lg:p-0"
             >
               <Image
                 src={p.img}
@@ -40,25 +40,25 @@ export default function Productos() {
                 width={716}
                 height={724}
                 sizes="(min-width: 1024px) 33vw, 50vw"
-                className="aspect-[4/3] w-[48%] shrink-0 rounded-xl bg-[#FBF2E0] object-contain lg:aspect-[4/3] lg:w-full lg:rounded-none lg:border-b lg:border-[#FBF2E0]/70"
+                className="aspect-[4/3] w-[44%] shrink-0 rounded-xl bg-[#FBF2E0] object-contain lg:aspect-[4/3] lg:w-full lg:rounded-none lg:border-b lg:border-[#FBF2E0]/70"
               />
-              <div className="flex min-w-0 flex-1 flex-col self-stretch py-1 lg:px-7 lg:py-5">
-                <h3 className="font-display text-[22px] font-bold leading-tight lg:text-[30px]">{p.nombre}</h3>
+              <div className="min-w-0 flex-1 lg:flex-none lg:px-7 lg:pt-5">
+                <h3 className="font-display whitespace-nowrap text-[19px] font-bold leading-tight sm:text-[22px] lg:text-[30px]">{p.nombre}</h3>
                 <p className="mt-1 font-display text-[34px] font-extrabold leading-none lg:text-[48px]">{p.precio}</p>
                 {p.despues && (
                   <p className="mt-2 text-[13px] leading-snug text-[#FBF2E0]/85 lg:text-[17px]">
                     Desde el 1 de enero, {p.despues}
                   </p>
                 )}
-                {/* Abajo de la tarjeta, alineado aunque no haya precio "desde el 1 de enero" */}
-                <div className="mt-auto pt-3 lg:pt-5">
-                  <BotonCarrito
-                    id={p.id}
-                    nombre={p.nombre}
-                    precio={p.precio}
-                    className="w-full rounded-xl py-2.5 text-[15px] lg:py-3 lg:text-[19px]"
-                  />
-                </div>
+              </div>
+              {/* En el celular va a lo ancho, bajo la foto; en el computador, al pie y alineado entre tarjetas */}
+              <div className="w-full lg:mt-auto lg:px-7 lg:pb-6 lg:pt-5">
+                <BotonCarrito
+                  id={p.id}
+                  nombre={p.nombre}
+                  precio={p.precio}
+                  className="w-full rounded-xl py-3 text-[16px] lg:text-[19px]"
+                />
               </div>
             </li>
           ))}

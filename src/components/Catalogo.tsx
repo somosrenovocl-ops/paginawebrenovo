@@ -96,39 +96,35 @@ function Miniatura({ fotos, className }: { fotos: Foto[]; className?: string }) 
 }
 
 export function BotonCarrito({ id, nombre, precio, className }: { id: string; nombre: string; precio: string; className?: string }) {
-  const { agregar } = useCarrito();
-  const [listo, setListo] = useState(false);
+  const { agregar, items } = useCarrito();
+  const cantidad = items.find((i) => i.id === id)?.cantidad ?? 0;
+  const sumar = () => agregar({ id, nombre, precio: aNumero(precio) });
+  const base = "flex items-center justify-center gap-2.5 whitespace-nowrap rounded-2xl bg-[#FBF2E0] font-bold text-ink";
 
-  useEffect(() => {
-    if (!listo) return;
-    const t = setTimeout(() => setListo(false), 1600);
-    return () => clearTimeout(t);
-  }, [listo]);
+  // Ya está en el carrito: lo dice y deja sumar otra unidad con +1
+  if (cantidad > 0) {
+    return (
+      <div role="group" aria-label={`${nombre} en el carrito`} className={cn(base, "gap-2", className)}>
+        <Check className="h-5 w-5 shrink-0 lg:h-6 lg:w-6" strokeWidth={2.6} aria-hidden />
+        <span aria-live="polite">
+          Agregado al carrito{cantidad > 1 && ` (${cantidad})`}
+        </span>
+        <button
+          type="button"
+          onClick={sumar}
+          aria-label={`Agregar otra unidad de ${nombre}`}
+          className="-my-1 ml-1 shrink-0 rounded-lg bg-ink px-2.5 py-1 leading-none text-[#FBF2E0] transition-opacity hover:opacity-80"
+        >
+          +1
+        </button>
+      </div>
+    );
+  }
 
   return (
-    <button
-      type="button"
-      onClick={() => {
-        agregar({ id, nombre, precio: aNumero(precio) });
-        setListo(true);
-      }}
-      aria-live="polite"
-      className={cn(
-        "flex items-center justify-center gap-2.5 rounded-2xl bg-[#FBF2E0] font-bold text-ink transition-opacity hover:opacity-90",
-        className,
-      )}
-    >
-      {listo ? (
-        <>
-          <Check className="h-5 w-5 lg:h-6 lg:w-6" strokeWidth={2.6} aria-hidden />
-          Agregado
-        </>
-      ) : (
-        <>
-          <ShoppingCart className="h-5 w-5 lg:h-6 lg:w-6" strokeWidth={2.2} aria-hidden />
-          Agregar al carrito
-        </>
-      )}
+    <button type="button" onClick={sumar} className={cn(base, "transition-opacity hover:opacity-90", className)}>
+      <ShoppingCart className="h-5 w-5 shrink-0 lg:h-6 lg:w-6" strokeWidth={2.2} aria-hidden />
+      Agregar al carrito
     </button>
   );
 }
