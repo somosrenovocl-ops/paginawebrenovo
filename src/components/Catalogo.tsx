@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Minus, Plus, ShoppingCart, X } from "lucide-react";
-import { aNumero, useCarrito } from "./Carrito";
+import { aNumero, pesos, useCarrito } from "./Carrito";
+import { ahorroPack } from "@/lib/packs";
 import { IMG, Miniatura, type Foto } from "./FotoProducto";
 import { cn } from "@/lib/utils";
 
@@ -192,7 +193,14 @@ export default function Catalogo() {
                     Recomendado
                   </span>
                 )}
-                <p className="mt-1 font-display text-[28px] font-extrabold leading-none sm:text-[34px]">{p.precio}</p>
+                <div className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                  <p className="font-display text-[28px] font-extrabold leading-none sm:text-[34px]">{p.precio}</p>
+                  {ahorroPack(p.id) > 0 && (
+                    <span className="whitespace-nowrap rounded-lg border border-[#FBF2E0]/80 px-2 py-0.5 text-[12px] font-bold sm:text-[14px]">
+                      Ahorras {pesos(ahorroPack(p.id))}
+                    </span>
+                  )}
+                </div>
                 <p className="mt-1 whitespace-nowrap text-[12px] text-[#FBF2E0]/85 sm:text-[14px]">Desde el 1 de enero, {p.despues}</p>
                 <BotonCarrito id={p.id} nombre={p.nombre} precio={p.precio} className="mt-2.5 w-full max-w-[15rem] py-2 text-[14px] sm:text-[16px]" />
               </div>

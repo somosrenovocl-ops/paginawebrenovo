@@ -88,3 +88,9 @@ export function aplicarPacks<T extends Linea>(items: T[]) {
   const ahorro = packs.reduce((c, p) => c + p.ahorro, 0);
   return { packs, lineas, ahorro, sinDescuento, total: sinDescuento - ahorro };
 }
+
+/** Cuánto se ahorra con un pack frente a comprar sus productos sueltos. */
+export function ahorroPack(id: string): number {
+  const p = PACKS_AUTO[id as IdPackAuto];
+  return p ? valorSuelto(p) - p.precio : 0;
+}
