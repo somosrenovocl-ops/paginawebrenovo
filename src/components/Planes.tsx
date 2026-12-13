@@ -36,10 +36,10 @@ const BASICO = new Set(GROUPS[0].features);
 const PLANS: [PriceTier, PriceTier, PriceTier] = [
   {
     id: "simple",
-    name: "Stand de otras marcas",
-    description: "Un solo destino: un enlace al que tus clientes acceden con su celular.",
+    name: "Stand común",
+    description: "Lleva a un solo lugar, como tu Instagram, y nada más.",
     price: "1 enlace",
-    priceNote: "Lo que ofrece un stand común",
+    priceNote: "Lo que ofrecen la mayoría de las marcas",
     isPopular: false,
     features: [
       { name: "Un solo enlace fijo", isIncluded: true },

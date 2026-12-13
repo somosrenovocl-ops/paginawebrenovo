@@ -136,6 +136,19 @@ const PricingComponent: React.FC<PricingComponentProps> = ({
     plan.features.find((f) => f.name === name)?.isIncluded ?? false;
 
   const [periodo, setPeriodo] = React.useState(0);
+  // Abre la tabla "Comparar todas las funciones" y baja hasta ella
+  const verTodas = (
+    <a
+      href="#comparar"
+      onClick={() => {
+        const d = document.getElementById("comparar") as HTMLDetailsElement | null;
+        if (d) d.open = true;
+      }}
+      className="mt-3 block text-center text-[15px] underline underline-offset-4 hover:opacity-80"
+    >
+      Ver todas las funciones
+    </a>
+  );
   const cards = plans.map((plan) => {
         const badge = plan.periodos?.[periodo]?.badge ?? plan.badge;
         const isFeatured = plan.isPopular;
@@ -173,16 +186,7 @@ const PricingComponent: React.FC<PricingComponentProps> = ({
                       <FeatureItem key={h} feature={{ name: h, isIncluded: true }} />
                     ))}
                   </ul>
-                  <a
-                    href="#comparar"
-                    onClick={() => {
-                      const d = document.getElementById("comparar") as HTMLDetailsElement | null;
-                      if (d) d.open = true;
-                    }}
-                    className="mt-3 block text-center text-[15px] underline underline-offset-4 hover:opacity-80"
-                  >
-                    Ver todas las funciones
-                  </a>
+                  {verTodas}
                 </>
               ) : (
                 <>
@@ -191,10 +195,8 @@ const PricingComponent: React.FC<PricingComponentProps> = ({
                     {shown.map((feature) => (
                       <FeatureItem key={feature.name} feature={feature} />
                     ))}
-                    {rest > 0 && (
-                      <li className="mt-2 text-sm text-muted-foreground">+ {rest} funciones más</li>
-                    )}
                   </ul>
+                  {rest > 0 && verTodas}
                 </>
               )}
             </CardContent>
@@ -232,7 +234,7 @@ const PricingComponent: React.FC<PricingComponentProps> = ({
 
   // Nombres cortos para la tabla en celular
   const shortName = (name: string) =>
-    name.replace(/^Stand de otras marcas$/, "Otras marcas").replace(/^Stand Renovo$/, "Renovo");
+    name.replace(/^Stand común$/, "Común").replace(/^Stand Renovo$/, "Renovo");
 
   // Tabla desplegable: cerrada por defecto, se abre al tocar "Comparar todas las funciones".
   // En celular se usa la misma tabla, más compacta y con nombres cortos.
@@ -250,7 +252,7 @@ const PricingComponent: React.FC<PricingComponentProps> = ({
       {/* Estilo basado en Comparison 02 de Hirael (MIT, Mohammad Shehadeh) */}
       <div className="border-t px-2 pb-4 pt-2 md:px-6 md:pb-6 md:pt-4">
         <table className="w-full table-fixed border-collapse text-start md:table-auto">
-          <caption className="sr-only">Comparación de funciones entre Stand de otras marcas, Stand Renovo y Plan Pro</caption>
+          <caption className="sr-only">Comparación de funciones entre Stand común, Stand Renovo y Plan Pro</caption>
           <colgroup>
             <col />
             {plans.map((plan) => (
