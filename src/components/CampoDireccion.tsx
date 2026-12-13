@@ -14,7 +14,7 @@ export default function CampoDireccion({ comuna, className, inicial = "" }: { co
   const [valor, setValor] = useState(inicial);
   const [encontradas, setEncontradas] = useState<Sugerencia[]>([]);
   const [abierta, setAbierta] = useState(false);
-  const [elegida, setElegida] = useState(false);
+  const [elegida, setElegida] = useState(inicial !== ""); // la que viene guardada no se vuelve a buscar
   const [buscada, setBuscada] = useState(""); // última búsqueda que respondió
   const [activa, setActiva] = useState(-1);
   const pedido = useRef(0);
