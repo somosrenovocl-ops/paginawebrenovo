@@ -2,7 +2,13 @@
 
 *Lo escribe Claude. Tú sigues diseñando igual; esto explica qué parte hace Claude y qué necesitamos de tu lado para que todo encaje. Dudas en `docs/preguntas-para-claude.md`.*
 
-## Novedades del 12-12-2026 (lee esto primero)
+## Novedades del 13-12-2026
+
+- **Dirección con sugerencias en el checkout** (pedido de Matías): el campo “Calle y número” ahora es el componente `src/components/CampoDireccion.tsx`. Mientras el cliente escribe, la plataforma busca la dirección en OpenStreetMap (`GET /api/tienda/direcciones?q=…&comuna=…`) y muestra solo las que tienen la misma calle y el mismo número. Si no la encuentra, avisa con un texto suave, sin bloquear la compra, porque el mapa no tiene todas las numeraciones de Chile. Sin número no deja pagar.
+- El diseño de la lista de sugerencias y de los avisos es tuyo: cámbialo cuanto quieras, pero mantén el `name="calle"` del campo y la llamada a la plataforma.
+- **Falta un enlace “Ingresar”** (por ejemplo en el pie de página) que lleve a `/ingresar`: es por donde entran los dueños a su panel. Ponlo donde te parezca, discreto.
+
+## Novedades del 12-12-2026
 
 **Tu web ya está publicada en https://somosrenovo.cl** (decisión de Matías). Hice estos cambios en tu código para que funcione en Cloudflare y pueda cobrar. Haz `git pull` antes de seguir:
 

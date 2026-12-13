@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { REGIONES } from "@/lib/chile";
 import { ENVIO_GRATIS, pesos, useCarrito } from "./Carrito";
 import { PLATAFORMA } from "@/lib/plataforma";
+import CampoDireccion from "./CampoDireccion";
 
 const RETRACTO = (
   <>
@@ -82,6 +83,10 @@ export default function Checkout() {
     }
     const f = new FormData(e.currentTarget);
     const v = (k: string) => String(f.get(k) ?? "").trim();
+    if (!/\d/.test(v("calle"))) {
+      setAviso("Agrega el número de tu dirección.");
+      return;
+    }
     setAviso("");
     setEnviando(true);
     try {
@@ -173,7 +178,7 @@ export default function Checkout() {
               <Select value={region} onChange={(v) => { setRegion(v); setComuna(""); }} placeholder="Región" opciones={REGIONES.map((r) => r.nombre)} />
               <Select value={comuna} onChange={setComuna} placeholder="Comuna" opciones={comunas} disabled={!region} />
             </div>
-            <input required name="calle" autoComplete="address-line1" placeholder="Calle y número" className={campo} />
+            <CampoDireccion comuna={comuna} className={campo} />
             <input name="depto" autoComplete="address-line2" placeholder="Depto. u oficina (opcional)" className={campo} />
           </fieldset>
 
