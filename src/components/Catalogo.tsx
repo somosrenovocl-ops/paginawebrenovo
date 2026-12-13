@@ -43,14 +43,14 @@ const PRODUCTOS: {
     uso: "Para llevar contigo y compartir tu negocio.",
     precio: "$9.990",
     despues: "$12.990",
-    ficha: { uso: "Cabe en la billetera: la acercas al celular de tu cliente.", medidas: "85,6 × 54 mm (tamaño de tarjeta bancaria).", material: "PVC negro mate con laminado mate. Impresión UV blanca y gris, frente y dorso.", chip: "NFC NXP NTAG213 original", otros: "Código QR único por unidad (18 mm). Resistente al agua.", peso: "6 g", compatibilidad: COMPATIBLE },
+    ficha: { uso: "Cabe en la billetera: la acercas al celular de tu cliente.", medidas: "85,6 × 54 mm (tamaño de tarjeta bancaria).", material: "PVC negro mate con laminado mate. Impresión UV blanca y gris, frente y dorso.", chip: "NFC NXP NTAG213 original", otros: "Código QR único por unidad (18 mm).", peso: "6 g", compatibilidad: COMPATIBLE },
   },
   {
     id: "mesa",
     nombre: "Tarjeta de mesa",
     uso: "Adhesiva, para abrir la carta desde la mesa.",
     precio: "$8.990",
-    ficha: { uso: "Se pega en la mesa y abre la carta o el pedido por mesa.", medidas: "85,6 × 54 mm.", material: "PVC negro mate con laminado mate, adhesivo 3M 9080A y capa anti-metal. Impresión UV blanca y gris, una cara.", chip: "NFC NXP NTAG213 original", otros: "Código QR único por unidad (18 mm). Resistente al agua. Se pega también sobre metal.", peso: "11 g", compatibilidad: COMPATIBLE },
+    ficha: { uso: "Se pega en la mesa y abre la carta o el pedido por mesa.", medidas: "85,6 × 54 mm.", material: "PVC negro mate con laminado mate, adhesivo 3M 9080A y capa anti-metal. Impresión UV blanca y gris, una cara.", chip: "NFC NXP NTAG213 original", otros: "Código QR único por unidad (18 mm).", peso: "11 g", compatibilidad: COMPATIBLE },
   },
 ];
 
