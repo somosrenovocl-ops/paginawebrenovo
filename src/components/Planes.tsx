@@ -32,7 +32,7 @@ const BASICO = new Set(GROUPS[0].features);
 const PLANS: [PriceTier, PriceTier, PriceTier] = [
   {
     id: "simple",
-    name: "Stand simple",
+    name: "Stand de otras marcas",
     description: "Un solo destino: un enlace al que tus clientes acceden con su celular.",
     price: "1 enlace",
     priceNote: "Lo que ofrece un stand común",
@@ -44,7 +44,7 @@ const PLANS: [PriceTier, PriceTier, PriceTier] = [
   },
   {
     id: "basico",
-    name: "Incluido con tu compra",
+    name: "Stand Renovo",
     description: "Tu página editable con toda la información de tu local.",
     price: "$0",
     priceSuffix: "/mes",

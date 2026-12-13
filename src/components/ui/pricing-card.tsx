@@ -230,7 +230,9 @@ const PricingComponent: React.FC<PricingComponentProps> = ({
     </>
   );
 
-  const shortName = (name: string) => name.replace(/^Renovo\s+/, "").replace(/^Stand simple$/, "Stand");
+  // Nombres cortos para la tabla en celular
+  const shortName = (name: string) =>
+    name.replace(/^Stand de otras marcas$/, "Otras marcas").replace(/^Stand Renovo$/, "Renovo");
 
   // Tabla desplegable: cerrada por defecto, se abre al tocar "Comparar todas las funciones".
   // En celular se usa la misma tabla, más compacta y con nombres cortos.
@@ -248,7 +250,7 @@ const PricingComponent: React.FC<PricingComponentProps> = ({
       {/* Estilo basado en Comparison 02 de Hirael (MIT, Mohammad Shehadeh) */}
       <div className="border-t px-2 pb-4 pt-2 md:px-6 md:pb-6 md:pt-4">
         <table className="w-full table-fixed border-collapse text-start md:table-auto">
-          <caption className="sr-only">Comparación de funciones entre Stand simple, Incluido con tu compra y Plan Pro</caption>
+          <caption className="sr-only">Comparación de funciones entre Stand de otras marcas, Stand Renovo y Plan Pro</caption>
           <colgroup>
             <col />
             {plans.map((plan) => (
