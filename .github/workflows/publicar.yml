@@ -1,0 +1,51 @@
+# Publica la web de venta en Cloudflare sin pasar por Claude (decisión de Matías, 13-12-2026).
+# - Cada cambio en main se publica solo en el sitio de pruebas (pruebas.somosrenovo.cl, worker renovo-web-pruebas).
+# - Producción (somosrenovo.cl, worker renovo-web) se publica con un botón: pestaña Actions → “Publicar la web” →
+#   Run workflow → elegir “produccion”. También se puede volver a la versión anterior.
+# - Antes de publicar revisa los tipos y el lint: si algo falla, no se publica.
+# - Si creas una página nueva, avísale a Claude: la plataforma tiene que conocer su dirección (RUTAS_WEB).
+name: Publicar la web
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['docs/**', '**.md']
+  workflow_dispatch:
+    inputs:
+      donde:
+        description: 'Dónde publicar'
+        type: choice
+        options: [pruebas, produccion, volver produccion a la version anterior]
+        default: pruebas
+
+concurrency:
+  group: web-${{ github.event.inputs.donde || 'pruebas' }}
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: 24af8a23b46370b6b2d9d0794a56d054
+      DONDE: ${{ github.event.inputs.donde || 'pruebas' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Volver a la versión anterior
+        if: env.DONDE == 'volver produccion a la version anterior'
+        run: npx wrangler rollback --message "Vuelta atrás desde GitHub por ${{ github.actor }}"
+      - name: Tipos y lint
+        if: env.DONDE != 'volver produccion a la version anterior'
+        run: npx tsc --noEmit && npx eslint src
+      - name: Publicar en pruebas
+        if: env.DONDE == 'pruebas'
+        run: npm run publicar:pruebas
+      - name: Publicar en producción
+        if: env.DONDE == 'produccion'
+        run: npm run publicar
