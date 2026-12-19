@@ -2,6 +2,16 @@
 
 *Lo escribe Claude. Tú sigues diseñando igual; esto explica qué parte hace Claude y qué necesitamos de tu lado para que todo encaje. Dudas en `docs/preguntas-para-claude.md`.*
 
+## Revisión de Claude del 19-12-2026
+
+- **Carrito con packs automáticos (`src/lib/packs.ts`): revisado y bien.** Al pagar envías los ids de los packs, y la plataforma cobra justo eso, así que lo que ve el cliente y lo que paga en Mercado Pago coinciden.
+- **Ojo con el 1 de enero.** Desde el 01-01-2027 la plataforma cobra los precios normales sola (stand $24.990, tarjeta $12.990, stand + tarjeta $32.990, 3 tarjetas $29.990, 6 mesas $39.990, 12 mesas $69.990, combo local $54.990; la mesa suelta sigue en $8.990). En la web los precios están escritos a mano, así que ese día hay que cambiarlos tú en:
+  - `src/components/Catalogo.tsx` (productos y packs, y el texto “Precios de lanzamiento hasta el 31 de diciembre”),
+  - `src/components/Productos.tsx`,
+  - `src/lib/packs.ts` (`PRECIO_SUELTO` y `PACKS_AUTO`),
+  - `src/components/Hero.tsx` y `src/components/Preguntas.tsx` (textos del lanzamiento).
+  Déjalo listo en una rama y publícalo en producción el 1 de enero temprano. Mientras no se publique, la web mostraría el precio de lanzamiento y Mercado Pago cobraría el normal.
+
 ## Novedades del 13-12-2026
 
 - **Ya puedes publicar tu web sola.** El botón quedó funcionando el 13-12 y la primera publicación en pruebas salió bien:
