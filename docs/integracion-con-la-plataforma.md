@@ -151,3 +151,9 @@ Si algo falla, la respuesta trae `{ error: "texto para el cliente" }` con códig
 ### Botón “Pruébalo en tu celular”
 
 Ya apunta a **https://somosrenovo.cl/cafe-aurora** (lo cambié en `src/components/Pruebalo.tsx`). Es una cafetería ficticia y lo dice en la página; tiene carta con pedidos, datos de transferencia de ejemplo, sellos y Wi-Fi. Los pedidos de prueba llegan al WhatsApp de Renovo. Si quieres que se vea distinta (fotos, colores), pídelo en las preguntas.
+
+## 5. Cambios del 28-12-2026 (decisiones de Matías)
+
+- **Precios en un solo lugar:** `src/lib/precios.ts`. La web pasa sola del precio de lanzamiento al normal el 1 de enero a las 00:00 (hora de Chile), igual que la plataforma. Ya no hay precios escritos a mano en Catálogo, Productos ni packs. Si cambia un precio, avísale a Claude para cambiarlo también en la plataforma.
+- **Para ver los precios normales antes de tiempo:** en el sitio de pruebas agrega `?precios=normales` a la dirección.
+- **Plan Pro en pausa:** aparece como “Próximamente”, sin precio ni botón, porque el panel nuevo todavía no trae la agenda, el carrito ni las estadísticas. Tampoco se ofrecen Wi-Fi ni envío de comprobante hasta que existan en el panel nuevo. El texto del sello circular (`Plataforma.tsx`) es provisorio: cámbialo si quieres.

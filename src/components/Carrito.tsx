@@ -6,6 +6,7 @@ import { Minus, Plus, ShoppingCart, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { FOTOS_POR_ID, Miniatura } from "./FotoProducto";
 import { aplicarPacks } from "@/lib/packs";
+import { precioDe, PRECIOS, useLanzamiento, type IdPrecio } from "@/lib/precios";
 
 export interface ItemCarrito {
   id: string;
@@ -48,10 +49,15 @@ export function idCarrito(nuevo?: string): string {
 export const ENVIO_GRATIS = 29990;
 
 export const pesos = (n: number) => "$" + n.toLocaleString("es-CL");
-export const aNumero = (precio: string) => Number(precio.replace(/\D/g, ""));
 
 export function CarritoProvider({ children }: { children: React.ReactNode }) {
-  const [items, setItems] = useState<ItemCarrito[]>([]);
+  const [guardados, setItems] = useState<ItemCarrito[]>([]);
+  const lanzamiento = useLanzamiento();
+  // Un carrito guardado antes del cambio de precios se muestra siempre con el precio de hoy
+  const items = useMemo(
+    () => guardados.map((i) => (i.id in PRECIOS ? { ...i, precio: precioDe(i.id as IdPrecio, lanzamiento) } : i)),
+    [guardados, lanzamiento],
+  );
   const [abierto, setAbierto] = useState(false);
 
   // Se guarda en el navegador para no perderlo al cambiar de página
@@ -160,7 +166,7 @@ function PanelCarrito() {
   const { items, abierto, setAbierto, cambiar } = useCarrito();
   const router = useRouter();
   // Si los productos sueltos forman un pack, se aplica su precio solo (src/lib/packs.ts)
-  const { packs, total: subtotal } = aplicarPacks(items);
+  const { packs, total: subtotal } = aplicarPacks(items, useLanzamiento());
 
   useEffect(() => {
     if (!abierto) return;

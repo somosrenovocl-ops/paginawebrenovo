@@ -6,6 +6,7 @@ import { ArrowLeft, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { REGIONES } from "@/lib/chile";
 import { aplicarPacks } from "@/lib/packs";
+import { useLanzamiento } from "@/lib/precios";
 import { ENVIO_GRATIS, idCarrito, pesos, useCarrito, type ItemCarrito } from "./Carrito";
 import { PLATAFORMA } from "@/lib/plataforma";
 import CampoDireccion from "./CampoDireccion";
@@ -67,7 +68,7 @@ export default function Checkout() {
   const [enviando, setEnviando] = useState(false);
 
   // Los productos sueltos que forman un pack se cobran como pack (src/lib/packs.ts)
-  const cobro = aplicarPacks(items);
+  const cobro = aplicarPacks(items, useLanzamiento());
   const subtotal = cobro.total;
   const unidades = items.reduce((s, i) => s + i.cantidad, 0);
   const envioGratis = subtotal >= ENVIO_GRATIS;

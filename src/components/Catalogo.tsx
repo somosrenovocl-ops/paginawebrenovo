@@ -3,8 +3,9 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Minus, Plus, ShoppingCart, X } from "lucide-react";
-import { aNumero, pesos, useCarrito } from "./Carrito";
-import { ahorroPack } from "@/lib/packs";
+import { pesos, useCarrito } from "./Carrito";
+import { ahorroPack, type IdPackAuto } from "@/lib/packs";
+import { precioDe, useLanzamiento, type IdPrecio } from "@/lib/precios";
 import { IMG, Miniatura, type Foto } from "./FotoProducto";
 import { cn } from "@/lib/utils";
 
@@ -25,56 +26,48 @@ const PRODUCTOS: {
   id: Foto;
   nombre: string;
   uso: string;
-  precio: string;
-  despues?: string;
   ficha: Ficha;
 }[] = [
   {
     id: "stand",
     nombre: "Stand",
     uso: "Para el mesón o la caja.",
-    precio: "$19.990",
-    despues: "$24.990",
     ficha: { uso: "Se apoya sola en el mesón o junto a la caja.", medidas: "Placa de 105 × 148 mm (tamaño A6) y base de 60 mm de fondo. Esquinas superiores redondeadas.", material: "Acrílico negro esmerilado (mate), una sola pieza doblada en L. Impresión UV blanca y gris al frente.", chip: "NFC NXP NTAG213 original", otros: "Código QR único por unidad (25 mm).", peso: "68 g", compatibilidad: COMPATIBLE },
   },
   {
     id: "tarjeta",
     nombre: "Tarjeta",
     uso: "Para llevar contigo y compartir tu negocio.",
-    precio: "$9.990",
-    despues: "$12.990",
     ficha: { uso: "Cabe en la billetera: la acercas al celular de tu cliente.", medidas: "85,6 × 54 mm (tamaño de tarjeta bancaria).", material: "PVC negro mate con laminado mate. Impresión UV blanca y gris, frente y dorso.", chip: "NFC NXP NTAG213 original", otros: "Código QR único por unidad (18 mm).", peso: "6 g", compatibilidad: COMPATIBLE },
   },
   {
     id: "mesa",
     nombre: "Tarjeta de mesa",
     uso: "Adhesiva, para abrir la carta desde la mesa.",
-    precio: "$8.990",
-    ficha: { uso: "Se pega en la mesa y abre la carta o el pedido por mesa.", medidas: "85,6 × 54 mm.", material: "PVC negro mate con laminado mate, adhesivo 3M 9080A y capa anti-metal. Impresión UV blanca y gris, una cara.", chip: "NFC NXP NTAG213 original", otros: "Código QR único por unidad (18 mm).", peso: "11 g", compatibilidad: COMPATIBLE },
+    ficha: { uso: "Se pega en la mesa y abre la carta.", medidas: "85,6 × 54 mm.", material: "PVC negro mate con laminado mate, adhesivo 3M 9080A y capa anti-metal. Impresión UV blanca y gris, una cara.", chip: "NFC NXP NTAG213 original", otros: "Código QR único por unidad (18 mm).", peso: "11 g", compatibilidad: COMPATIBLE },
   },
 ];
 
 const PACKS: {
   /** id que entiende la plataforma (docs/integracion-con-la-plataforma.md) */
-  id: string;
+  id: IdPackAuto;
   nombre: string;
   detalle?: string;
   fotos: Foto[];
-  precio: string;
-  despues: string;
   recomendado?: boolean;
 }[] = [
-  { id: "pack-stand-tarjeta", nombre: "Stand + tarjeta", fotos: ["stand", "tarjeta"], precio: "$26.990", despues: "$32.990", recomendado: true },
-  { id: "pack-3-tarjetas", nombre: "Pack 3 tarjetas", fotos: ["tarjeta"], precio: "$24.990", despues: "$29.990" },
-  { id: "pack-6-mesas", nombre: "Pack 6 tarjetas de mesa", fotos: ["mesa"], precio: "$34.990", despues: "$39.990" },
-  { id: "pack-12-mesas", nombre: "Pack 12 tarjetas de mesa", fotos: ["mesa"], precio: "$59.990", despues: "$69.990" },
-  { id: "combo-local", nombre: "Combo local", detalle: "1 stand + 6 tarjetas de mesa", fotos: ["stand", "mesa"], precio: "$49.990", despues: "$54.990" },
+  { id: "pack-stand-tarjeta", nombre: "Stand + tarjeta", fotos: ["stand", "tarjeta"], recomendado: true },
+  { id: "pack-3-tarjetas", nombre: "Pack 3 tarjetas", fotos: ["tarjeta"] },
+  { id: "pack-6-mesas", nombre: "Pack 6 tarjetas de mesa", fotos: ["mesa"] },
+  { id: "pack-12-mesas", nombre: "Pack 12 tarjetas de mesa", fotos: ["mesa"] },
+  { id: "combo-local", nombre: "Combo local", detalle: "1 stand + 6 tarjetas de mesa", fotos: ["stand", "mesa"] },
 ];
 
-export function BotonCarrito({ id, nombre, precio, className }: { id: string; nombre: string; precio: string; className?: string }) {
+export function BotonCarrito({ id, nombre, className }: { id: IdPrecio; nombre: string; className?: string }) {
   const { agregar, cambiar, items, setAbierto } = useCarrito();
+  const lanzamiento = useLanzamiento();
   const cantidad = items.find((i) => i.id === id)?.cantidad ?? 0;
-  const sumar = () => agregar({ id, nombre, precio: aNumero(precio) });
+  const sumar = () => agregar({ id, nombre, precio: precioDe(id, lanzamiento) });
 
   // Ya está en el carrito: elegir cantidad (− n +) y botón para ver el carrito.
   // Con − hasta 0 sale del carrito y vuelve "Agregar al carrito".
@@ -122,6 +115,8 @@ export default function Catalogo() {
   const [tab, setTab] = useState<"productos" | "packs">("productos");
   const [ficha, setFicha] = useState<(typeof PRODUCTOS)[number] | null>(null);
 
+  const lanzamiento = useLanzamiento();
+
   // Cierra la ficha con Escape
   useEffect(() => {
     if (!ficha) return;
@@ -156,7 +151,7 @@ export default function Catalogo() {
             </button>
           ))}
         </div>
-        <p className="text-[15px] text-[#FBF2E0]/90 lg:text-[17px]">Precios de lanzamiento hasta el 31 de diciembre</p>
+        {lanzamiento && <p className="text-[15px] text-[#FBF2E0]/90 lg:text-[17px]">Precios de lanzamiento hasta el 31 de diciembre</p>}
       </div>
 
       {tab === "productos" ? (
@@ -168,11 +163,11 @@ export default function Catalogo() {
               <div className="flex flex-1 flex-col items-center px-5 pb-5 pt-4">
                 <h2 className="font-display text-[26px] font-bold lg:text-[30px]">{p.nombre}</h2>
                 <p className="mt-1 text-[15px] leading-snug text-[#FBF2E0]/90 md:min-h-[2.75em] lg:text-[17px]">{p.uso}</p>
-                <p className="mt-3 font-display text-[44px] font-extrabold leading-none lg:text-[54px]">{p.precio}</p>
+                <p className="mt-3 font-display text-[44px] font-extrabold leading-none lg:text-[54px]">{pesos(precioDe(p.id, lanzamiento))}</p>
                 <p className="mb-4 mt-2 min-h-[1.4em] whitespace-nowrap text-[15px] text-[#FBF2E0]/85 lg:text-[17px]">
-                  {p.despues && `Desde el 1 de enero, ${p.despues}`}
+                  {lanzamiento && precioDe(p.id, false) !== precioDe(p.id, true) && `Desde el 1 de enero, ${pesos(precioDe(p.id, false))}`}
                 </p>
-                <BotonCarrito id={p.id} nombre={p.nombre} precio={p.precio} className="mt-auto w-full max-w-[22rem] py-3 text-[18px] lg:text-[22px]" />
+                <BotonCarrito id={p.id} nombre={p.nombre} className="mt-auto w-full max-w-[22rem] py-3 text-[18px] lg:text-[22px]" />
                 <button type="button" onClick={() => setFicha(p)} className="mt-3 text-[16px] underline underline-offset-4 hover:opacity-70 lg:text-[18px]">
                   Ver ficha
                 </button>
@@ -194,15 +189,15 @@ export default function Catalogo() {
                   </span>
                 )}
                 <div className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                  <p className="font-display text-[28px] font-extrabold leading-none sm:text-[34px]">{p.precio}</p>
-                  {ahorroPack(p.id) > 0 && (
+                  <p className="font-display text-[28px] font-extrabold leading-none sm:text-[34px]">{pesos(precioDe(p.id, lanzamiento))}</p>
+                  {ahorroPack(p.id, lanzamiento) > 0 && (
                     <span className="whitespace-nowrap rounded-lg border border-[#FBF2E0]/80 px-2 py-0.5 text-[12px] font-bold sm:text-[14px]">
-                      Ahorras {pesos(ahorroPack(p.id))}
+                      Ahorras {pesos(ahorroPack(p.id, lanzamiento))}
                     </span>
                   )}
                 </div>
-                <p className="mt-1 whitespace-nowrap text-[12px] text-[#FBF2E0]/85 sm:text-[14px]">Desde el 1 de enero, {p.despues}</p>
-                <BotonCarrito id={p.id} nombre={p.nombre} precio={p.precio} className="mt-2.5 w-full max-w-[15rem] py-2 text-[14px] sm:text-[16px]" />
+                {lanzamiento && <p className="mt-1 whitespace-nowrap text-[12px] text-[#FBF2E0]/85 sm:text-[14px]">Desde el 1 de enero, {pesos(precioDe(p.id, false))}</p>}
+                <BotonCarrito id={p.id} nombre={p.nombre} className="mt-2.5 w-full max-w-[15rem] py-2 text-[14px] sm:text-[16px]" />
               </div>
             </li>
           ))}
@@ -243,7 +238,7 @@ export default function Catalogo() {
                 </div>
               ))}
             </dl>
-            <BotonCarrito id={ficha.id} nombre={ficha.nombre} precio={ficha.precio} className="mt-4 w-full py-3 text-[18px]" />
+            <BotonCarrito id={ficha.id} nombre={ficha.nombre} className="mt-4 w-full py-3 text-[18px]" />
           </div>
         </div>
       )}

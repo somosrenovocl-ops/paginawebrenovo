@@ -1,16 +1,15 @@
 // Arma packs automáticamente con los productos sueltos del carrito.
 // La plataforma cobra por id (docs/integracion-con-la-plataforma.md), así que al pagar
-// se envían los ids de los packs que salen de aquí. Si cambian los precios o los packs
-// en Catalogo.tsx, hay que cambiarlos también aquí.
+// se envían los ids de los packs que salen de aquí. Los precios vienen de src/lib/precios.ts.
 
-export const PRECIO_SUELTO = { stand: 19990, tarjeta: 9990, mesa: 8990 } as const;
+import { precioDe } from "./precios";
 
 export const PACKS_AUTO = {
-  "combo-local": { nombre: "Combo local", precio: 49990, stand: 1, tarjeta: 0, mesa: 6 },
-  "pack-stand-tarjeta": { nombre: "Stand + tarjeta", precio: 26990, stand: 1, tarjeta: 1, mesa: 0 },
-  "pack-3-tarjetas": { nombre: "Pack 3 tarjetas", precio: 24990, stand: 0, tarjeta: 3, mesa: 0 },
-  "pack-12-mesas": { nombre: "Pack 12 tarjetas de mesa", precio: 59990, stand: 0, tarjeta: 0, mesa: 12 },
-  "pack-6-mesas": { nombre: "Pack 6 tarjetas de mesa", precio: 34990, stand: 0, tarjeta: 0, mesa: 6 },
+  "combo-local": { nombre: "Combo local", stand: 1, tarjeta: 0, mesa: 6 },
+  "pack-stand-tarjeta": { nombre: "Stand + tarjeta", stand: 1, tarjeta: 1, mesa: 0 },
+  "pack-3-tarjetas": { nombre: "Pack 3 tarjetas", stand: 0, tarjeta: 3, mesa: 0 },
+  "pack-12-mesas": { nombre: "Pack 12 tarjetas de mesa", stand: 0, tarjeta: 0, mesa: 12 },
+  "pack-6-mesas": { nombre: "Pack 6 tarjetas de mesa", stand: 0, tarjeta: 0, mesa: 6 },
 } as const;
 export type IdPackAuto = keyof typeof PACKS_AUTO;
 
@@ -29,15 +28,16 @@ export interface PackAplicado {
   ahorro: number;
 }
 
-const valorSuelto = (p: (typeof PACKS_AUTO)[IdPackAuto]) =>
-  p.stand * PRECIO_SUELTO.stand + p.tarjeta * PRECIO_SUELTO.tarjeta + p.mesa * PRECIO_SUELTO.mesa;
+const valorSuelto = (p: (typeof PACKS_AUTO)[IdPackAuto], lanzamiento: boolean) =>
+  p.stand * precioDe("stand", lanzamiento) + p.tarjeta * precioDe("tarjeta", lanzamiento) + p.mesa * precioDe("mesa", lanzamiento);
 
 /**
  * Busca la combinación de packs más barata para el cliente.
  * Devuelve los packs aplicados, las líneas a cobrar (packs + lo que sobra suelto + packs que ya venían)
  * y el total.
  */
-export function aplicarPacks<T extends Linea>(items: T[]) {
+export function aplicarPacks<T extends Linea>(items: T[], lanzamiento: boolean) {
+  const suelto = { stand: precioDe("stand", lanzamiento), tarjeta: precioDe("tarjeta", lanzamiento), mesa: precioDe("mesa", lanzamiento) };
   const n = (id: string) => items.find((i) => i.id === id)?.cantidad ?? 0;
   const s = n("stand"), t = n("tarjeta"), m = n("mesa");
 
@@ -53,8 +53,8 @@ export function aplicarPacks<T extends Linea>(items: T[]) {
       const sr = s - cl - st;
       const cuenta = { "combo-local": cl, "pack-stand-tarjeta": st, "pack-3-tarjetas": t3, "pack-12-mesas": m12, "pack-6-mesas": m6 };
       const costo =
-        (Object.keys(cuenta) as IdPackAuto[]).reduce((c, id) => c + cuenta[id] * PACKS_AUTO[id].precio, 0) +
-        sr * PRECIO_SUELTO.stand + tr * PRECIO_SUELTO.tarjeta + mr * PRECIO_SUELTO.mesa;
+        (Object.keys(cuenta) as IdPackAuto[]).reduce((c, id) => c + cuenta[id] * precioDe(id, lanzamiento), 0) +
+        sr * suelto.stand + tr * suelto.tarjeta + mr * suelto.mesa;
       if (costo < mejor.costo) mejor = { costo, cuenta, resto: { stand: sr, tarjeta: tr, mesa: mr } };
     }
   }
@@ -65,7 +65,7 @@ export function aplicarPacks<T extends Linea>(items: T[]) {
       id,
       nombre: PACKS_AUTO[id].nombre,
       cantidad: mejor.cuenta[id],
-      ahorro: mejor.cuenta[id] * (valorSuelto(PACKS_AUTO[id]) - PACKS_AUTO[id].precio),
+      ahorro: mejor.cuenta[id] * (valorSuelto(PACKS_AUTO[id], lanzamiento) - precioDe(id, lanzamiento)),
     }));
 
   // Lo que se cobra: packs armados, sueltos que sobran y lo que ya venía (packs elegidos a mano)
@@ -73,7 +73,7 @@ export function aplicarPacks<T extends Linea>(items: T[]) {
   const yaVenian = new Map(items.map((i) => [i.id, i]));
   for (const p of packs) {
     const previo = yaVenian.get(p.id);
-    lineas.push({ id: p.id, nombre: p.nombre, precio: PACKS_AUTO[p.id].precio, cantidad: p.cantidad + (previo?.cantidad ?? 0) });
+    lineas.push({ id: p.id, nombre: p.nombre, precio: precioDe(p.id, lanzamiento), cantidad: p.cantidad + (previo?.cantidad ?? 0) });
   }
   for (const i of items) {
     if (i.id in mejor.resto) {
@@ -90,7 +90,7 @@ export function aplicarPacks<T extends Linea>(items: T[]) {
 }
 
 /** Cuánto se ahorra con un pack frente a comprar sus productos sueltos. */
-export function ahorroPack(id: string): number {
+export function ahorroPack(id: string, lanzamiento: boolean): number {
   const p = PACKS_AUTO[id as IdPackAuto];
-  return p ? valorSuelto(p) - p.precio : 0;
+  return p ? valorSuelto(p, lanzamiento) - precioDe(id as IdPackAuto, lanzamiento) : 0;
 }

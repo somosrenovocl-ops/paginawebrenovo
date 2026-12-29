@@ -1,5 +1,7 @@
 import PricingComponent, { type FeatureGroup, type PriceTier } from "@/components/ui/pricing-card";
 
+// Plan Pro en pausa (Matías, 28-12-2026): se muestra como “Próximamente” y no se vende hasta que
+// sus funciones estén en el panel nuevo. Los precios quedan en el historial de este archivo.
 const GROUPS: FeatureGroup[] = [
   {
     title: "Tu página y tu local",
@@ -9,9 +11,9 @@ const GROUPS: FeatureGroup[] = [
       "Se abre con un toque o con el QR, sin app",
       "Botón para dejar reseña en Google",
       "Tus redes sociales y WhatsApp a un toque",
-      "Datos de transferencia para copiar y envío de comprobante",
+      "Datos de transferencia para copiar",
       "Carta o catálogo con fotos y precios",
-      "Servicios, horario, ubicación en el mapa y Wi-Fi",
+      "Servicios, horario y ubicación en el mapa",
     ],
   },
   {
@@ -61,21 +63,9 @@ const PLANS: [PriceTier, PriceTier, PriceTier] = [
   {
     id: "pro",
     name: "Plan Pro",
-    description: "Todo lo incluido con tu compra, más herramientas para vender más y que vuelvan.",
-    price: "$22.990",
-    priceSuffix: "/mes",
-    priceNote: "30 días gratis",
-    periodos: [
-      { label: "Mensual", price: "$22.990", suffix: "/ mes", lineas: ["Cancela cuando quieras."] },
-      { label: "3 meses", price: "$59.990", suffix: "/ 3 meses", lineas: ["Equivale a $20.000 al mes", "Ahorras $8.980"] },
-      {
-        label: "Anual",
-        price: "$219.990",
-        suffix: "/ año",
-        lineas: ["Equivale a $18.330 al mes", "Ahorras $55.890", "Puedes pagar en cuotas con tarjeta de crédito."],
-        badge: "Más conveniente",
-      },
-    ],
+    description: "Lo que estamos preparando para que vendas más y tus clientes vuelvan.",
+    price: "Próximamente",
+    priceNote: "Lo anunciaremos en esta página",
     highlights: [
       "Todo lo incluido con tu compra",
       "Pedidos por WhatsApp y por mesa",
@@ -83,9 +73,6 @@ const PLANS: [PriceTier, PriceTier, PriceTier] = [
       "Sellos digitales y premios",
     ],
     isPopular: true,
-    buttonLabel: "Probar 30 días gratis",
-    buttonNote: "Sin tarjeta de crédito",
-    href: "#productos",
     features: ALL.map((name) => ({ name, isIncluded: true })),
   },
 ];
@@ -103,7 +90,7 @@ export default function Planes() {
             <span className="text-muted-foreground">Con Renovo, toda una plataforma.</span>
           </>
         }
-        subtitle="Tu compra ya incluye tu página. Cuando quieras más, activas el Plan Pro."
+        subtitle="Tu compra ya incluye tu página, sin mensualidad. El Plan Pro viene en camino."
       />
     </section>
   );

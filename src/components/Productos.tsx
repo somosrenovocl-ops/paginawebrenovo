@@ -1,16 +1,21 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import SilkBackground from "./SilkBackground";
 import { BotonCarrito } from "./Catalogo";
+import { pesos } from "./Carrito";
+import { precioDe, useLanzamiento } from "@/lib/precios";
 
 const PRODUCTOS = [
-  { id: "stand", nombre: "Stand", precio: "$19.990", despues: "$24.990", img: "/img/producto-stand.jpg", alt: "Stand NFC Renovo negro con código QR" },
-  { id: "tarjeta", nombre: "Tarjeta", precio: "$9.990", despues: "$12.990", img: "/img/producto-tarjeta.jpg", alt: "Tarjeta NFC Renovo negra con código QR" },
-  { id: "mesa", nombre: "Tarjeta de mesa", precio: "$8.990", img: "/img/producto-mesa.jpg", alt: "Tarjeta de mesa Renovo para ver la carta" },
-];
+  { id: "stand", nombre: "Stand", img: "/img/producto-stand.jpg", alt: "Stand NFC Renovo negro con código QR" },
+  { id: "tarjeta", nombre: "Tarjeta", img: "/img/producto-tarjeta.jpg", alt: "Tarjeta NFC Renovo negra con código QR" },
+  { id: "mesa", nombre: "Tarjeta de mesa", img: "/img/producto-mesa.jpg", alt: "Tarjeta de mesa Renovo para ver la carta" },
+] as const;
 
 export default function Productos() {
+  const lanzamiento = useLanzamiento();
   return (
     <section id="productos" className="relative isolate overflow-hidden bg-ink py-14 text-[#FBF2E0] lg:py-20">
       {/* Mismo fondo de la portada */}
@@ -44,10 +49,10 @@ export default function Productos() {
               />
               <div className="min-w-0 flex-1 lg:flex-none lg:px-7 lg:pt-5">
                 <h3 className="font-display whitespace-nowrap text-[19px] font-bold leading-tight sm:text-[22px] lg:text-[30px]">{p.nombre}</h3>
-                <p className="mt-1 font-display text-[34px] font-extrabold leading-none lg:text-[48px]">{p.precio}</p>
-                {p.despues && (
+                <p className="mt-1 font-display text-[34px] font-extrabold leading-none lg:text-[48px]">{pesos(precioDe(p.id, lanzamiento))}</p>
+                {lanzamiento && precioDe(p.id, false) !== precioDe(p.id, true) && (
                   <p className="mt-2 text-[13px] leading-snug text-[#FBF2E0]/85 lg:text-[17px]">
-                    Desde el 1 de enero, {p.despues}
+                    Desde el 1 de enero, {pesos(precioDe(p.id, false))}
                   </p>
                 )}
               </div>
@@ -56,7 +61,6 @@ export default function Productos() {
                 <BotonCarrito
                   id={p.id}
                   nombre={p.nombre}
-                  precio={p.precio}
                   className="w-full rounded-xl py-3 text-[16px] lg:text-[19px]"
                 />
               </div>

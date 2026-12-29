@@ -1,10 +1,15 @@
+"use client";
+
 import { FAQ, type FAQEntry } from "@/components/ui/faq-tabs";
+import { useLanzamiento } from "@/lib/precios";
 
 const CATEGORIAS = {
   productos: "Productos",
   planes: "Planes",
   compras: "Compras y envíos",
 };
+
+const LANZAMIENTO = "¿Hasta cuándo duran los precios de lanzamiento?";
 
 const PREGUNTAS: Record<keyof typeof CATEGORIAS, FAQEntry[]> = {
   productos: [
@@ -36,13 +41,13 @@ const PREGUNTAS: Record<keyof typeof CATEGORIAS, FAQEntry[]> = {
         "No. Todos los productos incluyen tu página sin mensualidad: tu página editable, link para compartir, reseñas, redes, WhatsApp, datos de transferencia, carta y catálogo.",
     },
     {
-      question: "¿Qué agrega el Plan Pro?",
+      question: "¿Qué es el Plan Pro?",
       answer:
-        "Reservas por profesional, carrito por WhatsApp y pedidos por mesa, lista de espera, sellos digitales, promociones, estadísticas y 20 % de descuento en reposición.",
+        "Lo estamos preparando. Va a sumar reservas, carrito por WhatsApp, pedidos por mesa, sellos digitales y estadísticas. Tu página funciona sin él.",
     },
     {
-      question: "¿Cómo pruebo el Plan Pro?",
-      answer: "Tienes 30 días gratis. Después eliges cómo pagarlo: $22.990 al mes, $59.990 por 3 meses o $219.990 al año.",
+      question: "¿Cuándo estará el Plan Pro?",
+      answer: "Todavía no tiene fecha. Lo anunciaremos en esta página y será opcional.",
     },
   ],
   compras: [
@@ -55,20 +60,23 @@ const PREGUNTAS: Record<keyof typeof CATEGORIAS, FAQEntry[]> = {
       answer: "Sí. Pídela al momento de comprar.",
     },
     {
-      question: "¿Hasta cuándo duran los precios de lanzamiento?",
+      question: LANZAMIENTO,
       answer: "Hasta el 31 de diciembre. Desde el 1 de enero rigen los precios normales que ves en cada producto.",
     },
   ],
 };
 
+const SIN_LANZAMIENTO = { ...PREGUNTAS, compras: PREGUNTAS.compras.filter((p) => p.question !== LANZAMIENTO) };
+
 export default function Preguntas() {
+  const lanzamiento = useLanzamiento();
   return (
     <FAQ
       id="preguntas"
       title="Preguntas frecuentes"
       subtitle="Resolvemos tus dudas"
       categories={CATEGORIAS}
-      faqData={PREGUNTAS}
+      faqData={lanzamiento ? PREGUNTAS : SIN_LANZAMIENTO}
       className="bg-ink pb-16 pt-8 text-[#FBF2E0] lg:pb-24 lg:pt-12"
     />
   );

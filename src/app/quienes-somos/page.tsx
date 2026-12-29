@@ -21,7 +21,7 @@ export default function QuienesSomosPage() {
             Creamos Renovo para que puedas dedicar más tiempo a atender tu negocio.
           </p>
           <p className="mt-4 text-[18px] leading-snug text-[#FBF2E0]/90 lg:mt-6 lg:text-[22px]">
-            Con un toque, tus clientes pueden ver tu carta, reservar una hora o juntar sellos para su próxima visita. Tú eliges qué ofrecerles.
+            Con un toque, tus clientes pueden ver tu carta, escribirte por WhatsApp o copiar tus datos para pagarte. Tú eliges qué ofrecerles.
           </p>
           <Link
             href="/contacto"

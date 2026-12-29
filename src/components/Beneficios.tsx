@@ -23,13 +23,13 @@ const FUNCIONES = [
   { Icon: Star, title: "Consigue reseñas", text: "Te dejan su reseña en Google al terminar." },
   { Icon: ShoppingCart, title: "Recibe pedidos", text: "Arman su carrito y te llega por WhatsApp.", pro: true },
   { Icon: Users, title: "Suma seguidores", text: "Tus redes y tu WhatsApp, a un toque." },
-  { Icon: MapPin, title: "Que te encuentren", text: "Tu horario, ubicación y Wi-Fi en un lugar." },
+  { Icon: MapPin, title: "Que te encuentren", text: "Tu horario y tu ubicación en un lugar." },
 ];
 
 const USOS = [
   { img: "/img/uso-instagram.jpg", title: "Vendes por Instagram", text: "Del catálogo en tu bio al pedido por WhatsApp." },
-  { img: "/img/uso-barberia.jpg", title: "Atiendes con hora", text: "Reservan un corte y suman un sello al volver." },
-  { img: "/img/uso-comida.jpg", title: "Vendes comida", text: "Abren la carta y piden desde su mesa." },
+  { img: "/img/uso-barberia.jpg", title: "Atiendes con hora", text: "Ven tus servicios y te escriben para pedir su hora." },
+  { img: "/img/uso-comida.jpg", title: "Vendes comida", text: "Abren la carta desde su mesa." },
   { img: "/img/uso-ferias.jpg", title: "Vendes en ferias", text: "Copian tus datos para transferir mientras atiendes." },
 ];
 
@@ -95,7 +95,7 @@ export function Funciones() {
                       on ? "border-ink/70" : "border-[#FBF2E0]/70",
                     )}
                   >
-                    Plan Pro
+                    Próximamente
                   </span>
                 )}
               </li>

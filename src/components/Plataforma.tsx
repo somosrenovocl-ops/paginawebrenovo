@@ -24,7 +24,7 @@ const BENEFICIOS = [
   { Icon: Eye, label: ["Todo a", "la vista"] },
 ];
 
-// Sello circular "Plan Pro"
+// Sello circular (decía “Con el Plan Pro, juntan sellos…”; en pausa desde el 28-12-2026)
 function SelloPlanPro({ className = "" }: { className?: string }) {
   return (
     <div
@@ -32,15 +32,11 @@ function SelloPlanPro({ className = "" }: { className?: string }) {
       style={{ boxShadow: "0 0 0 3px #101010, 0 0 0 4.5px rgba(246,241,231,.85)" }}
     >
       <p className="text-center font-display font-bold leading-[1.15]">
-        Con el Plan Pro,
+        Sin app
         <br />
-        juntan sellos en
+        y sin
         <br />
-        su celular y
-        <br />
-        vuelven por
-        <br />
-        su premio.
+        mensualidad.
       </p>
     </div>
   );
@@ -96,8 +92,8 @@ export default function Plataforma() {
             tus clientes.
           </h2>
           <p className="mt-6 max-w-[36rem] text-[clamp(17px,1.45vw,22px)] leading-snug">
-            Todo lo que necesitan tus clientes en un lugar: reseñas, pagos, carta o catalogo, pedidos,
-            agenda, redes, etc. Todo armado a tu medida. Y como tiene un propio link, también la puedes
+            Todo lo que necesitan tus clientes en un lugar: reseñas, pagos, carta o catálogo,
+            WhatsApp, redes, etc. Todo armado a tu medida. Y como tiene un propio link, también la puedes
             compartir directamente.
           </p>
           <div className="mt-10 flex items-center gap-8">
@@ -119,8 +115,8 @@ export default function Plataforma() {
           tus clientes.
         </h2>
         <p className="mx-auto mt-3 max-w-[22rem] text-[13px] leading-snug">
-          Todo lo que necesitan tus clientes en un lugar: reseñas, pagos, carta o catalogo, pedidos,
-          agenda, redes, etc. Todo armado a tu medida. Y como tiene un propio link, también la puedes
+          Todo lo que necesitan tus clientes en un lugar: reseñas, pagos, carta o catálogo,
+          WhatsApp, redes, etc. Todo armado a tu medida. Y como tiene un propio link, también la puedes
           compartir directamente.
         </p>
         <SelloPlanPro className="mx-auto mt-5 w-[118px] text-[11px]" />

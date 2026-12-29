@@ -3,10 +3,12 @@
 import Link from "next/link";
 import Image from "next/image";
 import SilkBackground from "./SilkBackground";
+import { useLanzamiento } from "@/lib/precios";
 
 const HERO_IMG = "/img/hero-stand.jpg";
 
 export default function Hero() {
+  const lanzamiento = useLanzamiento();
   return (
     <section className="relative isolate flex min-h-svh flex-col overflow-hidden bg-ink text-[#FBF2E0]">
       <SilkBackground className="-z-20" />
@@ -70,8 +72,8 @@ export default function Hero() {
 
       {/* Franja inferior */}
       <p className="mt-auto px-6 pb-6 pt-4 text-center text-[14px] leading-snug lg:px-14 lg:pb-10 lg:pt-0 lg:text-left lg:text-[17px]">
-        Envío gratis a todo Chile desde $29.990{" "}
-        <span className="mx-1">•</span> Precio de lanzamiento hasta el 31 de diciembre
+        Envío gratis a todo Chile desde $29.990
+        {lanzamiento && <>{" "}<span className="mx-1">•</span> Precio de lanzamiento hasta el 31 de diciembre</>}
       </p>
     </section>
   );
