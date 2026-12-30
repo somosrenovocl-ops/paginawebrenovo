@@ -7,6 +7,7 @@ import SilkBackground from "./SilkBackground";
 import { BotonCarrito } from "./Catalogo";
 import { pesos } from "./Carrito";
 import { precioDe, useLanzamiento } from "@/lib/precios";
+import { VENTAS_ABIERTAS } from "@/lib/venta";
 
 const PRODUCTOS = [
   { id: "stand", nombre: "Stand", img: "/img/producto-stand.jpg", alt: "Stand NFC Renovo negro con código QR" },
@@ -50,7 +51,7 @@ export default function Productos() {
               <div className="min-w-0 flex-1 lg:flex-none lg:px-7 lg:pt-5">
                 <h3 className="font-display whitespace-nowrap text-[19px] font-bold leading-tight sm:text-[22px] lg:text-[30px]">{p.nombre}</h3>
                 <p className="mt-1 font-display text-[34px] font-extrabold leading-none lg:text-[48px]">{pesos(precioDe(p.id, lanzamiento))}</p>
-                {lanzamiento && precioDe(p.id, false) !== precioDe(p.id, true) && (
+                {VENTAS_ABIERTAS && lanzamiento && precioDe(p.id, false) !== precioDe(p.id, true) && (
                   <p className="mt-2 text-[13px] leading-snug text-[#FBF2E0]/85 lg:text-[17px]">
                     Desde el 1 de enero, {pesos(precioDe(p.id, false))}
                   </p>

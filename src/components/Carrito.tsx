@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { FOTOS_POR_ID, Miniatura } from "./FotoProducto";
 import { aplicarPacks } from "@/lib/packs";
 import { precioDe, PRECIOS, useLanzamiento, type IdPrecio } from "@/lib/precios";
+import { sePuedeComprar } from "@/lib/venta";
 
 export interface ItemCarrito {
   id: string;
@@ -55,7 +56,7 @@ export function CarritoProvider({ children }: { children: React.ReactNode }) {
   const lanzamiento = useLanzamiento();
   // Un carrito guardado antes del cambio de precios se muestra siempre con el precio de hoy
   const items = useMemo(
-    () => guardados.map((i) => (i.id in PRECIOS ? { ...i, precio: precioDe(i.id as IdPrecio, lanzamiento) } : i)),
+    () => guardados.filter((i) => sePuedeComprar(i.id)).map((i) => (i.id in PRECIOS ? { ...i, precio: precioDe(i.id as IdPrecio, lanzamiento) } : i)),
     [guardados, lanzamiento],
   );
   const [abierto, setAbierto] = useState(false);

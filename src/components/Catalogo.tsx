@@ -2,10 +2,12 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Minus, Plus, ShoppingCart, X } from "lucide-react";
 import { pesos, useCarrito } from "./Carrito";
 import { ahorroPack, type IdPackAuto } from "@/lib/packs";
 import { precioDe, useLanzamiento, type IdPrecio } from "@/lib/precios";
+import { sePuedeComprar, VENTAS_ABIERTAS } from "@/lib/venta";
 import { IMG, Miniatura, type Foto } from "./FotoProducto";
 import { cn } from "@/lib/utils";
 
@@ -68,6 +70,18 @@ export function BotonCarrito({ id, nombre, className }: { id: IdPrecio; nombre: 
   const lanzamiento = useLanzamiento();
   const cantidad = items.find((i) => i.id === id)?.cantidad ?? 0;
   const sumar = () => agregar({ id, nombre, precio: precioDe(id, lanzamiento) });
+
+  if (!sePuedeComprar(id)) {
+    return (
+      <Link
+        href="/contacto"
+        aria-label={`Avísame cuando esté disponible: ${nombre}`}
+        className={cn("flex items-center justify-center whitespace-nowrap rounded-2xl border border-[#FBF2E0]/80 font-bold text-[#FBF2E0] transition-colors hover:bg-[#FBF2E0]/10", className)}
+      >
+        Avísame cuando esté
+      </Link>
+    );
+  }
 
   // Ya está en el carrito: elegir cantidad (− n +) y botón para ver el carrito.
   // Con − hasta 0 sale del carrito y vuelve "Agregar al carrito".
@@ -151,7 +165,8 @@ export default function Catalogo() {
             </button>
           ))}
         </div>
-        {lanzamiento && <p className="text-[15px] text-[#FBF2E0]/90 lg:text-[17px]">Precios de lanzamiento hasta el 31 de diciembre</p>}
+        {!VENTAS_ABIERTAS && <p className="text-[15px] text-[#FBF2E0]/90 lg:text-[17px]">Muy pronto a la venta</p>}
+        {VENTAS_ABIERTAS && lanzamiento && <p className="text-[15px] text-[#FBF2E0]/90 lg:text-[17px]">Precios de lanzamiento hasta el 31 de diciembre</p>}
       </div>
 
       {tab === "productos" ? (
@@ -165,7 +180,7 @@ export default function Catalogo() {
                 <p className="mt-1 text-[15px] leading-snug text-[#FBF2E0]/90 md:min-h-[2.75em] lg:text-[17px]">{p.uso}</p>
                 <p className="mt-3 font-display text-[44px] font-extrabold leading-none lg:text-[54px]">{pesos(precioDe(p.id, lanzamiento))}</p>
                 <p className="mb-4 mt-2 min-h-[1.4em] whitespace-nowrap text-[15px] text-[#FBF2E0]/85 lg:text-[17px]">
-                  {lanzamiento && precioDe(p.id, false) !== precioDe(p.id, true) && `Desde el 1 de enero, ${pesos(precioDe(p.id, false))}`}
+                  {VENTAS_ABIERTAS && lanzamiento && precioDe(p.id, false) !== precioDe(p.id, true) && `Desde el 1 de enero, ${pesos(precioDe(p.id, false))}`}
                 </p>
                 <BotonCarrito id={p.id} nombre={p.nombre} className="mt-auto w-full max-w-[22rem] py-3 text-[18px] lg:text-[22px]" />
                 <button type="button" onClick={() => setFicha(p)} className="mt-3 text-[16px] underline underline-offset-4 hover:opacity-70 lg:text-[18px]">
@@ -196,7 +211,7 @@ export default function Catalogo() {
                     </span>
                   )}
                 </div>
-                {lanzamiento && <p className="mt-1 whitespace-nowrap text-[12px] text-[#FBF2E0]/85 sm:text-[14px]">Desde el 1 de enero, {pesos(precioDe(p.id, false))}</p>}
+                {VENTAS_ABIERTAS && lanzamiento && <p className="mt-1 whitespace-nowrap text-[12px] text-[#FBF2E0]/85 sm:text-[14px]">Desde el 1 de enero, {pesos(precioDe(p.id, false))}</p>}
                 <BotonCarrito id={p.id} nombre={p.nombre} className="mt-2.5 w-full max-w-[15rem] py-2 text-[14px] sm:text-[16px]" />
               </div>
             </li>

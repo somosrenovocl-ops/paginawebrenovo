@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { REGIONES } from "@/lib/chile";
 import { aplicarPacks } from "@/lib/packs";
 import { useLanzamiento } from "@/lib/precios";
+import { VENTAS_ABIERTAS } from "@/lib/venta";
 import { ENVIO_GRATIS, idCarrito, pesos, useCarrito, type ItemCarrito } from "./Carrito";
 import { PLATAFORMA } from "@/lib/plataforma";
 import CampoDireccion from "./CampoDireccion";
@@ -117,6 +118,18 @@ export default function Checkout() {
 
   if (items.length === 0 && restaurando) {
     return <p className="mx-auto max-w-xl px-5 py-20 text-center text-[17px]">Cargando tu carrito…</p>;
+  }
+
+  if (!VENTAS_ABIERTAS) {
+    return (
+      <div className="mx-auto max-w-xl px-5 py-20 text-center">
+        <h1 className="font-display text-[34px] font-extrabold">Muy pronto a la venta</h1>
+        <p className="mt-2 text-[17px] text-[#FBF2E0]/80">Estamos afinando los últimos detalles. Déjanos tus datos y te avisamos.</p>
+        <Link href="/contacto" className="mt-6 inline-block rounded-xl bg-[#FBF2E0] px-8 py-3 text-[17px] font-bold text-ink">
+          Avísame cuando esté
+        </Link>
+      </div>
+    );
   }
 
   if (items.length === 0) {

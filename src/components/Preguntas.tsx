@@ -2,6 +2,7 @@
 
 import { FAQ, type FAQEntry } from "@/components/ui/faq-tabs";
 import { useLanzamiento } from "@/lib/precios";
+import { VENTAS_ABIERTAS } from "@/lib/venta";
 
 const CATEGORIAS = {
   productos: "Productos",
@@ -76,7 +77,7 @@ export default function Preguntas() {
       title="Preguntas frecuentes"
       subtitle="Resolvemos tus dudas"
       categories={CATEGORIAS}
-      faqData={lanzamiento ? PREGUNTAS : SIN_LANZAMIENTO}
+      faqData={VENTAS_ABIERTAS && lanzamiento ? PREGUNTAS : SIN_LANZAMIENTO}
       className="bg-ink pb-16 pt-8 text-[#FBF2E0] lg:pb-24 lg:pt-12"
     />
   );
