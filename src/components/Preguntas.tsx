@@ -61,6 +61,15 @@ const PREGUNTAS: Record<keyof typeof CATEGORIAS, FAQEntry[]> = {
       answer: "Sí. Pídela al momento de comprar.",
     },
     {
+      question: "¿Puedo devolverlo si me arrepiento?",
+      answer:
+        "Sí. Tienes 10 días desde que lo recibes, siempre que no lo hayas activado. Nos escribes, lo envías de vuelta en buen estado y con su empaque, y te devolvemos todo lo que pagaste. El envío de vuelta es por tu cuenta.",
+    },
+    {
+      question: "¿Tiene garantía?",
+      answer: "Sí, 6 meses. Si falla, eliges entre un cambio, la reparación o la devolución de tu dinero.",
+    },
+    {
       question: LANZAMIENTO,
       answer: "Hasta el 31 de diciembre. Desde el 1 de enero rigen los precios normales que ves en cada producto.",
     },

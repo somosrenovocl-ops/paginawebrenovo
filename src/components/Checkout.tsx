@@ -12,10 +12,13 @@ import { ENVIO_GRATIS, idCarrito, pesos, useCarrito, type ItemCarrito } from "./
 import { PLATAFORMA } from "@/lib/plataforma";
 import CampoDireccion from "./CampoDireccion";
 
+// Aviso legal: la ley pide que no sea más chico que el precio de al lado (docs/textos-legales/LEEME.md)
 const RETRACTO = (
   <>
-    Esta tienda no acepta el derecho a retracto. Revisa bien tu compra antes de pagar.{" "}
-    <Link href="/terminos-de-venta" className="underline underline-offset-2">Ver términos</Link>
+    Tienes 10 días de derecho a retracto si el producto no se ha activado.{" "}
+    <Link href="/cambios-y-devoluciones" className="underline underline-offset-2">Condiciones</Link>
+    {" y "}
+    <Link href="/terminos-de-venta" className="underline underline-offset-2">términos de venta</Link>.
   </>
 );
 
@@ -289,7 +292,7 @@ export default function Checkout() {
             <span className="font-display text-[26px] font-bold">Total</span>
             <span className="font-display text-[30px] font-extrabold">{pesos(subtotal)}</span>
           </div>
-          <p className="mt-6 text-[14px] leading-snug text-[#FBF2E0]/75">{RETRACTO}</p>
+          <p className="mt-6 text-[17px] leading-snug text-[#FBF2E0]">{RETRACTO}</p>
           <button type="submit" disabled={enviando} className="mt-4 w-full rounded-2xl bg-[#FBF2E0] py-4 text-[22px] font-bold text-ink transition-opacity hover:opacity-90 disabled:opacity-60">
             {enviando ? "Abriendo Mercado Pago…" : "Ir a pagar"}
           </button>
@@ -302,7 +305,7 @@ export default function Checkout() {
           <span>{envioGratis ? "Envío gratis" : "Envío por pagar"}</span>
           <span>Total {pesos(subtotal)}</span>
         </div>
-        <p className="mt-1.5 text-[12px] leading-snug text-[#FBF2E0]/70">{RETRACTO}</p>
+        <p className="mt-1.5 text-[17px] leading-snug text-[#FBF2E0]">{RETRACTO}</p>
         <button type="submit" disabled={enviando} className="mt-2 w-full rounded-2xl bg-[#FBF2E0] py-3.5 text-[20px] font-bold text-ink disabled:opacity-60">
           {enviando ? "Abriendo Mercado Pago…" : "Ir a pagar"}
         </button>

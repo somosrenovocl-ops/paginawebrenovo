@@ -1,6 +1,6 @@
 # Términos y condiciones de venta
 
-*Última actualización: 12 de diciembre de 2026*
+*Última actualización: 30 de diciembre de 2026*
 
 Estos términos aplican a las compras de stands, tarjetas y tarjetas de mesa Renovo en somosrenovo.cl. Al comprar, aceptas estos términos.
 
@@ -35,9 +35,11 @@ Enviamos a todo Chile con Blue Express. El envío es **gratis en compras desde $
 
 ## 6. Derecho a retracto
 
-**Esta tienda no acepta el derecho a retracto.** Como lo permite la Ley 19.496 sobre Protección de los Derechos de los Consumidores, te lo informamos antes de pagar. Revisa bien tu compra antes de confirmarla.
+Tienes **10 días corridos desde que recibes tu compra para arrepentirte**, sin dar explicaciones, siempre que el producto **no se haya activado**. Al activarlo, su código queda unido a tu negocio y ya no puede volver a venderse como nuevo. Por eso, un producto activado, o una tarjeta de mesa ya pegada, no tiene derecho a retracto. Acercar tu celular para mirarlo no lo activa.
 
-*En simple: no se aceptan devoluciones por arrepentimiento. Si el producto falla, la garantía sí te cubre.*
+Para ejercerlo, nos avisas por correo o WhatsApp dentro de esos 10 días y nos devuelves el producto **en buen estado y con su empaque**. El envío de vuelta lo pagas tú. Cuando lo recibimos, te devolvemos todo lo que pagaste, sin descuentos. Los pasos están en [Cambios y devoluciones](/cambios-y-devoluciones).
+
+*En simple: si te arrepientes y no lo has activado, tienes 10 días para devolverlo. Si el producto falla, te cubre la garantía.*
 
 ## 7. Garantía
 

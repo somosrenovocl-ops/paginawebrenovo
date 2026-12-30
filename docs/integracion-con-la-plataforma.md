@@ -27,7 +27,7 @@ Si algo falla, la respuesta trae `{ error: "texto para el cliente" }`: se muestr
 - **La web manda solo `id` y `cantidad`; el precio lo pone la plataforma.** Los ids son `stand`, `tarjeta`, `mesa`, `pack-stand-tarjeta`, `pack-3-tarjetas`, `pack-6-mesas`, `pack-12-mesas` y `combo-local`.
 - El campo de la calle conserva `name="calle"`. Sin número no deja pagar.
 - En `/compra/exito`, el carrito se vacía cuando el pedido queda pagado. Las tres pantallas muestran lo que diga `estado`, aunque la dirección sea otra.
-- Junto al botón de pagar va el aviso legal y el link a `/terminos-de-venta`.
+- Junto al botón de pagar va el aviso del derecho a retracto, con letra no más chica que el precio de al lado, y el link a `/cambios-y-devoluciones`.
 - `interes` en el contacto: “No sé todavía”, “Stand”, “Tarjeta”, “Tarjetas de mesa”, “Plan Pro” o “Varios productos”.
 
 ## Estado
