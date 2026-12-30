@@ -2,7 +2,7 @@ import Hero from "@/components/Hero";
 import SiteHeader from "@/components/SiteHeader";
 import Productos from "@/components/Productos";
 import Planes from "@/components/Planes";
-import { Funciones } from "@/components/Beneficios";
+import Funciones from "@/components/Funciones";
 
 export default function Home() {
   return (

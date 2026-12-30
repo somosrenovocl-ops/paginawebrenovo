@@ -48,7 +48,7 @@ export default function ResultadoCompra({ inicial }: { inicial: "pagado" | "pend
     cargando: { titulo: "Revisando tu pago…", texto: "Esto toma unos segundos." },
     pagado: {
       titulo: "¡Gracias por tu compra!",
-      texto: "Te enviamos el detalle a tu correo. Si pagaste antes de las 18:00, tu pedido sale hoy; si no, mañana. Cuando llegue, te escribimos por WhatsApp para dejar tu página lista.",
+      texto: "Te enviamos el detalle a tu correo. Si pagaste antes de las 18:00, tu pedido sale hoy; si no, mañana. Cuando llegue, acerca tu celular y sigue los pasos para dejar tu página lista. Si necesitas ayuda, escríbenos por WhatsApp.",
     },
     pendiente: {
       titulo: "Tu pago está en revisión",

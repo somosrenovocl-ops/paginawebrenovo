@@ -3,9 +3,9 @@ import { cn } from "@/lib/utils";
 
 export type Foto = "stand" | "tarjeta" | "mesa";
 export const IMG: Record<Foto, string> = {
-  stand: "/img/producto-stand.jpg",
-  tarjeta: "/img/producto-tarjeta.jpg",
-  mesa: "/img/producto-mesa.jpg",
+  stand: "/img/producto-stand.webp",
+  tarjeta: "/img/producto-tarjeta.webp",
+  mesa: "/img/producto-mesa.webp",
 };
 
 /** Fotos de cada producto o pack, por el id que usa el carrito. */

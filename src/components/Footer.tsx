@@ -21,7 +21,6 @@ const BENEFICIOS = [
   { Icon: BolsaCorazon, titulo: "Compra segura", texto: "Pagas a través de sistemas de pago seguros." },
 ];
 
-// Páginas por crear
 const SERVICIO = [
   { label: "Términos y condiciones", href: "/terminos-de-venta" },
   { label: "Cambios y devoluciones", href: "/cambios-y-devoluciones" },
@@ -60,6 +59,12 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                {/* El ingreso es de la plataforma, no de esta web: por eso va con <a> */}
+                <a href="/ingresar" className="text-[16px] text-[#FBF2E0]/75 hover:text-[#FBF2E0]">
+                  Ingresar a mi panel
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -83,7 +88,7 @@ export default function Footer() {
         </div>
 
         <p className="mt-12 text-center text-[14px] text-[#FBF2E0]/60">
-          © 2026 Renovo. Todos los derechos reservados.
+          © Renovo. Todos los derechos reservados.
         </p>
       </div>
     </footer>

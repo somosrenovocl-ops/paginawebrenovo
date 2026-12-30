@@ -179,7 +179,7 @@ function PanelCarrito() {
   return (
     <div
       className={cn("fixed inset-0 z-[60] transition-opacity", abierto ? "opacity-100" : "pointer-events-none opacity-0")}
-      aria-hidden={!abierto}
+      inert={!abierto}
     >
       <div className="absolute inset-0 bg-black/70" onClick={() => setAbierto(false)} />
       <aside

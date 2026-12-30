@@ -10,9 +10,9 @@ import { precioDe, useLanzamiento } from "@/lib/precios";
 import { VENTAS_ABIERTAS } from "@/lib/venta";
 
 const PRODUCTOS = [
-  { id: "stand", nombre: "Stand", img: "/img/producto-stand.jpg", alt: "Stand NFC Renovo negro con código QR" },
-  { id: "tarjeta", nombre: "Tarjeta", img: "/img/producto-tarjeta.jpg", alt: "Tarjeta NFC Renovo negra con código QR" },
-  { id: "mesa", nombre: "Tarjeta de mesa", img: "/img/producto-mesa.jpg", alt: "Tarjeta de mesa Renovo para ver la carta" },
+  { id: "stand", nombre: "Stand", img: "/img/producto-stand.webp", alt: "Stand NFC Renovo negro con código QR" },
+  { id: "tarjeta", nombre: "Tarjeta", img: "/img/producto-tarjeta.webp", alt: "Tarjeta NFC Renovo negra con código QR" },
+  { id: "mesa", nombre: "Tarjeta de mesa", img: "/img/producto-mesa.webp", alt: "Tarjeta de mesa Renovo para ver la carta" },
 ] as const;
 
 export default function Productos() {

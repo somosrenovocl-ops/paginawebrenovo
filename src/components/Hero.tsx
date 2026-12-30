@@ -6,7 +6,7 @@ import SilkBackground from "./SilkBackground";
 import { useLanzamiento } from "@/lib/precios";
 import { VENTAS_ABIERTAS } from "@/lib/venta";
 
-const HERO_IMG = "/img/hero-stand.jpg";
+const HERO_IMG = "/img/hero-stand.webp";
 
 export default function Hero() {
   const lanzamiento = useLanzamiento();
@@ -38,11 +38,14 @@ export default function Hero() {
           >
             Ver productos
           </Link>
+          {/* Página de ejemplo en la plataforma (ficticia, la mantiene Claude) */}
           <a
-            href="#pruebalo"
+            href="/cafe-aurora"
+            target="_blank"
+            rel="noopener"
             className="rounded-full border-2 border-[#FBF2E0] py-3 text-center text-[16px] font-bold lg:px-12 lg:py-4 lg:text-[22px]"
           >
-            Pruébalo en tu celular
+            Ver un ejemplo
           </a>
         </div>
       </div>

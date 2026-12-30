@@ -9,7 +9,8 @@ name: Publicar la web
 on:
   push:
     branches: [main]
-    paths-ignore: ['docs/**', '**.md']
+    # Los documentos no publican nada, salvo los textos legales, que son parte de la web
+    paths: ['**', '!docs/**', '!**.md', 'docs/textos-legales/**']
   workflow_dispatch:
     inputs:
       donde:

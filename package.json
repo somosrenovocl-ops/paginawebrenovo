@@ -12,14 +12,12 @@
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.5.3",
-    "@radix-ui/react-toggle": "^1.2.4",
-    "@radix-ui/react-toggle-group": "^1.2.4",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "d3": "^7.9.2",
     "framer-motion": "^15.0.2",
     "lucide-react": "^1.89.0",
-    "next": "16.5.1",
+    "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-markdown": "^10.1.0",
@@ -28,7 +26,7 @@
     "topojson-client": "^3.1.0"
   },
   "devDependencies": {
-    "@tailwindcss/turbopack": "4.3.3",
+    "@tailwindcss/turbopack": "4.3.5",
     "@types/d3": "^7.4.3",
     "@types/node": "^20",
     "@types/react": "^19",
@@ -36,8 +34,8 @@
     "@types/topojson-client": "^3.1.5",
     "@types/topojson-specification": "^1.0.5",
     "eslint": "^10",
-    "eslint-config-next": "16.5.1",
-    "tailwindcss": "4.3.3",
+    "eslint-config-next": "16.5.3",
+    "tailwindcss": "4.3.5",
     "typescript": "^5",
     "wrangler": "^4.173.1"
   }

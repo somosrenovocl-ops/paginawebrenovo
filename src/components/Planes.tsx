@@ -1,10 +1,12 @@
+import { VENTAS_ABIERTAS } from "@/lib/venta";
 import PricingComponent, { type FeatureGroup, type PriceTier } from "@/components/ui/pricing-card";
 
 // Plan Pro en pausa (Matías, 28-12-2026): se muestra como “Próximamente” y no se vende hasta que
-// sus funciones estén en el panel nuevo. Los precios quedan en el historial de este archivo.
+// sus funciones estén en el panel nuevo. Lista de la auditoría del 30-12-2026: agenda, sellos y estadísticas
+// (los pedidos con carrito, la promoción y la carta por horario salieron de la plataforma). Los precios quedan en el historial de este archivo.
 const GROUPS: FeatureGroup[] = [
   {
-    title: "Tu página y tu local",
+    title: "Tu página",
     features: [
       "Tu página, editable cuando quieras",
       "Link propio y código QR único",
@@ -12,6 +14,7 @@ const GROUPS: FeatureGroup[] = [
       "Botón para dejar reseña en Google",
       "Tus redes sociales y WhatsApp a un toque",
       "Datos de transferencia para copiar",
+      "Consultas por WhatsApp desde cada producto",
       "Carta o catálogo con fotos y precios",
       "Servicios, horario y ubicación en el mapa",
     ],
@@ -19,11 +22,9 @@ const GROUPS: FeatureGroup[] = [
   {
     title: "Atención y fidelización",
     features: [
-      "Carrito por WhatsApp y pedidos por mesa",
       "Agenda por profesional y recordatorios",
       "Lista de espera y resumen del día",
       "Sellos digitales y regalo de cumpleaños",
-      "Promoción destacada y carta por horario",
     ],
   },
   {
@@ -51,12 +52,12 @@ const PLANS: [PriceTier, PriceTier, PriceTier] = [
   {
     id: "basico",
     name: "Stand Renovo",
-    description: "Tu página editable con toda la información de tu local.",
+    description: "Tu página editable con toda la información de tu negocio.",
     price: "$0",
     priceSuffix: "/mes",
     priceNote: "Sin mensualidad",
     isPopular: false,
-    buttonLabel: "Comprar",
+    buttonLabel: VENTAS_ABIERTAS ? "Comprar" : "Ver productos",
     href: "#productos",
     features: ALL.map((name) => ({ name, isIncluded: BASICO.has(name) })),
   },
@@ -68,9 +69,9 @@ const PLANS: [PriceTier, PriceTier, PriceTier] = [
     priceNote: "Lo anunciaremos en esta página",
     highlights: [
       "Todo lo incluido con tu compra",
-      "Pedidos por WhatsApp y por mesa",
       "Agenda por profesional",
       "Sellos digitales y premios",
+      "Estadísticas y resumen semanal",
     ],
     isPopular: true,
     features: ALL.map((name) => ({ name, isIncluded: true })),

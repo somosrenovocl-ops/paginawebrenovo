@@ -54,7 +54,7 @@ function GlobeWireframe({ className, start = [-70.67, -33.45] }: { className?: s
   }, []);
 
   useEffect(() => {
-    fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json")
+    fetch("/img/mapa-mundo.json")
       .then((r) => r.json())
       .then((w: WorldAtlas) => setWorld(feature(w, w.objects.countries).features))
       .catch(() => setWorld([]));

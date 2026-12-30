@@ -1,13 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import {
   BookOpenText,
   ChevronDown,
   CreditCard,
   Star,
-  ShoppingCart,
+  MessageCircle,
   CalendarDays,
   Stamp,
   Users,
@@ -21,16 +20,9 @@ const FUNCIONES = [
   { Icon: CalendarDays, title: "Recibe reservas", text: "Tus clientes eligen un horario disponible.", pro: true },
   { Icon: Stamp, title: "Fideliza con sellos", text: "Tus clientes juntan sellos y canjean premios.", pro: true },
   { Icon: Star, title: "Consigue reseñas", text: "Te dejan su reseña en Google al terminar." },
-  { Icon: ShoppingCart, title: "Recibe pedidos", text: "Arman su carrito y te llega por WhatsApp.", pro: true },
+  { Icon: MessageCircle, title: "Recibe consultas", text: "Te escriben por WhatsApp desde cada producto." },
   { Icon: Users, title: "Suma seguidores", text: "Tus redes y tu WhatsApp, a un toque." },
   { Icon: MapPin, title: "Que te encuentren", text: "Tu horario y tu ubicación en un lugar." },
-];
-
-const USOS = [
-  { img: "/img/uso-instagram.jpg", title: "Vendes por Instagram", text: "Del catálogo en tu bio al pedido por WhatsApp." },
-  { img: "/img/uso-barberia.jpg", title: "Atiendes con hora", text: "Ven tus servicios y te escriben para pedir su hora." },
-  { img: "/img/uso-comida.jpg", title: "Vendes comida", text: "Abren la carta desde su mesa." },
-  { img: "/img/uso-ferias.jpg", title: "Vendes en ferias", text: "Copian tus datos para transferir mientras atiendes." },
 ];
 
 // Línea de luz curva que separa los bloques
@@ -51,7 +43,7 @@ function Onda({ className = "" }: { className?: string }) {
   );
 }
 
-export function Funciones() {
+export default function Funciones() {
   // Tarjeta destacada: la que tocas (celular) o la que tiene el mouse (computador)
   const [activa, setActiva] = useState(3);
   const [todas, setTodas] = useState(false);
@@ -114,40 +106,6 @@ export function Funciones() {
             <ChevronDown className={cn("h-5 w-5 transition-transform duration-300", todas && "rotate-180")} aria-hidden />
           </button>
         </div>
-      </div>
-    </section>
-  );
-}
-
-export default function Beneficios() {
-  return (
-    <section className="relative overflow-hidden bg-ink pb-10 lg:pb-14">
-      <Onda className="mb-2" />
-
-      <div className="mx-auto max-w-[1140px] lg:px-6">
-        <h2 className="px-4 font-display text-[26px] font-extrabold lg:text-center lg:text-[44px]">
-          Así se usa en tu negocio
-        </h2>
-
-        {/* Celular: se desliza hacia el lado. Computador: las cuatro en fila */}
-        <ul className="mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-[11%] pb-2 [scrollbar-width:none] lg:mt-8 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden">
-          {USOS.map((u) => (
-            <li
-              key={u.title}
-              className="w-[78%] shrink-0 snap-center snap-always overflow-hidden rounded-xl border border-cream/25 bg-[#1a1a1a] lg:w-auto"
-            >
-              <Image src={u.img} alt="" width={1536} height={1024} sizes="(min-width: 1024px) 25vw, 78vw" className="aspect-[3/2] w-full object-cover" />
-              <div className="px-4 py-2.5 lg:px-5 lg:py-3">
-                <h3 className="font-display text-[19px] font-bold leading-tight lg:text-[20px]">{u.title}</h3>
-                <p className="mt-0.5 text-[14px] leading-snug text-cream/90 lg:text-[16px]">{u.text}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-
-        <p className="mt-4 text-center text-[12px] text-cream/90 lg:text-[18px]">
-          ¿Lo mejor? Puedes combinar las funciones a tu gusto.
-        </p>
       </div>
     </section>
   );

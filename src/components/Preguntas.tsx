@@ -27,12 +27,12 @@ const PREGUNTAS: Record<keyof typeof CATEGORIAS, FAQEntry[]> = {
     {
       question: "¿Qué producto me conviene?",
       answer:
-        "El stand va en el mesón o la caja, la tarjeta la llevas contigo para compartir tu negocio y la tarjeta de mesa se pega en cada mesa para abrir la carta. Si tienes un local con mesas, el Combo local trae ambos.",
+        "El stand va en el mesón o la caja, la tarjeta la llevas contigo para compartir tu negocio y la tarjeta de mesa se pega en cada mesa para abrir la carta. Si tienes un local con mesas, el Combo local trae el stand y 6 tarjetas de mesa.",
     },
     {
       question: "¿Puedo cambiar lo que muestra mi página después de comprar?",
       answer:
-        "Sí. Agregas, quitas y ordenas las funciones desde tu celular cuando quieras, sin cambiar el producto.",
+        "Sí. Cambias tus productos, tus datos y tus botones desde tu celular cuando quieras, y el stand o la tarjeta siguen siendo los mismos.",
     },
   ],
   planes: [
@@ -44,7 +44,7 @@ const PREGUNTAS: Record<keyof typeof CATEGORIAS, FAQEntry[]> = {
     {
       question: "¿Qué es el Plan Pro?",
       answer:
-        "Lo estamos preparando. Va a sumar reservas, carrito por WhatsApp, pedidos por mesa, sellos digitales y estadísticas. Tu página funciona sin él.",
+        "Lo estamos preparando. Va a sumar una agenda para que reserven solos, sellos digitales y estadísticas. Tu página funciona sin él.",
     },
     {
       question: "¿Cuándo estará el Plan Pro?",
