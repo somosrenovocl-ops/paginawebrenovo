@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function QuienesSomosPage() {
   return (
-    <main className="min-h-svh bg-ink text-[#FBF2E0]">
+    <main className="min-h-svh bg-ink text-[#FFFFFF]">
       <SiteHeader />
       <section className="mx-auto flex max-w-[1180px] flex-col gap-8 px-5 pb-16 pt-6 lg:max-w-[860px] lg:px-10 lg:pb-24 lg:pt-12">
         <div>
@@ -17,10 +17,10 @@ export default function QuienesSomosPage() {
           <h1 className="mt-1 font-display text-[40px] font-extrabold leading-[1.05] tracking-[-0.02em] lg:text-[60px]">
             Quiénes somos
           </h1>
-          <p className="mt-4 text-[18px] leading-snug text-[#FBF2E0]/90 lg:mt-6 lg:text-[22px]">
+          <p className="mt-4 text-[18px] leading-snug text-[#FFFFFF]/90 lg:mt-6 lg:text-[22px]">
             Creamos Renovo para que puedas dedicar más tiempo a atender tu negocio.
           </p>
-          <p className="mt-4 text-[18px] leading-snug text-[#FBF2E0]/90 lg:mt-6 lg:text-[22px]">
+          <p className="mt-4 text-[18px] leading-snug text-[#FFFFFF]/90 lg:mt-6 lg:text-[22px]">
             Con un toque, tus clientes pueden ver tu carta, escribirte por WhatsApp o copiar tus datos para pagarte. Tú eliges qué ofrecerles.
           </p>
           <Link

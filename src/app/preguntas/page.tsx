@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function PreguntasPage() {
   return (
-    <main className="min-h-svh bg-ink text-[#FBF2E0]">
+    <main className="min-h-svh bg-ink text-[#FFFFFF]">
       <SiteHeader />
       <Preguntas />
     </main>

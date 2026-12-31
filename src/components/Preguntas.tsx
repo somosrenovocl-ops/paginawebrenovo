@@ -87,7 +87,7 @@ export default function Preguntas() {
       subtitle="Resolvemos tus dudas"
       categories={CATEGORIAS}
       faqData={VENTAS_ABIERTAS && lanzamiento ? PREGUNTAS : SIN_LANZAMIENTO}
-      className="bg-ink pb-16 pt-8 text-[#FBF2E0] lg:pb-24 lg:pt-12"
+      className="bg-ink pb-16 pt-8 text-[#FFFFFF] lg:pb-24 lg:pt-12"
     />
   );
 }

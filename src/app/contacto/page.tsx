@@ -12,7 +12,7 @@ const EMAIL = "hola@somosrenovo.cl";
 
 export default function ContactoPage() {
   return (
-    <main className="min-h-svh bg-ink text-[#FBF2E0]">
+    <main className="min-h-svh bg-ink text-[#FFFFFF]">
       <SiteHeader />
       <ContactWithGlobe whatsapp={WHATSAPP} whatsappLabel={WHATSAPP_LABEL} email={EMAIL} className="pt-6 lg:pt-10" />
     </main>

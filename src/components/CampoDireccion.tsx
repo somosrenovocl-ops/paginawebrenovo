@@ -74,14 +74,14 @@ export default function CampoDireccion({ comuna, className, inicial = "" }: { co
         className={className}
       />
       {abierta && lista.length > 0 && (
-        <ul id="sugerencias-direccion" role="listbox" className="absolute inset-x-0 top-full z-20 mt-1 overflow-hidden rounded-xl border border-[#FBF2E0]/60 bg-ink">
+        <ul id="sugerencias-direccion" role="listbox" className="absolute inset-x-0 top-full z-20 mt-1 overflow-hidden rounded-xl border border-[#FFFFFF]/60 bg-ink">
           {lista.map((s, i) => (
             <li key={s.texto} role="option" aria-selected={i === activa}>
               <button
                 type="button"
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => elegir(s)}
-                className={cn("w-full px-4 py-3 text-left text-[16px] hover:bg-[#FBF2E0]/10", i === activa && "bg-[#FBF2E0]/10")}
+                className={cn("w-full px-4 py-3 text-left text-[16px] hover:bg-[#FFFFFF]/10", i === activa && "bg-[#FFFFFF]/10")}
               >
                 {s.texto}
               </button>
@@ -89,9 +89,9 @@ export default function CampoDireccion({ comuna, className, inicial = "" }: { co
           ))}
         </ul>
       )}
-      {sinNumero && <p className="mt-1.5 text-[14px] text-[#FBF2E0]/80">Agrega el número de la dirección.</p>}
+      {sinNumero && <p className="mt-1.5 text-[14px] text-[#FFFFFF]/80">Agrega el número de la dirección.</p>}
       {noEncontrada && (
-        <p className="mt-1.5 text-[14px] text-[#FBF2E0]/80">No la encontramos en el mapa, pero puede estar bien. Revísala antes de pagar, porque con ella hacemos el envío.</p>
+        <p className="mt-1.5 text-[14px] text-[#FFFFFF]/80">No la encontramos en el mapa, pero puede estar bien. Revísala antes de pagar, porque con ella hacemos el envío.</p>
       )}
     </div>
   );

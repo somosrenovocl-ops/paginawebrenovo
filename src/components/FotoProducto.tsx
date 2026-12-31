@@ -29,7 +29,7 @@ export function Miniatura({ fotos, className }: { fotos: Foto[]; className?: str
     );
   }
   return (
-    <div className={cn("flex aspect-[4/3] items-center overflow-hidden rounded-xl bg-[#FBF2E0]", className)}>
+    <div className={cn("flex aspect-[4/3] items-center overflow-hidden rounded-xl bg-[#FFFFFF]", className)}>
       {/* Mismo fondo marfil que las fotos: se ven como una sola imagen */}
       <Image src={IMG[fotos[0]]} alt="" width={1254} height={1254} sizes="20vw"
         className="h-full w-[42%] scale-[1.35] object-contain" />

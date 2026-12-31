@@ -23,7 +23,7 @@ const RETRACTO = (
 );
 
 const campo =
-  "w-full rounded-xl border border-[#FBF2E0]/60 bg-transparent px-4 py-3 text-[16px] text-[#FBF2E0] outline-none transition-colors placeholder:text-[#FBF2E0]/70 focus:border-[#FBF2E0] focus:ring-2 focus:ring-[#FBF2E0]/20";
+  "w-full rounded-xl border border-[#FFFFFF]/60 bg-transparent px-4 py-3 text-[16px] text-[#FFFFFF] outline-none transition-colors placeholder:text-[#FFFFFF]/70 focus:border-[#FFFFFF] focus:ring-2 focus:ring-[#FFFFFF]/20";
 
 function Select({ value, onChange, placeholder, opciones, disabled }: {
   value: string;
@@ -40,7 +40,7 @@ function Select({ value, onChange, placeholder, opciones, disabled }: {
         value={value}
         disabled={disabled}
         onChange={(e) => onChange(e.target.value)}
-        className={cn(campo, "appearance-none pr-10 disabled:opacity-50 [&>option]:bg-ink", !value && "text-[#FBF2E0]/70")}
+        className={cn(campo, "appearance-none pr-10 disabled:opacity-50 [&>option]:bg-ink", !value && "text-[#FFFFFF]/70")}
       >
         <option value="" disabled>{placeholder}</option>
         {opciones.map((o) => (
@@ -127,8 +127,8 @@ export default function Checkout() {
     return (
       <div className="mx-auto max-w-xl px-5 py-20 text-center">
         <h1 className="font-display text-[34px] font-extrabold">Muy pronto a la venta</h1>
-        <p className="mt-2 text-[17px] text-[#FBF2E0]/80">Estamos afinando los últimos detalles. Déjanos tus datos y te avisamos.</p>
-        <Link href="/contacto" className="mt-6 inline-block rounded-xl bg-[#FBF2E0] px-8 py-3 text-[17px] font-bold text-ink">
+        <p className="mt-2 text-[17px] text-[#FFFFFF]/80">Estamos afinando los últimos detalles. Déjanos tus datos y te avisamos.</p>
+        <Link href="/contacto" className="mt-6 inline-block rounded-xl bg-[#FFFFFF] px-8 py-3 text-[17px] font-bold text-ink">
           Avísame cuando esté
         </Link>
       </div>
@@ -139,8 +139,8 @@ export default function Checkout() {
     return (
       <div className="mx-auto max-w-xl px-5 py-20 text-center">
         <h1 className="font-display text-[34px] font-extrabold">Tu carrito está vacío</h1>
-        <p className="mt-2 text-[17px] text-[#FBF2E0]/80">Agrega un producto para finalizar tu compra.</p>
-        <Link href="/productos" className="mt-6 inline-block rounded-xl bg-[#FBF2E0] px-8 py-3 text-[17px] font-bold text-ink">
+        <p className="mt-2 text-[17px] text-[#FFFFFF]/80">Agrega un producto para finalizar tu compra.</p>
+        <Link href="/productos" className="mt-6 inline-block rounded-xl bg-[#FFFFFF] px-8 py-3 text-[17px] font-bold text-ink">
           Ver productos
         </Link>
       </div>
@@ -197,7 +197,7 @@ export default function Checkout() {
         </li>
       ))}
       {cobro.ahorro > 0 && (
-        <li className="text-[15px] text-[#FBF2E0]/80 lg:text-[17px]">Ahorras {pesos(cobro.ahorro)} con precio de pack.</li>
+        <li className="text-[15px] text-[#FFFFFF]/80 lg:text-[17px]">Ahorras {pesos(cobro.ahorro)} con precio de pack.</li>
       )}
     </ul>
   );
@@ -224,7 +224,7 @@ export default function Checkout() {
       <h1 className="mt-2 font-display text-[34px] font-extrabold leading-tight lg:mt-4 lg:text-[52px]">Finaliza tu compra</h1>
 
       {/* Celular: pedido desplegable */}
-      <div className="mt-4 rounded-xl border border-[#FBF2E0]/60 lg:hidden">
+      <div className="mt-4 rounded-xl border border-[#FFFFFF]/60 lg:hidden">
         <button
           type="button"
           aria-expanded={verPedido}
@@ -235,9 +235,9 @@ export default function Checkout() {
           <ChevronDown className={cn("h-5 w-5 transition-transform", verPedido && "rotate-180")} aria-hidden />
         </button>
         {verPedido && (
-          <div className="space-y-4 border-t border-[#FBF2E0]/20 px-4 py-4">
+          <div className="space-y-4 border-t border-[#FFFFFF]/20 px-4 py-4">
             {lineas}
-            <div className="border-t border-[#FBF2E0]/20 pt-3">{totales}</div>
+            <div className="border-t border-[#FFFFFF]/20 pt-3">{totales}</div>
           </div>
         )}
       </div>
@@ -267,7 +267,7 @@ export default function Checkout() {
                 type="checkbox"
                 checked={factura}
                 onChange={(e) => setFactura(e.target.checked)}
-                className="h-6 w-6 appearance-none rounded-md border-2 border-[#FBF2E0]/70 bg-transparent checked:border-[#FBF2E0] checked:bg-[#FBF2E0] checked:bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23101010%22 stroke-width=%223%22><path d=%22M5 12l5 5L20 7%22/></svg>')] bg-center bg-no-repeat"
+                className="h-6 w-6 appearance-none rounded-md border-2 border-[#FFFFFF]/70 bg-transparent checked:border-[#FFFFFF] checked:bg-[#FFFFFF] checked:bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23101010%22 stroke-width=%223%22><path d=%22M5 12l5 5L20 7%22/></svg>')] bg-center bg-no-repeat"
               />
               Necesito factura (si no, te enviamos boleta)
             </label>
@@ -280,33 +280,33 @@ export default function Checkout() {
             )}
           </div>
 
-          {aviso && <p aria-live="polite" className="rounded-xl border border-[#FBF2E0]/40 px-4 py-3 text-[16px]">{aviso}</p>}
+          {aviso && <p aria-live="polite" className="rounded-xl border border-[#FFFFFF]/40 px-4 py-3 text-[16px]">{aviso}</p>}
         </div>
 
         {/* Computador: resumen del pedido */}
-        <aside className="hidden rounded-2xl border border-[#FBF2E0]/60 p-8 lg:sticky lg:top-28 lg:block">
+        <aside className="hidden rounded-2xl border border-[#FFFFFF]/60 p-8 lg:sticky lg:top-28 lg:block">
           <h2 className="font-display text-[28px] font-bold">Resumen del pedido</h2>
           <div className="mt-5">{lineas}</div>
-          <div className="mt-5 border-t border-[#FBF2E0]/30 pt-5">{totales}</div>
-          <div className="mt-5 flex items-baseline justify-between border-t border-[#FBF2E0]/30 pt-5">
+          <div className="mt-5 border-t border-[#FFFFFF]/30 pt-5">{totales}</div>
+          <div className="mt-5 flex items-baseline justify-between border-t border-[#FFFFFF]/30 pt-5">
             <span className="font-display text-[26px] font-bold">Total</span>
             <span className="font-display text-[30px] font-extrabold">{pesos(subtotal)}</span>
           </div>
-          <p className="mt-6 text-[17px] leading-snug text-[#FBF2E0]">{RETRACTO}</p>
-          <button type="submit" disabled={enviando} className="mt-4 w-full rounded-2xl bg-[#FBF2E0] py-4 text-[22px] font-bold text-ink transition-opacity hover:opacity-90 disabled:opacity-60">
+          <p className="mt-6 text-[17px] leading-snug text-[#FFFFFF]">{RETRACTO}</p>
+          <button type="submit" disabled={enviando} className="mt-4 w-full rounded-2xl bg-[#FFFFFF] py-4 text-[22px] font-bold text-ink transition-opacity hover:opacity-90 disabled:opacity-60">
             {enviando ? "Abriendo Mercado Pago…" : "Ir a pagar"}
           </button>
         </aside>
       </div>
 
       {/* Celular: barra fija abajo */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#FBF2E0]/25 bg-ink px-5 pb-5 pt-3 lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#FFFFFF]/25 bg-ink px-5 pb-5 pt-3 lg:hidden">
         <div className="flex justify-between text-[17px] font-semibold">
           <span>{envioGratis ? "Envío gratis" : "Envío por pagar"}</span>
           <span>Total {pesos(subtotal)}</span>
         </div>
-        <p className="mt-1.5 text-[17px] leading-snug text-[#FBF2E0]">{RETRACTO}</p>
-        <button type="submit" disabled={enviando} className="mt-2 w-full rounded-2xl bg-[#FBF2E0] py-3.5 text-[20px] font-bold text-ink disabled:opacity-60">
+        <p className="mt-1.5 text-[17px] leading-snug text-[#FFFFFF]">{RETRACTO}</p>
+        <button type="submit" disabled={enviando} className="mt-2 w-full rounded-2xl bg-[#FFFFFF] py-3.5 text-[20px] font-bold text-ink disabled:opacity-60">
           {enviando ? "Abriendo Mercado Pago…" : "Ir a pagar"}
         </button>
       </div>

@@ -8,9 +8,9 @@ export const metadata: Metadata = {
 
 export default function CheckoutPage() {
   return (
-    <main className="min-h-svh bg-ink text-[#FBF2E0]">
+    <main className="min-h-svh bg-ink text-[#FFFFFF]">
       {/* Cabecera simple: solo el logo, para no distraer al pagar */}
-      <header className="mx-5 border-b border-[#FBF2E0]/50 pb-3 pt-5 lg:mx-6">
+      <header className="mx-5 border-b border-[#FFFFFF]/50 pb-3 pt-5 lg:mx-6">
         <Link href="/" className="font-display text-[30px] font-black leading-none tracking-tight text-white lg:text-[38px]">
           renovo
         </Link>

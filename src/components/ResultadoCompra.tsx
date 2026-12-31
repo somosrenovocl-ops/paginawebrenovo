@@ -68,11 +68,11 @@ export default function ResultadoCompra({ inicial }: { inicial: "pagado" | "pend
   return (
     <div className="mx-auto max-w-xl px-5 py-20 text-center">
       <h1 className="font-display text-[34px] font-extrabold leading-tight lg:text-[44px]">{t.titulo}</h1>
-      {pedido && <p className="mt-3 text-[17px] text-[#FBF2E0]/80">Pedido {pedido.pedido} · {pesos(pedido.total)}</p>}
-      <p className="mt-4 text-[17px] leading-relaxed text-[#FBF2E0]/90">{t.texto}</p>
+      {pedido && <p className="mt-3 text-[17px] text-[#FFFFFF]/80">Pedido {pedido.pedido} · {pesos(pedido.total)}</p>}
+      <p className="mt-4 text-[17px] leading-relaxed text-[#FFFFFF]/90">{t.texto}</p>
       <Link
         href={estado === "rechazado" ? "/checkout" : "/"}
-        className="mt-8 inline-block rounded-xl bg-[#FBF2E0] px-8 py-3 text-[17px] font-bold text-ink"
+        className="mt-8 inline-block rounded-xl bg-[#FFFFFF] px-8 py-3 text-[17px] font-bold text-ink"
       >
         {estado === "rechazado" ? "Intentar de nuevo" : "Volver al inicio"}
       </Link>

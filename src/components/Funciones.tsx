@@ -31,9 +31,9 @@ function Onda({ className = "" }: { className?: string }) {
     <svg viewBox="0 0 1200 60" preserveAspectRatio="none" className={cn("h-10 w-full lg:h-14", className)} aria-hidden>
       <defs>
         <linearGradient id="onda-g" x1="0" x2="1">
-          <stop offset="0" stopColor="#FBF2E0" stopOpacity="0" />
-          <stop offset="0.45" stopColor="#FBF2E0" stopOpacity="0.9" />
-          <stop offset="1" stopColor="#FBF2E0" stopOpacity="0" />
+          <stop offset="0" stopColor="#FFFFFF" stopOpacity="0" />
+          <stop offset="0.45" stopColor="#FFFFFF" stopOpacity="0.9" />
+          <stop offset="1" stopColor="#FFFFFF" stopOpacity="0" />
         </linearGradient>
         <filter id="onda-blur"><feGaussianBlur stdDeviation="3" /></filter>
       </defs>
@@ -50,7 +50,7 @@ export default function Funciones() {
   const visibles = todas ? FUNCIONES : FUNCIONES.slice(0, 4);
 
   return (
-    <section id="funciones" className="relative overflow-hidden bg-ink pb-12 text-[#FBF2E0] lg:pb-16">
+    <section id="funciones" className="relative overflow-hidden bg-ink pb-12 text-[#FFFFFF] lg:pb-16">
       <Onda className="mb-4" />
 
       <div className="mx-auto max-w-[1180px] px-5 lg:px-8">
@@ -58,7 +58,7 @@ export default function Funciones() {
           Lo que Renovo <br className="lg:hidden" />
           hace por ti
         </h2>
-        <p className="mt-3 text-[17px] leading-snug text-[#FBF2E0]/90 lg:text-[24px]">
+        <p className="mt-3 text-[17px] leading-snug text-[#FFFFFF]/90 lg:text-[24px]">
           Puedes combinar las funciones a tu gusto.
         </p>
 
@@ -72,19 +72,19 @@ export default function Funciones() {
                 onClick={() => setActiva(i)}
                 className={cn(
                   "flex cursor-pointer flex-col rounded-2xl border px-4 py-5 transition-colors duration-300 lg:px-7 lg:py-7",
-                  on ? "border-[#FBF2E0] bg-[#FBF2E0] text-ink" : "border-[#FBF2E0]/70 bg-ink text-[#FBF2E0]",
+                  on ? "border-[#FFFFFF] bg-[#FFFFFF] text-ink" : "border-[#FFFFFF]/70 bg-ink text-[#FFFFFF]",
                 )}
               >
                 <Icon className="h-10 w-10 lg:h-14 lg:w-14" strokeWidth={1.6} />
                 <h3 className="mt-3 font-display text-[19px] font-bold leading-tight lg:mt-5 lg:text-[26px]">{title}</h3>
-                <p className={cn("mt-1.5 text-[14px] leading-snug lg:mt-2 lg:text-[18px]", on ? "text-ink/85" : "text-[#FBF2E0]/85")}>
+                <p className={cn("mt-1.5 text-[14px] leading-snug lg:mt-2 lg:text-[18px]", on ? "text-ink/85" : "text-[#FFFFFF]/85")}>
                   {text}
                 </p>
                 {pro && (
                   <span
                     className={cn(
                       "mt-3 w-fit rounded-full border px-3 py-0.5 text-[12px] font-semibold lg:text-[14px]",
-                      on ? "border-ink/70" : "border-[#FBF2E0]/70",
+                      on ? "border-ink/70" : "border-[#FFFFFF]/70",
                     )}
                   >
                     Próximamente
@@ -100,7 +100,7 @@ export default function Funciones() {
             type="button"
             aria-expanded={todas}
             onClick={() => setTodas(!todas)}
-            className="flex items-center gap-2 rounded-full border-2 border-[#FBF2E0] px-10 py-3 text-[17px] font-bold transition-colors hover:bg-[#FBF2E0]/10 lg:px-14 lg:py-4 lg:text-[22px]"
+            className="flex items-center gap-2 rounded-full border-2 border-[#FFFFFF] px-10 py-3 text-[17px] font-bold transition-colors hover:bg-[#FFFFFF]/10 lg:px-14 lg:py-4 lg:text-[22px]"
           >
             {todas ? "Ver menos" : `Ver las ${FUNCIONES.length} funciones`}
             <ChevronDown className={cn("h-5 w-5 transition-transform duration-300", todas && "rotate-180")} aria-hidden />

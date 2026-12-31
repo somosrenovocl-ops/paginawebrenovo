@@ -127,7 +127,7 @@ export function IconoCarrito({ className }: { className?: string }) {
     >
       <ShoppingCart className="h-7 w-7" strokeWidth={2} />
       {total > 0 && (
-        <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#FBF2E0] px-1 text-[12px] font-bold text-ink">
+        <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#FFFFFF] px-1 text-[12px] font-bold text-ink">
           {total}
         </span>
       )}
@@ -187,19 +187,19 @@ function PanelCarrito() {
         aria-modal="true"
         aria-label="Carrito"
         className={cn(
-          "absolute inset-y-0 right-0 flex w-full max-w-md flex-col border-l border-[#FBF2E0]/30 bg-ink text-[#FBF2E0] transition-transform duration-300",
+          "absolute inset-y-0 right-0 flex w-full max-w-md flex-col border-l border-[#FFFFFF]/30 bg-ink text-[#FFFFFF] transition-transform duration-300",
           abierto ? "translate-x-0" : "translate-x-full",
         )}
       >
-        <div className="flex items-center justify-between border-b border-[#FBF2E0]/20 px-6 py-5">
+        <div className="flex items-center justify-between border-b border-[#FFFFFF]/20 px-6 py-5">
           <h2 className="font-display text-[26px] font-bold">Tu carrito</h2>
-          <button type="button" aria-label="Cerrar carrito" onClick={() => setAbierto(false)} className="rounded-full p-1 hover:bg-[#FBF2E0]/10">
+          <button type="button" aria-label="Cerrar carrito" onClick={() => setAbierto(false)} className="rounded-full p-1 hover:bg-[#FFFFFF]/10">
             <X className="h-6 w-6" />
           </button>
         </div>
 
         {/* Barra de envío gratis */}
-        <div className="border-b border-[#FBF2E0]/20 px-6 py-4" aria-live="polite">
+        <div className="border-b border-[#FFFFFF]/20 px-6 py-4" aria-live="polite">
           <p className="flex items-center gap-2.5 text-[15px] leading-snug">
             {subtotal >= ENVIO_GRATIS ? <CamionRapido className="h-6 w-6 shrink-0" /> : <CamionReloj className="h-6 w-6 shrink-0" />}
             {subtotal >= ENVIO_GRATIS ? (
@@ -211,7 +211,7 @@ function PanelCarrito() {
             )}
           </p>
           <div
-            className="mt-2.5 h-2.5 overflow-hidden rounded-full bg-[#FBF2E0]/15"
+            className="mt-2.5 h-2.5 overflow-hidden rounded-full bg-[#FFFFFF]/15"
             role="progressbar"
             aria-label="Avance hacia el envío gratis"
             aria-valuemin={0}
@@ -219,24 +219,24 @@ function PanelCarrito() {
             aria-valuenow={Math.min(subtotal, ENVIO_GRATIS)}
           >
             <div
-              className="h-full rounded-full bg-[#FBF2E0] transition-[width] duration-500"
+              className="h-full rounded-full bg-[#FFFFFF] transition-[width] duration-500"
               style={{ width: `${Math.min(100, (subtotal / ENVIO_GRATIS) * 100)}%` }}
             />
           </div>
         </div>
 
         {items.length === 0 ? (
-          <p className="flex-1 px-6 py-10 text-center text-[17px] text-[#FBF2E0]/80">Tu carrito está vacío.</p>
+          <p className="flex-1 px-6 py-10 text-center text-[17px] text-[#FFFFFF]/80">Tu carrito está vacío.</p>
         ) : (
-          <ul className="flex-1 divide-y divide-[#FBF2E0]/15 overflow-y-auto px-6">
+          <ul className="flex-1 divide-y divide-[#FFFFFF]/15 overflow-y-auto px-6">
             {items.map((i) => (
               <li key={i.id} className="flex items-center gap-4 py-4">
-                {FOTOS_POR_ID[i.id] && <Miniatura fotos={FOTOS_POR_ID[i.id]} className="w-20 shrink-0 bg-[#FBF2E0] object-contain" />}
+                {FOTOS_POR_ID[i.id] && <Miniatura fotos={FOTOS_POR_ID[i.id]} className="w-20 shrink-0 bg-[#FFFFFF] object-contain" />}
                 <div className="min-w-0 flex-1">
                   <p className="font-display text-[18px] font-bold leading-tight">{i.nombre}</p>
-                  <p className="text-[15px] text-[#FBF2E0]/80">{pesos(i.precio)}</p>
+                  <p className="text-[15px] text-[#FFFFFF]/80">{pesos(i.precio)}</p>
                 </div>
-                <div className="flex items-center rounded-full border border-[#FBF2E0]/50">
+                <div className="flex items-center rounded-full border border-[#FFFFFF]/50">
                   <button type="button" aria-label={`Quitar un ${i.nombre}`} onClick={() => cambiar(i.id, -1)} className="p-2 hover:opacity-70">
                     <Minus className="h-4 w-4" />
                   </button>
@@ -258,7 +258,7 @@ function PanelCarrito() {
           </ul>
         )}
 
-        <div className="border-t border-[#FBF2E0]/20 px-6 py-5">
+        <div className="border-t border-[#FFFFFF]/20 px-6 py-5">
           <div className="flex items-baseline justify-between">
             <span className="text-[17px]">Subtotal</span>
             <span className="font-display text-[28px] font-extrabold">{pesos(subtotal)}</span>
@@ -270,7 +270,7 @@ function PanelCarrito() {
               setAbierto(false);
               router.push("/checkout");
             }}
-            className="mt-4 w-full rounded-2xl bg-[#FBF2E0] py-3.5 text-[18px] font-bold text-ink transition-opacity hover:opacity-90 disabled:opacity-40"
+            className="mt-4 w-full rounded-2xl bg-[#FFFFFF] py-3.5 text-[18px] font-bold text-ink transition-opacity hover:opacity-90 disabled:opacity-40"
           >
             Continuar al pago
           </button>

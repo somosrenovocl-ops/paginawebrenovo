@@ -76,7 +76,7 @@ export function BotonCarrito({ id, nombre, className }: { id: IdPrecio; nombre: 
       <Link
         href="/contacto"
         aria-label={`Avísame cuando esté disponible: ${nombre}`}
-        className={cn("flex items-center justify-center whitespace-nowrap rounded-2xl border border-[#FBF2E0]/80 font-bold text-[#FBF2E0] transition-colors hover:bg-[#FBF2E0]/10", className)}
+        className={cn("flex items-center justify-center whitespace-nowrap rounded-2xl border border-[#FFFFFF]/80 font-bold text-[#FFFFFF] transition-colors hover:bg-[#FFFFFF]/10", className)}
       >
         Avísame cuando esté
       </Link>
@@ -89,7 +89,7 @@ export function BotonCarrito({ id, nombre, className }: { id: IdPrecio; nombre: 
     const paso = "grid h-full w-[2.2em] place-items-center transition-opacity hover:opacity-70";
     return (
       <div className={cn("flex items-stretch gap-2 rounded-2xl p-0 font-bold", className)}>
-        <div role="group" aria-label={`Cantidad de ${nombre}`} className="flex shrink-0 items-center rounded-[inherit] border border-[#FBF2E0]/80 text-[#FBF2E0]">
+        <div role="group" aria-label={`Cantidad de ${nombre}`} className="flex shrink-0 items-center rounded-[inherit] border border-[#FFFFFF]/80 text-[#FFFFFF]">
           <button type="button" onClick={() => cambiar(id, -1)} aria-label={`Quitar una unidad de ${nombre}`} className={paso}>
             <Minus className="h-[1em] w-[1em]" strokeWidth={2.6} aria-hidden />
           </button>
@@ -101,7 +101,7 @@ export function BotonCarrito({ id, nombre, className }: { id: IdPrecio; nombre: 
         <button
           type="button"
           onClick={() => setAbierto(true)}
-          className="flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-[inherit] bg-[#FBF2E0] px-3 py-[0.6em] text-ink transition-opacity hover:opacity-90"
+          className="flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-[inherit] bg-[#FFFFFF] px-3 py-[0.6em] text-ink transition-opacity hover:opacity-90"
         >
           <ShoppingCart className="h-[1.1em] w-[1.1em] shrink-0" strokeWidth={2.2} aria-hidden />
           Ver carrito
@@ -115,7 +115,7 @@ export function BotonCarrito({ id, nombre, className }: { id: IdPrecio; nombre: 
       type="button"
       onClick={sumar}
       className={cn(
-        "flex items-center justify-center gap-2.5 whitespace-nowrap rounded-2xl bg-[#FBF2E0] font-bold text-ink transition-opacity hover:opacity-90",
+        "flex items-center justify-center gap-2.5 whitespace-nowrap rounded-2xl bg-[#FFFFFF] font-bold text-ink transition-opacity hover:opacity-90",
         className,
       )}
     >
@@ -140,15 +140,15 @@ export default function Catalogo() {
   }, [ficha]);
 
   return (
-    <div className="mx-auto max-w-[1180px] px-5 pb-14 pt-6 text-[#FBF2E0] lg:px-10 lg:pt-8">
+    <div className="mx-auto max-w-[1180px] px-5 pb-14 pt-6 text-[#FFFFFF] lg:px-10 lg:pt-8">
       <h1 className="font-display text-[40px] font-extrabold leading-[1.02] tracking-[-0.02em] lg:text-[60px]">
         Productos y packs
       </h1>
-      <p className="mt-1 text-[17px] text-[#FBF2E0]/90 lg:text-[24px]">
+      <p className="mt-1 text-[17px] text-[#FFFFFF]/90 lg:text-[24px]">
         Tu compra incluye tu página, sin mensualidad.
       </p>
 
-      <div className="mt-5 flex flex-col gap-3 border-[#FBF2E0]/60 lg:flex-row lg:items-center lg:justify-between lg:border-b lg:pb-3">
+      <div className="mt-5 flex flex-col gap-3 border-[#FFFFFF]/60 lg:flex-row lg:items-center lg:justify-between lg:border-b lg:pb-3">
         <div role="tablist" className="flex gap-2.5">
           {(["productos", "packs"] as const).map((t) => (
             <button
@@ -158,28 +158,28 @@ export default function Catalogo() {
               onClick={() => setTab(t)}
               className={cn(
                 "w-[44%] rounded-xl border py-2.5 text-[18px] font-semibold capitalize transition-colors sm:w-48 lg:text-[20px]",
-                tab === t ? "border-[#FBF2E0] bg-[#FBF2E0] text-ink" : "border-[#FBF2E0]/60 text-[#FBF2E0] hover:bg-[#FBF2E0]/10",
+                tab === t ? "border-[#FFFFFF] bg-[#FFFFFF] text-ink" : "border-[#FFFFFF]/60 text-[#FFFFFF] hover:bg-[#FFFFFF]/10",
               )}
             >
               {t}
             </button>
           ))}
         </div>
-        {!VENTAS_ABIERTAS && <p className="text-[15px] text-[#FBF2E0]/90 lg:text-[17px]">Muy pronto a la venta</p>}
-        {VENTAS_ABIERTAS && lanzamiento && <p className="text-[15px] text-[#FBF2E0]/90 lg:text-[17px]">Precios de lanzamiento hasta el 31 de diciembre</p>}
+        {!VENTAS_ABIERTAS && <p className="text-[15px] text-[#FFFFFF]/90 lg:text-[17px]">Muy pronto a la venta</p>}
+        {VENTAS_ABIERTAS && lanzamiento && <p className="text-[15px] text-[#FFFFFF]/90 lg:text-[17px]">Precios de lanzamiento hasta el 31 de diciembre</p>}
       </div>
 
       {tab === "productos" ? (
         <ul className="mt-6 grid gap-4 md:grid-cols-3 lg:gap-6">
           {PRODUCTOS.map((p) => (
-            <li key={p.id} className="flex flex-col overflow-hidden rounded-2xl border border-[#FBF2E0]/50 text-center transition-all duration-300 md:hover:border-[#FBF2E0] md:hover:ring-2 md:hover:ring-[#FBF2E0]">
+            <li key={p.id} className="flex flex-col overflow-hidden rounded-2xl border border-[#FFFFFF]/50 text-center transition-all duration-300 md:hover:border-[#FFFFFF] md:hover:ring-2 md:hover:ring-[#FFFFFF]">
               <Image src={IMG[p.id]} alt={p.nombre} width={716} height={724} sizes="(min-width: 768px) 33vw, 100vw"
-                className="aspect-[3/2] w-full bg-[#FBF2E0] object-contain" />
+                className="aspect-[3/2] w-full bg-[#FFFFFF] object-contain" />
               <div className="flex flex-1 flex-col items-center px-5 pb-5 pt-4">
                 <h2 className="font-display text-[26px] font-bold lg:text-[30px]">{p.nombre}</h2>
-                <p className="mt-1 text-[15px] leading-snug text-[#FBF2E0]/90 md:min-h-[2.75em] lg:text-[17px]">{p.uso}</p>
+                <p className="mt-1 text-[15px] leading-snug text-[#FFFFFF]/90 md:min-h-[2.75em] lg:text-[17px]">{p.uso}</p>
                 <p className="mt-3 font-display text-[44px] font-extrabold leading-none lg:text-[54px]">{pesos(precioDe(p.id, lanzamiento))}</p>
-                <p className="mb-4 mt-2 min-h-[1.4em] whitespace-nowrap text-[15px] text-[#FBF2E0]/85 lg:text-[17px]">
+                <p className="mb-4 mt-2 min-h-[1.4em] whitespace-nowrap text-[15px] text-[#FFFFFF]/85 lg:text-[17px]">
                   {VENTAS_ABIERTAS && lanzamiento && precioDe(p.id, false) !== precioDe(p.id, true) && `Desde el 1 de enero, ${pesos(precioDe(p.id, false))}`}
                 </p>
                 <BotonCarrito id={p.id} nombre={p.nombre} className="mt-auto w-full max-w-[22rem] py-3 text-[18px] lg:text-[22px]" />
@@ -193,25 +193,25 @@ export default function Catalogo() {
       ) : (
         <ul className="mt-6 grid gap-3 lg:grid-cols-2 lg:gap-5">
           {PACKS.map((p) => (
-            <li key={p.nombre} className="flex items-center gap-3 rounded-2xl border border-[#FBF2E0]/50 p-3 transition-all duration-300 sm:gap-5 md:hover:border-[#FBF2E0] md:hover:ring-2 md:hover:ring-[#FBF2E0]">
+            <li key={p.nombre} className="flex items-center gap-3 rounded-2xl border border-[#FFFFFF]/50 p-3 transition-all duration-300 sm:gap-5 md:hover:border-[#FFFFFF] md:hover:ring-2 md:hover:ring-[#FFFFFF]">
               <Miniatura fotos={p.fotos} className="w-[34%] shrink-0 sm:w-[38%]" />
               <div className="min-w-0 flex-1">
                 <h2 className="whitespace-nowrap font-display text-[17px] font-bold leading-tight sm:text-[22px]">{p.nombre}</h2>
-                {p.detalle && <p className="whitespace-nowrap text-[13px] text-[#FBF2E0]/90 sm:text-[15px]">{p.detalle}</p>}
+                {p.detalle && <p className="whitespace-nowrap text-[13px] text-[#FFFFFF]/90 sm:text-[15px]">{p.detalle}</p>}
                 {p.recomendado && (
-                  <span className="mt-1 inline-block rounded-lg bg-[#FBF2E0] px-2.5 py-0.5 text-[12px] font-bold text-ink sm:text-[13px]">
+                  <span className="mt-1 inline-block rounded-lg bg-[#FFFFFF] px-2.5 py-0.5 text-[12px] font-bold text-ink sm:text-[13px]">
                     Recomendado
                   </span>
                 )}
                 <div className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1">
                   <p className="font-display text-[28px] font-extrabold leading-none sm:text-[34px]">{pesos(precioDe(p.id, lanzamiento))}</p>
                   {ahorroPack(p.id, lanzamiento) > 0 && (
-                    <span className="whitespace-nowrap rounded-lg border border-[#FBF2E0]/80 px-2 py-0.5 text-[12px] font-bold sm:text-[14px]">
+                    <span className="whitespace-nowrap rounded-lg border border-[#FFFFFF]/80 px-2 py-0.5 text-[12px] font-bold sm:text-[14px]">
                       Ahorras {pesos(ahorroPack(p.id, lanzamiento))}
                     </span>
                   )}
                 </div>
-                {VENTAS_ABIERTAS && lanzamiento && <p className="mt-1 whitespace-nowrap text-[12px] text-[#FBF2E0]/85 sm:text-[14px]">Desde el 1 de enero, {pesos(precioDe(p.id, false))}</p>}
+                {VENTAS_ABIERTAS && lanzamiento && <p className="mt-1 whitespace-nowrap text-[12px] text-[#FFFFFF]/85 sm:text-[14px]">Desde el 1 de enero, {pesos(precioDe(p.id, false))}</p>}
                 <BotonCarrito id={p.id} nombre={p.nombre} className="mt-2.5 w-full max-w-[15rem] py-2 text-[14px] sm:text-[16px]" />
               </div>
             </li>
@@ -219,7 +219,7 @@ export default function Catalogo() {
         </ul>
       )}
 
-      <p className="mt-8 text-center text-[16px] text-[#FBF2E0]/90 lg:text-[19px]">Boleta o factura, como prefieras: la pides al comprar.</p>
+      <p className="mt-8 text-center text-[16px] text-[#FFFFFF]/90 lg:text-[19px]">Boleta o factura, como prefieras: la pides al comprar.</p>
 
       {/* Ficha: panel que se cierra y deja al cliente donde estaba */}
       {ficha && (
@@ -229,15 +229,15 @@ export default function Catalogo() {
             aria-modal="true"
             aria-label={`Ficha de ${ficha.nombre}`}
             onClick={(e) => e.stopPropagation()}
-            className="max-h-[90svh] w-full max-w-lg overflow-y-auto rounded-t-3xl border border-[#FBF2E0]/40 bg-ink p-6 sm:rounded-3xl"
+            className="max-h-[90svh] w-full max-w-lg overflow-y-auto rounded-t-3xl border border-[#FFFFFF]/40 bg-ink p-6 sm:rounded-3xl"
           >
             <div className="flex items-start justify-between gap-4">
               <h2 className="font-display text-[28px] font-bold">{ficha.nombre}</h2>
-              <button type="button" aria-label="Cerrar" onClick={() => setFicha(null)} className="rounded-full p-1 hover:bg-[#FBF2E0]/10">
+              <button type="button" aria-label="Cerrar" onClick={() => setFicha(null)} className="rounded-full p-1 hover:bg-[#FFFFFF]/10">
                 <X className="h-6 w-6" />
               </button>
             </div>
-            <dl className="mt-4 divide-y divide-[#FBF2E0]/20 text-[16px]">
+            <dl className="mt-4 divide-y divide-[#FFFFFF]/20 text-[16px]">
               {([
                 ["Uso", ficha.ficha.uso],
                 ["Medidas", ficha.ficha.medidas],
@@ -248,7 +248,7 @@ export default function Catalogo() {
                 ["Compatibilidad", ficha.ficha.compatibilidad],
               ] as const).map(([k, v]) => (
                 <div key={k} className="py-3">
-                  <dt className="text-[13px] font-semibold uppercase tracking-wider text-[#FBF2E0]/60">{k}</dt>
+                  <dt className="text-[13px] font-semibold uppercase tracking-wider text-[#FFFFFF]/60">{k}</dt>
                   <dd className="mt-1 leading-snug">{v}</dd>
                 </div>
               ))}

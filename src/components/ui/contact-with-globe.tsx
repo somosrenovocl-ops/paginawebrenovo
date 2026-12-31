@@ -131,7 +131,7 @@ function GlobeWireframe({ className, start = [-70.67, -33.45] }: { className?: s
 // Separador de puntitos
 function FormDots() {
   return (
-    <div role="separator" className="h-4 w-full text-[#FBF2E0]/30">
+    <div role="separator" className="h-4 w-full text-[#FFFFFF]/30">
       <div
         className="h-full w-full"
         style={{
@@ -145,8 +145,8 @@ function FormDots() {
 }
 
 const campo =
-  "w-full rounded-xl border border-[#FBF2E0]/25 bg-[#FBF2E0]/5 px-4 py-3 text-[16px] text-[#FBF2E0] outline-none transition-all duration-200 placeholder:text-[#FBF2E0]/40 focus:border-[#FBF2E0]/70 focus:ring-2 focus:ring-[#FBF2E0]/15";
-const etiqueta = "text-xs font-semibold uppercase tracking-widest text-[#FBF2E0]/60";
+  "w-full rounded-xl border border-[#FFFFFF]/25 bg-[#FFFFFF]/5 px-4 py-3 text-[16px] text-[#FFFFFF] outline-none transition-all duration-200 placeholder:text-[#FFFFFF]/40 focus:border-[#FFFFFF]/70 focus:ring-2 focus:ring-[#FFFFFF]/15";
+const etiqueta = "text-xs font-semibold uppercase tracking-widest text-[#FFFFFF]/60";
 
 export interface ContactWithGlobeProps {
   /** Número de WhatsApp en formato internacional, solo dígitos (ej: 56912345678) */
@@ -218,7 +218,7 @@ export default function ContactWithGlobe({ whatsapp, whatsappLabel, email, class
   };
 
   return (
-    <section className={cn("relative w-full overflow-hidden bg-ink py-12 text-[#FBF2E0] lg:py-20", className)}>
+    <section className={cn("relative w-full overflow-hidden bg-ink py-12 text-[#FFFFFF] lg:py-20", className)}>
       <div className="relative mx-auto max-w-7xl px-5 sm:px-6">
         <div className="mb-10 flex flex-col items-center gap-4 text-center lg:mb-12">
           <motion.h1
@@ -235,7 +235,7 @@ export default function ContactWithGlobe({ whatsapp, whatsappLabel, email, class
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.9, delay: 0.3, ease: smoothEase }}
-            className="max-w-md text-[17px] text-[#FBF2E0]/80"
+            className="max-w-md text-[17px] text-[#FFFFFF]/80"
           >
             ¿Tienes dudas sobre los productos o los planes? Escríbenos y te ayudamos a elegir.
           </motion.p>
@@ -251,7 +251,7 @@ export default function ContactWithGlobe({ whatsapp, whatsappLabel, email, class
           >
             <div className="flex flex-col gap-1">
               <h2 className="font-display text-[24px] font-bold">Hablemos</h2>
-              <p className="max-w-xs text-[15px] leading-relaxed text-[#FBF2E0]/75">
+              <p className="max-w-xs text-[15px] leading-relaxed text-[#FFFFFF]/75">
                 La forma más rápida es WhatsApp. También puedes escribirnos un correo.
               </p>
             </div>
@@ -267,9 +267,9 @@ export default function ContactWithGlobe({ whatsapp, whatsappLabel, email, class
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: 0.3 + i * 0.1, ease: smoothEase }}
-                  className="group flex w-fit items-center gap-3 text-[16px] text-[#FBF2E0]/80 transition-colors duration-200 hover:text-[#FBF2E0]"
+                  className="group flex w-fit items-center gap-3 text-[16px] text-[#FFFFFF]/80 transition-colors duration-200 hover:text-[#FFFFFF]"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#FBF2E0]/25 bg-[#FBF2E0]/5 transition-all duration-200 group-hover:border-[#FBF2E0]/70 group-hover:bg-[#FBF2E0]/10">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#FFFFFF]/25 bg-[#FFFFFF]/5 transition-all duration-200 group-hover:border-[#FFFFFF]/70 group-hover:bg-[#FFFFFF]/10">
                     <Icon className="h-5 w-5" />
                   </span>
                   {label}
@@ -277,7 +277,7 @@ export default function ContactWithGlobe({ whatsapp, whatsappLabel, email, class
               ))}
             </div>
 
-            <div className="relative h-52 overflow-hidden text-[#FBF2E0]/70 lg:h-64">
+            <div className="relative h-52 overflow-hidden text-[#FFFFFF]/70 lg:h-64">
               <GlobeWireframe className="absolute left-0 top-0 w-full" />
               <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink to-transparent" />
             </div>
@@ -289,11 +289,11 @@ export default function ContactWithGlobe({ whatsapp, whatsappLabel, email, class
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 1.0, delay: 0.35, ease: smoothEase }}
-            className="flex flex-col gap-5 rounded-2xl border border-[#FBF2E0]/25 bg-[#171717] p-6 sm:p-8"
+            className="flex flex-col gap-5 rounded-2xl border border-[#FFFFFF]/25 bg-[#171717] p-6 sm:p-8"
           >
             <div>
               <h2 className="mb-0.5 font-display text-[22px] font-bold">¿Cómo quieres que te contactemos?</h2>
-              <p className="text-[15px] text-[#FBF2E0]/70">Déjanos tus datos y te contactaremos, o escríbenos directo por WhatsApp.</p>
+              <p className="text-[15px] text-[#FFFFFF]/70">Déjanos tus datos y te contactaremos, o escríbenos directo por WhatsApp.</p>
             </div>
 
             <FormDots />
@@ -318,7 +318,7 @@ export default function ContactWithGlobe({ whatsapp, whatsappLabel, email, class
                       <option key={i} value={i}>{i}</option>
                     ))}
                   </select>
-                  <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-[#FBF2E0]/70" aria-hidden />
+                  <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-[#FFFFFF]/70" aria-hidden />
                 </span>
               </label>
               <label className="flex flex-col gap-2">
@@ -329,7 +329,7 @@ export default function ContactWithGlobe({ whatsapp, whatsappLabel, email, class
 
             <label className="flex flex-col gap-2">
               <span className={etiqueta}>
-                Mensaje <span className="normal-case tracking-normal text-[#FBF2E0]/45">(opcional)</span>
+                Mensaje <span className="normal-case tracking-normal text-[#FFFFFF]/45">(opcional)</span>
               </span>
               <textarea
                 value={mensaje}
@@ -344,7 +344,7 @@ export default function ContactWithGlobe({ whatsapp, whatsappLabel, email, class
               <button
                 type="submit"
                 disabled={estado === "enviando"}
-                className="group flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-[#FBF2E0] px-5 text-[16px] font-bold text-ink transition-opacity hover:opacity-90 disabled:opacity-60"
+                className="group flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-[#FFFFFF] px-5 text-[16px] font-bold text-ink transition-opacity hover:opacity-90 disabled:opacity-60"
               >
                 <Phone className="h-5 w-5" aria-hidden />
                 {estado === "enviando" ? "Enviando…" : "Quiero que me contacten"}
@@ -352,7 +352,7 @@ export default function ContactWithGlobe({ whatsapp, whatsappLabel, email, class
               <button
                 type="button"
                 onClick={(e) => porWhatsApp(e.currentTarget.form!)}
-                className="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl border-2 border-[#FBF2E0] px-5 text-[16px] font-bold transition-colors hover:bg-[#FBF2E0]/10"
+                className="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl border-2 border-[#FFFFFF] px-5 text-[16px] font-bold transition-colors hover:bg-[#FFFFFF]/10"
               >
                 <WhatsAppIcon className="h-5 w-5" />
                 Enviar por WhatsApp
@@ -373,20 +373,20 @@ export default function ContactWithGlobe({ whatsapp, whatsappLabel, email, class
                 aria-modal="true"
                 aria-labelledby="exito-titulo"
                 onClick={(e) => e.stopPropagation()}
-                className="w-full max-w-sm rounded-3xl border border-[#FBF2E0]/30 bg-[#171717] p-7 text-center text-[#FBF2E0]"
+                className="w-full max-w-sm rounded-3xl border border-[#FFFFFF]/30 bg-[#171717] p-7 text-center text-[#FFFFFF]"
               >
-                <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#FBF2E0] text-ink">
+                <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#FFFFFF] text-ink">
                   <Check className="h-8 w-8" strokeWidth={2.6} aria-hidden />
                 </span>
                 <h2 id="exito-titulo" className="mt-4 font-display text-[26px] font-bold leading-tight">
                   Formulario enviado con éxito
                 </h2>
-                <p className="mt-2 text-[17px] text-[#FBF2E0]/85">Pronto te contactaremos.</p>
+                <p className="mt-2 text-[17px] text-[#FFFFFF]/85">Pronto te contactaremos.</p>
                 <button
                   type="button"
                   autoFocus
                   onClick={() => setEstado("")}
-                  className="mt-6 h-12 w-full rounded-xl bg-[#FBF2E0] text-[17px] font-bold text-ink transition-opacity hover:opacity-90"
+                  className="mt-6 h-12 w-full rounded-xl bg-[#FFFFFF] text-[17px] font-bold text-ink transition-opacity hover:opacity-90"
                 >
                   Aceptar
                 </button>

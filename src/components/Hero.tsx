@@ -11,7 +11,7 @@ const HERO_IMG = "/img/hero-stand.webp";
 export default function Hero() {
   const lanzamiento = useLanzamiento();
   return (
-    <section className="relative isolate flex min-h-svh flex-col overflow-hidden bg-ink text-[#FBF2E0]">
+    <section className="relative isolate flex min-h-svh flex-col overflow-hidden bg-ink text-[#FFFFFF]">
       <SilkBackground className="-z-20" />
       {/* Oscurece el shader para igualar el tono del diseño */}
       <div className="absolute inset-0 -z-20 bg-ink/60" />
@@ -34,7 +34,7 @@ export default function Hero() {
         <div className="mt-6 flex flex-col gap-3 lg:mt-10 lg:flex-row lg:gap-5">
           <Link
             href="/productos"
-            className="rounded-full bg-[#FBF2E0] py-3 text-center text-[16px] font-bold text-ink lg:px-12 lg:py-4 lg:text-[22px]"
+            className="rounded-full bg-[#FFFFFF] py-3 text-center text-[16px] font-bold text-ink lg:px-12 lg:py-4 lg:text-[22px]"
           >
             Ver productos
           </Link>
@@ -43,7 +43,7 @@ export default function Hero() {
             href="/cafe-aurora"
             target="_blank"
             rel="noopener"
-            className="rounded-full border-2 border-[#FBF2E0] py-3 text-center text-[16px] font-bold lg:px-12 lg:py-4 lg:text-[22px]"
+            className="rounded-full border-2 border-[#FFFFFF] py-3 text-center text-[16px] font-bold lg:px-12 lg:py-4 lg:text-[22px]"
           >
             Ver un ejemplo
           </a>

@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function ProductosPage() {
   return (
-    <main className="min-h-svh bg-ink text-[#FBF2E0]">
+    <main className="min-h-svh bg-ink text-[#FFFFFF]">
       <SiteHeader />
       <Catalogo />
     </main>
